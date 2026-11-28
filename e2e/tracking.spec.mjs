@@ -36,7 +36,9 @@ test(
 );
 
 test("a click on the banner says it was the banner", { tag: CRITICAL_FLOW }, async ({ page }) => {
-  const box = await page.locator("#heros-play").boundingBox();
+  const card = page.locator("#heros-play");
+  await card.scrollIntoViewIfNeeded();
+  const box = await card.boundingBox();
   await page.mouse.click(box.x + box.width * 0.55, box.y + box.height * 0.3);
   expect(await events(page)).toEqual([
     { event: "game_card_click", locale: "en", game_id: "heros-play", status: "live", placement: "banner" },
@@ -52,14 +54,16 @@ test(
   "a hover of more than half a second on a card is sent when the pointer leaves",
   { tag: CRITICAL_FLOW },
   async ({ page }) => {
-    const card = page.locator('[data-track-card="pebo"]');
+    // Why: the card pops in on load, and a box measured before the page settles misses the card.
+    await page.waitForLoadState("networkidle");
+    const card = page.locator('[data-track-card="ogro-party"]');
     await card.scrollIntoViewIfNeeded();
     const box = await card.boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await holdFor(page, 800);
     await page.mouse.move(box.x - 30, box.y - 30);
     const [hover] = await events(page);
-    expect(hover).toMatchObject({ event: "game_card_hover", game_id: "pebo", status: "soon", locale: "en" });
+    expect(hover).toMatchObject({ event: "game_card_hover", game_id: "ogro-party", status: "soon", locale: "en" });
     expect(hover.duration_ms % 100).toBe(0);
     expect(hover.duration_ms).toBeGreaterThanOrEqual(700);
     expect(hover.duration_ms).toBeLessThan(2000);

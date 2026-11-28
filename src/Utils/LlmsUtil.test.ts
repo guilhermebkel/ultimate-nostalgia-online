@@ -8,6 +8,6 @@ describe("LlmsUtil.build()", () => {
 
   it("links a live game and lists a soon game without a link", () => {
     expect(text).toContain("- [Zerod](https://zerod.example):");
-    expect(text).toMatch(/^- Pebo: /m);
+    expect(text).toMatch(/^- Ogro Party: /m);
   });
 });

@@ -25,15 +25,16 @@ for (const path of pages) {
       });
 
       test(
-        "shows the four games and only Zerod and Hero's Play are playable",
+        "shows the four games and only Zerod, Pebo and Hero's Play are playable",
         { tag: CRITICAL_FLOW },
         async ({ page }) => {
           await page.goto(path);
           await expect(page.locator("main article, main section")).toHaveCount(4);
           await expect(page.locator('main a[href^="https://zerod.guilherr.me"]:not([aria-hidden])')).toBeVisible();
+          await expect(page.locator('main a[href^="https://pebo.guilherr.me"]:not([aria-hidden])')).toBeVisible();
           await expect(page.locator('main a[href^="https://herosplay.online"]:not([aria-hidden])')).toBeVisible();
           // Why: one link per live game is for a keyboard or a screen reader; the other only covers the banner for the pointer.
-          await expect(page.locator("main a:not([aria-hidden]), main button")).toHaveCount(2);
+          await expect(page.locator("main a:not([aria-hidden]), main button")).toHaveCount(3);
         },
       );
     });

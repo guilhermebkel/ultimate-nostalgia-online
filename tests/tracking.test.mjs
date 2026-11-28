@@ -11,15 +11,15 @@ describe("tracking markup", () => {
     ];
     expect(cards.map((card) => [card[1], card[2]])).toEqual([
       ["zerod", "live"],
+      ["pebo", "live"],
       ["heros-play", "live"],
-      ["pebo", "soon"],
       ["ogro-party", "soon"],
     ]);
   });
 
   it.each(pages)("%s marks the banner and the button of each live game, and nothing else is clickable", (file) => {
     const clicks = [...read(file).matchAll(/data-track-click="([^"]+)"/g)].map((match) => match[1]);
-    expect(clicks).toEqual(["banner", "button", "banner", "button"]);
+    expect(clicks).toEqual(["banner", "button", "banner", "button", "banner", "button"]);
   });
 
   it.each(pages)("%s marks the three footer links", (file) => {

@@ -3,7 +3,7 @@
   "ogLocale": "pt_BR",
   "path": "/pt-br/",
   "title": "uno - Ultimate Nostalgia Online",
-  "description": "uno (Ultimate Nostalgia Online): jogos famosos remasterizados com multiplayer e novas mecânicas, grátis no navegador. O Zerod já está no ar; Pebo e Ogro Party chegam em breve.",
+  "description": "uno (Ultimate Nostalgia Online): jogos famosos remasterizados com multiplayer e novas mecânicas, grátis no navegador. Zerod e Pebo no ar; Ogro Party em breve.",
   "ogImageAlt": "Logo do uno e a frase Ultimate Nostalgia Online. Jogos famosos remasterizados com multiplayer e novas mecânicas. Grátis no navegador.",
   "skip": "Ir para os jogos",
   "intro": "Jogos famosos remasterizados com multiplayer e novas mecânicas, grátis para jogar com os amigos no navegador.",
@@ -25,7 +25,7 @@
     },
     "pebo": {
       "name": "Pebo",
-      "text": "Pebolim 3D online. Times de 1, 2 ou 4 jogadores, só com um apelido."
+      "text": "Pebolim 3D online. Times de 1, 2 ou 4 jogadores. Abra uma sala, envie o código e jogue no navegador."
     },
     "ogro-party": {
       "name": "Ogro Party",

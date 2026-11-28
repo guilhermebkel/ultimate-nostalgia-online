@@ -6,6 +6,6 @@ export class GameBuilder {
   }
 
   static soon(overrides: Partial<Game> = {}): Game {
-    return { id: "pebo", status: "soon", ...overrides };
+    return { id: "ogro-party", status: "soon", ...overrides };
   }
 }

@@ -11,12 +11,12 @@ const FAN_CARDS: FanCard[] = [
   { k: 2, z: 5, color: "var(--color-card-dark)", className: "dark" },
 ];
 
-const cardStyle = (card: FanCard) => ({ "--k": card.k, "--z": card.z, "--c": card.color }) as CSSProperties;
+const buildCardStyle = (card: FanCard) => ({ "--k": card.k, "--z": card.z, "--c": card.color }) as CSSProperties;
 
 export const FanArt = () => (
   <div className="fan" aria-hidden="true" id="fan" data-tilt-target>
     {FAN_CARDS.map((card) => (
-      <div key={card.k} className={card.className ? `pc ${card.className}` : "pc"} style={cardStyle(card)}>
+      <div key={card.k} className={card.className ? `pc ${card.className}` : "pc"} style={buildCardStyle(card)}>
         {card.symbol === undefined ? (
           <CardWheelIcon />
         ) : (

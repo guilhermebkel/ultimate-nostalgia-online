@@ -8,12 +8,13 @@ const site = JSON.parse(read("src/data/site.json"));
 const games = JSON.parse(read("src/data/games.json"));
 const locales = site.locales.map((key) => JSON.parse(read(`src/locales/${key}.json`)));
 
-const pageFile = (locale) => `dist${locale.path}index.html`;
-const meta = (html, attribute, name) => new RegExp(`<meta ${attribute}="${name}" content="([^"]*)"`).exec(html)?.[1];
+const getPageFile = (locale) => `dist${locale.path}index.html`;
+const findMeta = (html, attribute, name) =>
+  new RegExp(`<meta ${attribute}="${name}" content="([^"]*)"`).exec(html)?.[1];
 const link = (html, rel) => new RegExp(`<link rel="${rel}" href="([^"]*)"`).exec(html)?.[1];
 
 describe.each(locales)("the page $htmlLang", (locale) => {
-  const html = read(pageFile(locale));
+  const html = read(getPageFile(locale));
   const url = `${site.url}${locale.path}`;
 
   it("has one h1 and a title and a description of a useful length", () => {
@@ -21,14 +22,14 @@ describe.each(locales)("the page $htmlLang", (locale) => {
     const title = /<title>(.*?)<\/title>/.exec(html)[1];
     expect(title.length).toBeGreaterThanOrEqual(10);
     expect(title.length).toBeLessThanOrEqual(65);
-    const description = meta(html, "name", "description");
+    const description = findMeta(html, "name", "description");
     expect(description.length).toBeGreaterThanOrEqual(70);
     expect(description.length).toBeLessThanOrEqual(175);
   });
 
   it("points the canonical and og:url at its own absolute url", () => {
     expect(link(html, "canonical")).toBe(url);
-    expect(meta(html, "property", "og:url")).toBe(url);
+    expect(findMeta(html, "property", "og:url")).toBe(url);
   });
 
   it("lists every language and x-default as alternates", () => {
@@ -40,14 +41,14 @@ describe.each(locales)("the page $htmlLang", (locale) => {
 
   it("sets the html lang and never blocks indexing", () => {
     expect(html).toContain(`<html lang="${locale.htmlLang}">`);
-    expect(meta(html, "name", "robots")).not.toMatch(/noindex|nosnippet/);
+    expect(findMeta(html, "name", "robots")).not.toMatch(/noindex|nosnippet/);
   });
 
   it("has the social image, 1200 by 630, and the Twitter card", () => {
-    expect(meta(html, "property", "og:image")).toBe(`${site.url}/og.png`);
+    expect(findMeta(html, "property", "og:image")).toBe(`${site.url}/og.png`);
     const png = readFileSync(new URL("dist/og.png", root));
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
-    expect(meta(html, "name", "twitter:card")).toBe("summary_large_image");
+    expect(findMeta(html, "name", "twitter:card")).toBe("summary_large_image");
   });
 
   it("has JSON-LD that parses and whose ids are unique", () => {
@@ -61,7 +62,7 @@ describe.each(locales)("the page $htmlLang", (locale) => {
       .replace(/<script[\s\S]*?<\/script>/g, "")
       .replace(/<style[\s\S]*?<\/style>/g, "")
       .replace(/<svg[\s\S]*?<\/svg>/g, "")
-      .replace(/<[^>]+>/g, " ");
+      .replace(/<[^<>]+>/g, " ");
     expect(text.split(/\s+/).filter(Boolean).length).toBeGreaterThan(60);
     expect(html).not.toContain("data-i18n");
   });

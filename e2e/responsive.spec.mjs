@@ -103,9 +103,9 @@ for (const width of [390, 1440]) {
       await page.goto("/");
       const logo = await page.locator("header a svg").first().boundingBox();
       const intro = await page.locator("header p").boundingBox();
-      const middle = (box) => box.x + box.width / 2;
-      expect(Math.abs(middle(logo) - width / 2)).toBeLessThan(2);
-      expect(Math.abs(middle(intro) - width / 2)).toBeLessThan(2);
+      const getMiddle = (box) => box.x + box.width / 2;
+      expect(Math.abs(getMiddle(logo) - width / 2)).toBeLessThan(2);
+      expect(Math.abs(getMiddle(intro) - width / 2)).toBeLessThan(2);
       expect(intro.y).toBeGreaterThan(logo.y + logo.height);
     },
   );

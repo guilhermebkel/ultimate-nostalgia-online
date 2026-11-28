@@ -12,24 +12,45 @@
   "githubLink": "GitHub",
   "feedbackLink": "Enviar feedback",
   "issueLink": "Reportar um problema",
-  "status": { "live": "Disponível", "soon": "Em breve" },
-  "cta": { "live": "Jogar agora" },
+  "status": {
+    "live": "Disponível",
+    "soon": "Em breve"
+  },
+  "cta": {
+    "live": "Jogar agora"
+  },
+  "widget": {
+    "open": "Abrir o uno",
+    "close": "Fechar o uno",
+    "panel": "uno: outros jogos e ajuda",
+    "home": "uno: ver todos os jogos",
+    "greetingGame": "Oi! Você está jogando {game}. Quer ver os outros jogos do uno? São todos grátis.",
+    "greetingAny": "Oi! Quer jogar outra coisa? Todos os jogos do uno são grátis.",
+    "help": "Achou um problema ou tem uma ideia? Fala com a gente.",
+    "helpNav": "Ajuda e feedback",
+    "play": "Jogar",
+    "current": "Você está aqui"
+  },
   "games": {
     "zerod": {
       "name": "Zerod",
-      "text": "Um jogo de cartas grátis para até 12 amigos. Abra uma sala, envie o código e jogue no navegador."
+      "text": "Um jogo de cartas grátis para até 12 amigos. Abra uma sala, envie o código e jogue no navegador.",
+      "short": "Um jogo de cartas grátis para até 12 amigos."
     },
     "heros-play": {
       "name": "Hero's Play",
-      "text": "Um jogo de ritmo de rock no navegador. Toque as músicas, suba nos líderes e enfrente os amigos no multiplayer."
+      "text": "Um jogo de ritmo de rock no navegador. Toque as músicas, suba nos líderes e enfrente os amigos no multiplayer.",
+      "short": "Um jogo de ritmo de rock no navegador."
     },
     "pebo": {
       "name": "Pebo",
-      "text": "Pebolim 3D online. Times de 1, 2 ou 4 jogadores. Abra uma sala, envie o código e jogue no navegador."
+      "text": "Pebolim 3D online. Times de 1, 2 ou 4 jogadores. Abra uma sala, envie o código e jogue no navegador.",
+      "short": "Pebolim 3D online. Times de 1, 2 ou 4 jogadores."
     },
     "ogro-party": {
       "name": "Ogro Party",
-      "text": "Nove minijogos na lama. Até 8 jogadores, online, no navegador."
+      "text": "Nove minijogos na lama. Até 8 jogadores, online, no navegador.",
+      "short": "Nove minijogos na lama. Até 8 jogadores, online."
     }
   },
   "notFound": {

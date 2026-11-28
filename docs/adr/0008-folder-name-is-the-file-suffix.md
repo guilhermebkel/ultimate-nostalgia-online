@@ -24,6 +24,7 @@ With the move to TypeScript and components (ADR 0007), `src/` has folders with a
   - `src/components/`: named by what the component shows, in PascalCase (`SiteHeader.tsx`, `GameCard/LiveGameCard.tsx`). A folder with parts has an `index.tsx` root.
   - `src/data/` and `src/locales/`: named by content (`games.json`) or by language code (`pt-br.json`).
   - `src/scripts/`: kebab-case (`fan-tilt.js`), because the name is the URL the browser loads.
+  - `src/embeds/`: one folder per script that other sites embed, named by the script (`widget/` becomes `/widget.js`); the files inside are kebab-case JS modules.
   - `scripts/` (top level): the verb of the task (`build.mjs`, `dev.mjs`, `prepare.mjs`) and `eslint-local-rules.mjs`, the name the lint tools expect.
   - `docs/`: kebab-case Markdown; ADRs are `NNNN-kebab-title.md`.
   - `tests/` and `e2e/`: kebab-case, a test named by its subject (`seo.test.mjs`, `tracking.spec.mjs`) and the shared code by its job (`read-html.mjs`, `build-setup.mjs`, `fixtures.mjs`). Same as `e2e/` and `scripts/` in tocomevidencia.

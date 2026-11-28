@@ -1,5 +1,3 @@
-// Events for the owner's GTM container. They go to window.dataLayer; nothing else leaves the page.
-// What each event carries is in docs/tracking-standards.md; keep the two in step (a test compares them).
 const dataLayer = (window.dataLayer = window.dataLayer || []);
 
 const MIN_HOVER_MS = 500;
@@ -9,8 +7,8 @@ const HOVER_ROUND_MS = 100;
 
 const track = (event, params) => dataLayer.push({ event, locale: document.documentElement.lang, ...params });
 
-const cardOf = (element) => element.closest("[data-track-card]");
-const gameOf = (card) => ({ game_id: card.dataset.trackCard, status: card.dataset.trackStatus });
+const findCard = (element) => element.closest("[data-track-card]");
+const findGame = (card) => ({ game_id: card.dataset.trackCard, status: card.dataset.trackStatus });
 
 const onClick = (event) => {
   // The main button and the middle button both open the link; a right click does not.
@@ -22,9 +20,9 @@ const onClick = (event) => {
     return;
   }
   if (target.dataset.trackClick) {
-    const card = cardOf(target);
+    const card = findCard(target);
     if (card) {
-      track("game_card_click", { ...gameOf(card), placement: target.dataset.trackClick });
+      track("game_card_click", { ...findGame(card), placement: target.dataset.trackClick });
     }
   } else {
     track("footer_link_click", { link: target.dataset.trackLink });
@@ -38,7 +36,7 @@ if (matchMedia("(hover: hover)").matches) {
     let startMs = null;
     let sentCount = 0;
 
-    const flush = () => {
+    const sendHover = () => {
       if (startMs === null) {
         return;
       }
@@ -49,7 +47,7 @@ if (matchMedia("(hover: hover)").matches) {
       }
       sentCount += 1;
       track("game_card_hover", {
-        ...gameOf(card),
+        ...findGame(card),
         duration_ms: Math.round(durationMs / HOVER_ROUND_MS) * HOVER_ROUND_MS,
       });
     };
@@ -66,8 +64,8 @@ if (matchMedia("(hover: hover)").matches) {
         startMs = performance.now();
       }
     });
-    card.addEventListener("pointerleave", flush);
-    addEventListener("pagehide", flush);
-    document.addEventListener("visibilitychange", () => document.hidden && flush());
+    card.addEventListener("pointerleave", sendHover);
+    addEventListener("pagehide", sendHover);
+    document.addEventListener("visibilitychange", () => document.hidden && sendHover());
   }
 }

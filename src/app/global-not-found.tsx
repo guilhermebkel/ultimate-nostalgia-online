@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { UnoLogoIcon } from "@/components/Icons/UnoLogoIcon";
 import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 
-const locale = SiteDataUtil.localeOf(SiteDataUtil.SITE.defaultLocale);
+const locale = SiteDataUtil.getLocale(SiteDataUtil.SITE.defaultLocale);
 
 // Why: Next adds the noindex tag to a not-found page by itself, so the metadata does not repeat it.
 export const metadata: Metadata = { title: locale.notFound.title };

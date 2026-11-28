@@ -1,4 +1,3 @@
-// Why: Oxlint loads this file as a JS plugin (.oxlintrc.json), so each rule is written once, here, for both linters. zerod keeps its rules in one file too.
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import tseslint from "typescript-eslint";
@@ -48,7 +47,7 @@ const commentMarker = {
   },
 };
 
-// Why: the map is the only list of folders the rule covers. `src/components/`, `src/app/`, `src/data/`, `src/locales/`, `src/scripts/`, `scripts/`, `tests/` and `e2e/` are outside it (ADR 0008), like `scripts/` and `e2e/` in tocomevidencia.
+// Why: the map is the only list of folders the rule covers. `src/components/`, `src/app/`, `src/data/`, `src/locales/`, `src/scripts/`, `src/embeds/`, `scripts/`, `tests/` and `e2e/` are outside it (ADR 0008), like `scripts/` and `e2e/` in tocomevidencia.
 const SUFFIX_BY_FOLDER = {
   Adapters: "Adapter",
   Builders: "Builder",
@@ -776,6 +775,442 @@ const arrowFunction = {
   },
 };
 
+const PROTOCOL_FILE = /Protocol\.ts$/;
+const DECLARATION_SELECTOR = [
+  "FunctionDeclaration",
+  "ClassDeclaration",
+  "MethodDefinition",
+  "TSAbstractMethodDefinition",
+  "TSDeclareFunction",
+  "TSInterfaceDeclaration",
+  "TSTypeAliasDeclaration",
+  "TSPropertySignature",
+  "PropertyDefinition[value.type=/FunctionExpression$/]",
+  "VariableDeclaration:has(> VariableDeclarator[init.type=/FunctionExpression$/])",
+].join(", ");
+
+const isToolComment = (comment) => comment.type === "Shebang" || TOOL_DIRECTIVE.test(getFirstLine(comment));
+
+const findDeclarationAnchor = (node) => {
+  return EXPORT_TYPES.has(node.parent?.type) ? node.parent : node;
+};
+
+const commentPlacement = {
+  meta: {
+    type: "suggestion",
+    messages: {
+      header: "Delete this file header: a comment sits next to the line whose hidden rule it explains.",
+      protocol:
+        "Delete this comment: a type doesn't apply rules. Put the rule next to the code that applies it, and units or meaning in the name.",
+      declaration:
+        "Move this comment next to the line inside where its rule happens, or delete it if the name and code already say it.",
+    },
+  },
+  create(context) {
+    const { sourceCode } = context;
+    const isProtocol = PROTOCOL_FILE.test(context.filename);
+    const firstCodeAt = sourceCode.ast.body[0]?.range[0] ?? Number.POSITIVE_INFINITY;
+    const report = (comments, messageId) => {
+      let previousEndLine = -1;
+      for (const comment of comments.filter((candidate) => !isToolComment(candidate))) {
+        const isContinuation = comment.loc.start.line === previousEndLine + 1;
+        previousEndLine = comment.loc.end.line;
+        if (!isContinuation) {
+          context.report({ loc: comment.loc, messageId });
+        }
+      }
+    };
+    const reportDeclaration = (node) => {
+      if (isProtocol) {
+        return;
+      }
+      const leading = sourceCode.getCommentsBefore(findDeclarationAnchor(node));
+      report(
+        leading.filter((comment) => comment.range[0] >= firstCodeAt),
+        "declaration",
+      );
+    };
+    return {
+      Program() {
+        const comments = sourceCode.getAllComments();
+        if (isProtocol) {
+          report(comments, "protocol");
+          return;
+        }
+        report(
+          comments.filter((comment) => comment.range[1] <= firstCodeAt),
+          "header",
+        );
+      },
+      [DECLARATION_SELECTOR]: reportDeclaration,
+    };
+  },
+};
+const classMatchesFile = {
+  meta: {
+    type: "suggestion",
+    messages: { mismatch: 'Class "{{name}}" lives in "{{file}}"; name the file after its one class.' },
+  },
+  create(context) {
+    const stem = getFileStem(context.filename);
+    return {
+      "Program > ClassDeclaration, Program > ExportNamedDeclaration > ClassDeclaration"(node) {
+        const name = node.id?.name;
+        if (name && name !== stem) {
+          context.report({ node: node.id, messageId: "mismatch", data: { name, file: stem } });
+        }
+      },
+    };
+  },
+};
+const ALLOWED_VERBS = new Set([
+  "get",
+  "find",
+  "build",
+  "parse",
+  "read",
+  "load",
+  "save",
+  "create",
+  "update",
+  "delete",
+  "remove",
+  "add",
+  "list",
+  "render",
+  "format",
+  "convert",
+  "resolve",
+  "map",
+  "merge",
+  "filter",
+  "select",
+  "check",
+  "validate",
+  "send",
+  "fetch",
+  "open",
+  "close",
+  "handle",
+  "translate",
+  "apply",
+  "compute",
+  "search",
+  "show",
+  "write",
+  "insert",
+  "set",
+  "register",
+  "start",
+  "stop",
+  "run",
+  "execute",
+  "emit",
+  "log",
+  "redact",
+  "sanitize",
+  "normalize",
+  "extract",
+  "collect",
+  "count",
+  "sort",
+  "split",
+  "join",
+  "truncate",
+  "wrap",
+  "assert",
+  "ensure",
+  "mark",
+  "reset",
+  "clear",
+  "scroll",
+  "focus",
+  "toggle",
+  "submit",
+  "upload",
+  "download",
+  "generate",
+  "assign",
+  "attach",
+  "detect",
+  "classify",
+  "score",
+  "rank",
+  "match",
+  "enrich",
+  "decode",
+  "encode",
+  "hash",
+  "sign",
+  "verify",
+  "authorize",
+  "login",
+  "logout",
+  "retry",
+  "wait",
+  "sleep",
+  "stream",
+  "consume",
+  "publish",
+  "subscribe",
+  "track",
+  "record",
+  "mask",
+  "strip",
+  "trim",
+  "pick",
+  "omit",
+  "group",
+  "index",
+  "seed",
+  "migrate",
+  "connect",
+  "disconnect",
+  "invoke",
+  "call",
+  "dispatch",
+  "enqueue",
+  "schedule",
+  "cancel",
+  "abort",
+  "approve",
+  "reject",
+  "accept",
+  "confirm",
+  "dismiss",
+  "expire",
+  "refresh",
+  "sync",
+  "copy",
+  "move",
+  "rename",
+  "replace",
+  "reduce",
+  "flatten",
+  "dedupe",
+  "deduplicate",
+  "chunk",
+  "limit",
+  "cap",
+  "clamp",
+  "round",
+  "estimate",
+  "calculate",
+  "measure",
+  "summarize",
+  "describe",
+  "explain",
+  "translate",
+  "transform",
+  "serialize",
+  "deserialize",
+  "stringify",
+  "interpolate",
+  "inject",
+  "provide",
+  "wire",
+  "bind",
+  "unwrap",
+  "peek",
+  "pop",
+  "push",
+  "shift",
+  "take",
+  "drop",
+  "skip",
+  "keep",
+  "hide",
+  "display",
+  "draw",
+  "paint",
+  "mount",
+  "unmount",
+  "init",
+  "initialize",
+  "prepare",
+  "finish",
+  "complete",
+  "commit",
+  "rollback",
+  "lock",
+  "unlock",
+  "acquire",
+  "release",
+  "claim",
+  "grant",
+  "revoke",
+  "deny",
+  "block",
+  "allow",
+  "enable",
+  "disable",
+  "ask",
+  "answer",
+  "reply",
+  "notify",
+  "warn",
+  "fail",
+  "throw",
+  "catch",
+  "report",
+  "trace",
+  "probe",
+  "ping",
+  "poll",
+  "watch",
+  "scan",
+  "crawl",
+  "visit",
+  "walk",
+  "traverse",
+  "diff",
+  "compare",
+  "order",
+  "rate",
+  "label",
+  "tag",
+  "name",
+  "pin",
+  "unpin",
+  "pad",
+  "escape",
+  "unescape",
+  "quote",
+  "fix",
+  "repair",
+  "patch",
+  "post",
+  "put",
+  "make",
+  "use",
+  "stub",
+  "end",
+  "capture",
+  "plan",
+  "stage",
+  "respond",
+  "guard",
+  "observe",
+  "unobserve",
+  "say",
+  "settle",
+  "link",
+  "append",
+  "exchange",
+  "discard",
+  "clean",
+  "combine",
+  "error",
+  "request",
+  "deal",
+  "shuffle",
+  "play",
+  "pass",
+  "project",
+  "listen",
+  "serve",
+  "join",
+  "leave",
+  "reconnect",
+  "destroy",
+  "pause",
+  "resume",
+  "advance",
+  "activate",
+  "give",
+  "export",
+]);
+// Why: the set holds base-form verbs only; prepositions, modals and third-person forms (`fromHtml`, `needsSkill`) are not
+// verbs in it. Predicates (`isX`, `hasX`) and hooks (`useX`) are named by their prefix instead.
+const EXEMPT_NAME = /^((use|on|is|has|should|can|must|was|did)[A-Z]|constructor$|[A-Z]|_)/;
+const CAMEL_WORD = /^[a-z0-9]+/;
+const FUNCTION_VALUE = "[value.type='ArrowFunctionExpression'], [value.type='FunctionExpression']";
+const FUNCTION_INIT = "[init.type='ArrowFunctionExpression'], [init.type='FunctionExpression']";
+
+const verbFunctionName = {
+  meta: {
+    type: "suggestion",
+    messages: {
+      verb: 'Name "{{ name }}" must start with a verb in base form, like get, find, build, parse, read, save or resolve.',
+    },
+  },
+  create(context) {
+    const check = (nameNode) => {
+      const name = nameNode?.name;
+      if (typeof name !== "string" || EXEMPT_NAME.test(name)) {
+        return;
+      }
+      if (!ALLOWED_VERBS.has(CAMEL_WORD.exec(name)?.[0] ?? "")) {
+        context.report({ node: nameNode, messageId: "verb", data: { name } });
+      }
+    };
+    return {
+      "FunctionDeclaration, TSDeclareFunction": (node) => check(node.id),
+      "MethodDefinition[kind='method'][computed=false], TSAbstractMethodDefinition[kind='method'][computed=false]": (
+        node,
+      ) => check(node.key),
+      [`PropertyDefinition[computed=false]:matches(${FUNCTION_VALUE})`]: (node) => check(node.key),
+      [`VariableDeclarator:matches(${FUNCTION_INIT})`]: (node) => check(node.id),
+    };
+  },
+};
+const TYPE_ONLY_STATEMENTS = new Set([
+  "ImportDeclaration",
+  "TSTypeAliasDeclaration",
+  "TSInterfaceDeclaration",
+  "TSEnumDeclaration",
+  "ExportAllDeclaration",
+]);
+
+const isTypeOnlyStatement = (statement) => {
+  if (TYPE_ONLY_STATEMENTS.has(statement.type)) {
+    return true;
+  }
+  const isExport = statement.type === "ExportNamedDeclaration";
+  return isExport && (statement.declaration === null || TYPE_ONLY_STATEMENTS.has(statement.declaration.type));
+};
+
+const protocolTypesOnly = {
+  meta: {
+    type: "problem",
+    messages: {
+      value:
+        "A <Name>Protocol.ts file holds types only (type, interface, enum). Move this value to the <Name>Schema.ts file next to it.",
+    },
+  },
+  create(context) {
+    if (!PROTOCOL_FILE.test(context.filename)) {
+      return {};
+    }
+    return {
+      "Program > *"(statement) {
+        if (!isTypeOnlyStatement(statement)) {
+          context.report({ node: statement, messageId: "value" });
+        }
+      },
+    };
+  },
+};
+const CONTRACT_NAME = /Port$/;
+
+const interfaceForContracts = {
+  meta: {
+    type: "suggestion",
+    messages: {
+      contract: 'Declare "{{name}}" with type. interface is only for the contract of a class, named <Name>Port.',
+    },
+  },
+  create(context) {
+    return {
+      TSInterfaceDeclaration(node) {
+        if (!CONTRACT_NAME.test(node.id.name)) {
+          context.report({ node: node.id, messageId: "contract", data: { name: node.id.name } });
+        }
+      },
+    };
+  },
+};
+
 export default {
   meta: { name: "local" },
   rules: {
@@ -792,5 +1227,10 @@ export default {
     "no-fixed-wait": noFixedWait,
     "no-test-retries": noTestRetries,
     "arrow-function": arrowFunction,
+    "comment-placement": commentPlacement,
+    "class-matches-file": classMatchesFile,
+    "verb-function-name": verbFunctionName,
+    "protocol-types-only": protocolTypesOnly,
+    "interface-for-contracts": interfaceForContracts,
   },
 };

@@ -16,4 +16,5 @@ next-env.d.ts
 /public/fonts/
 /public/fan-tilt.js
 /public/tracking.js
+/public/widget.js
 .eslintcache

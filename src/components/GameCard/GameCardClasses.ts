@@ -8,7 +8,7 @@ const BUTTON =
 export const BUTTON_LIVE = `${BUTTON} h-14 bg-white px-[26px] text-[1.15rem] text-ink hover:-translate-y-0.5 hover:bg-[#ffe27a] active:translate-y-px max-[420px]:w-full max-[420px]:justify-center cta`;
 
 export const SOON_CARD =
-  "group col-span-full flex min-h-[420px] flex-col justify-end pt-[50px] pr-[clamp(20px,2.2vw,32px)] pb-[clamp(16px,1.8vw,26px)] pl-[clamp(20px,2.2vw,32px)] text-white hub:min-h-[340px] [&>.status]:absolute [&>.status]:top-[clamp(16px,1.8vw,24px)] [&>.status]:left-[clamp(20px,2.2vw,32px)] overflow-visible";
+  "group col-span-full flex min-h-[220px] flex-col justify-end pt-[50px] pr-[clamp(20px,2.2vw,32px)] pb-[clamp(16px,1.8vw,26px)] pl-[clamp(20px,2.2vw,32px)] text-white hub:min-h-[240px] [&>.status]:absolute [&>.status]:top-[clamp(16px,1.8vw,24px)] [&>.status]:left-[clamp(20px,2.2vw,32px)] overflow-visible";
 
 export const SOON_COPY = "relative z-[4] text-white grayscale-[.9] brightness-[.97] hub:max-w-[62%]";
 

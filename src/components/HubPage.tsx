@@ -20,7 +20,7 @@ export const HubPage = ({ localeKey }: HubPageProps) => {
       </a>
       <div className="grain" aria-hidden="true" />
       <SiteHeader site={site} locale={locale} />
-      <main id="games" className="relative z-[2] flex-1 px-gutter pt-4 pb-6">
+      <main id="games" className="relative z-[2] mx-auto w-full max-w-content flex-1 px-gutter pt-4 pb-6">
         <div className="grid grid-cols-1 gap-5 hub:grid-cols-2">
           {games.map((game) => (
             <GameCard key={game.id} game={game} locale={locale} />

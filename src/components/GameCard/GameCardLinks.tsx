@@ -15,8 +15,14 @@ export const GameCardLinks = ({ url, cta }: GameCardLinksProps) => (
       aria-hidden="true"
       tabIndex={-1}
     />
-    <div className="relative z-[10] mt-[22px]">
-      <a className={BUTTON_LIVE} href={url} target="_blank" rel="noopener" data-track-click="button">
+    <div className="pointer-events-none relative z-[10] mt-[22px]">
+      <a
+        className={`pointer-events-auto ${BUTTON_LIVE}`}
+        href={url}
+        target="_blank"
+        rel="noopener"
+        data-track-click="button"
+      >
         <span>{cta}</span>
         <ArrowIcon />
       </a>

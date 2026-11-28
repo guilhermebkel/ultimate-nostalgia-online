@@ -1,6 +1,6 @@
 # 0006. Events go to the dataLayer of the owner's GTM
 
-Status: accepted
+Status: superseded by 0010
 
 ## Context
 

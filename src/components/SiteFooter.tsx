@@ -32,7 +32,8 @@ export const SiteFooter = ({ site, locale }: SiteFooterProps) => {
             href={link.href}
             target="_blank"
             rel="noopener"
-            data-track-link={link.track}
+            data-track-event="footer_link_click"
+            data-track-param-link={link.track}
           >
             {link.label}
           </a>

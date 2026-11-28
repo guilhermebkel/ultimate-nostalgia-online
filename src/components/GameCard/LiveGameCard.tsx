@@ -19,8 +19,9 @@ export const LiveGameCard = ({ game, theme, locale, text }: LiveGameCardProps) =
     <section
       id={game.id}
       aria-labelledby={titleId}
-      data-track-card={game.id}
-      data-track-status="live"
+      data-track-hover="game_card_hover"
+      data-track-param-game-id={game.id}
+      data-track-param-status="live"
       data-tilt-card={theme.tilt}
       className={`group ${SLAB} flex flex-col justify-center ${theme.className}`}
     >

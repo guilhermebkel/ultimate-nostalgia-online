@@ -12,13 +12,13 @@ describe("GameCard", () => {
   it("links a live game twice: the button and the banner that covers the card", () => {
     const html = render(GameBuilder.buildLive());
     expect(html.match(/href="https:\/\/zerod\.example"/g)).toHaveLength(2);
-    expect(html).toContain('data-track-status="live"');
+    expect(html).toContain('data-track-param-status="live"');
   });
 
   it("gives a soon game no link at all", () => {
     const html = render(GameBuilder.buildSoon());
     expect(html).not.toContain("<a ");
-    expect(html).toContain('data-track-status="soon"');
+    expect(html).toContain('data-track-param-status="soon"');
     expect(html).toContain(english.status.soon);
   });
 

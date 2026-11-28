@@ -11,7 +11,8 @@ export const GameCardLinks = ({ url, cta }: GameCardLinksProps) => (
       href={url}
       target="_blank"
       rel="noopener"
-      data-track-click="banner"
+      data-track-event="game_card_click"
+      data-track-param-placement="banner"
       aria-hidden="true"
       tabIndex={-1}
     />
@@ -21,7 +22,8 @@ export const GameCardLinks = ({ url, cta }: GameCardLinksProps) => (
         href={url}
         target="_blank"
         rel="noopener"
-        data-track-click="button"
+        data-track-event="game_card_click"
+        data-track-param-placement="button"
       >
         <span>{cta}</span>
         <ArrowIcon />

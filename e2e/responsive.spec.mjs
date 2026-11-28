@@ -83,7 +83,7 @@ for (const name of ["zerod", "heros-play", "pebo", "ogro-party"]) {
   test(`the art of the ${name} card follows the pointer`, { tag: NEEDS_BROWSER }, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
-    const card = page.locator(`[data-track-card="${name}"]`);
+    const card = page.locator(`[data-track-param-game-id="${name}"]`);
     const art = card.locator("[data-tilt-target]");
     await card.scrollIntoViewIfNeeded();
     const box = await card.boundingBox();

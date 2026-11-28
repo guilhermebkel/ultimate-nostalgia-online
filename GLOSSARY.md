@@ -17,4 +17,4 @@
 | **brand kit**                 | The logo, icons and web files in `design/`.                                                                                                              | assets                                     |
 | **tile**                      | One of the three letter blocks of the logo (u, n, o).                                                                                                    | block, box                                 |
 | **share image**               | `og.png`, 1200×630, shown when a link is shared.                                                                                                         | thumbnail, banner                          |
-| **GTM script**                | The owner's Google Tag Manager loader, `https://static.guilherr.me/js/gbkel.js`.                                                                           | analytics, tracker                         |
+| **GTM script**                | The owner's Google Tag Manager loader, `https://static.guilherr.me/js/gbkel.js`.                                                                         | analytics, tracker                         |

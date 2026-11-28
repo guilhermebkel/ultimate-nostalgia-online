@@ -73,7 +73,7 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
       width: 225,
       height: 532,
       className:
-        "absolute left-1/2 bottom-[-3%] z-[3] h-(--ph) w-auto -translate-x-1/2 origin-bottom rotate-[calc(4deg+var(--tilt,0)*1deg)] [filter:drop-shadow(0_14px_16px_rgb(0_0_0/.3))] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[6%] hub:bottom-auto hub:left-auto hub:h-[104%] hub:translate-x-0 hub:-translate-y-1/2",
+        "absolute left-1/2 bottom-[4%] z-[3] h-(--ph) w-auto -translate-x-1/2 origin-bottom rotate-[calc(4deg+var(--tilt,0)*1deg)] [filter:drop-shadow(0_14px_16px_rgb(0_0_0/.3))] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[6%] hub:bottom-auto hub:left-auto hub:h-[84%] hub:translate-x-0 hub:-translate-y-1/2",
     },
   },
   "ogro-party": {

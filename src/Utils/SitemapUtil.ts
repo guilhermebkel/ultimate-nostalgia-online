@@ -3,7 +3,7 @@ import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 
 export class SitemapUtil {
   static build(site: Site, modified: string): string {
-    const entries = site.locales.map((key) => SiteDataUtil.localeOf(key));
+    const entries = site.locales.map((key) => SiteDataUtil.getLocale(key));
     const alternates = entries
       .map(
         (locale) => `    <xhtml:link rel="alternate" hreflang="${locale.htmlLang}" href="${site.url}${locale.path}"/>`,

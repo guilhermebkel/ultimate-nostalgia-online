@@ -3,8 +3,8 @@ import { BUTTON_LIVE } from "./GameCardClasses";
 
 type GameCardLinksProps = { url: string; cta: string };
 
-// Why: the banner link makes the whole card clickable for the pointer, and the button is the one a keyboard and a screen reader reach.
 export const GameCardLinks = ({ url, cta }: GameCardLinksProps) => (
+  // Why: the banner link makes the whole card clickable for the pointer, and the button is the one a keyboard and a screen reader reach.
   <>
     <a
       className="absolute inset-0 z-[9] rounded-[inherit]"

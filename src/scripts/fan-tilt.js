@@ -1,4 +1,3 @@
-// Pointer tilt: a card sets --tilt (degrees) on the art inside it while the pointer moves over the card.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches) {
   for (const card of document.querySelectorAll("[data-tilt-card]")) {
     const target = card.querySelector("[data-tilt-target]");

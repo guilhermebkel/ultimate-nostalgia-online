@@ -9,7 +9,7 @@ type HubPageProps = { localeKey: LocaleKey };
 
 export const HubPage = ({ localeKey }: HubPageProps) => {
   const { SITE: site, GAMES: games } = SiteDataUtil;
-  const locale = SiteDataUtil.localeOf(localeKey);
+  const locale = SiteDataUtil.getLocale(localeKey);
   return (
     <>
       <a
@@ -30,7 +30,7 @@ export const HubPage = ({ localeKey }: HubPageProps) => {
       <SiteFooter site={site} locale={locale} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(JsonLdUtil.graph({ site, locale, games })) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JsonLdUtil.buildGraph({ site, locale, games })) }}
       />
       <script src="/fan-tilt.js" defer />
       <script src="/tracking.js" defer />

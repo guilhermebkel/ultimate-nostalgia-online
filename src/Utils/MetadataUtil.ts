@@ -5,22 +5,22 @@ import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 const THEME_COLOR = "#F5F3EE";
 
 export class MetadataUtil {
-  static viewport(): Viewport {
+  static buildViewport(): Viewport {
     return { width: "device-width", initialScale: 1, themeColor: THEME_COLOR };
   }
 
-  static languages(): Record<string, string> {
+  static buildLanguages(): Record<string, string> {
     const { SITE: site } = SiteDataUtil;
     return Object.fromEntries(
       site.locales.map((key) => {
-        const locale = SiteDataUtil.localeOf(key);
+        const locale = SiteDataUtil.getLocale(key);
         return [locale.htmlLang, `${site.url}${locale.path}`];
       }),
     );
   }
 
-  static page(site: Site, locale: Locale): Metadata {
-    const languages = MetadataUtil.languages();
+  static buildPage(site: Site, locale: Locale): Metadata {
+    const languages = MetadataUtil.buildLanguages();
     const url = `${site.url}${locale.path}`;
     const image = `${site.url}/og.png`;
     return {
@@ -42,9 +42,9 @@ export class MetadataUtil {
         siteName: site.name,
         title: locale.title,
         description: locale.description,
-        url,
         images: [{ url: image, ...SiteDataUtil.SHARE_IMAGE, alt: locale.ogImageAlt }],
         locale: locale.ogLocale,
+        url,
       },
       twitter: { card: "summary_large_image", title: locale.title, description: locale.description, images: [image] },
     };

@@ -1,4 +1,3 @@
-// The panel: a popover above (or below) the floating button on the desktop, a drawer from the edge on the phone.
 export const buildPanelCss = (origin) => `
 .panel{display:none;position:absolute;flex-direction:column;overflow:hidden;width:min(380px,calc(100vw - 32px));height:min(660px,calc(100dvh - var(--by) - 96px));border-radius:28px;background:var(--paper) url("${origin}/img/grain.png") 0 0/160px 160px;box-shadow:0 18px 38px rgb(20 17 15/.35)}
 [data-open=true] .panel{display:flex}

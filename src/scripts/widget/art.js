@@ -1,4 +1,4 @@
-import { h, fromMarkup } from "./dom.js";
+import { buildElement, parseMarkup } from "./dom.js";
 
 // The art of the cards of the site (src/components/GameCard/FanArt.tsx and the images in public/img), redrawn small.
 export const FAN_CARDS = [
@@ -16,26 +16,26 @@ const WHEEL = `<svg viewBox="0 0 256 256" aria-hidden="true"><g>
 <path fill="#397be9" d="M48.00 128.00A80.00 80.00 0 0 1 128.00 48.00L128.00 75.01A52.99 52.99 0 0 0 75.01 128.00Z"/>
 </g></svg>`;
 
-const faceOf = (card) =>
+const buildFace = (card) =>
   card.symbol
     ? [
-        h("span", { class: "co a" }, [card.symbol]),
-        h("span", { class: "n" }, [card.symbol]),
-        h("span", { class: "co b" }, [card.symbol]),
+        buildElement("span", { class: "co a" }, [card.symbol]),
+        buildElement("span", { class: "n" }, [card.symbol]),
+        buildElement("span", { class: "co b" }, [card.symbol]),
       ]
-    : [fromMarkup(WHEEL)];
+    : [parseMarkup(WHEEL)];
 
-const fanCard = (card) =>
-  h(
+const buildFanCard = (card) =>
+  buildElement(
     "div",
     { class: card.isYellow ? "pc y" : "pc", style: `--k:${card.k};--z:${card.z};--c:${card.color}` },
-    faceOf(card),
+    buildFace(card),
   );
 
-const buildFan = () => h("div", { class: "fan art", "aria-hidden": "true" }, FAN_CARDS.map(fanCard));
+const buildFan = () => buildElement("div", { class: "fan art", "aria-hidden": "true" }, FAN_CARDS.map(buildFanCard));
 
 const buildImage = ({ art, origin }) =>
-  h("img", {
+  buildElement("img", {
     class: `art ${art.className}`,
     src: `${origin}${art.src}`,
     width: art.size.width,

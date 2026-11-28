@@ -20,9 +20,9 @@ export const DEFAULTS = {
 
 const pick = (value, allowed, fallback) => (allowed.has(value) ? value : fallback);
 
-const toLength = (value, fallback) => (LENGTH.test(value ?? "") ? value : fallback);
+const parseLength = (value, fallback) => (LENGTH.test(value ?? "") ? value : fallback);
 
-const toWholeNumber = (value, fallback) => {
+const parseWholeNumber = (value, fallback) => {
   const number = Number.parseInt(value, 10);
   return Number.isFinite(number) && number >= 0 ? number : fallback;
 };
@@ -30,11 +30,11 @@ const toWholeNumber = (value, fallback) => {
 export const parseOptions = (dataset) => ({
   layout: pick(dataset.layout, LAYOUTS, DEFAULTS.layout),
   buttonPosition: pick(dataset.buttonPosition, BUTTON_POSITIONS, DEFAULTS.buttonPosition),
-  buttonOffsetX: toWholeNumber(dataset.buttonOffsetX, DEFAULTS.buttonOffsetX),
-  buttonOffsetY: toWholeNumber(dataset.buttonOffsetY, DEFAULTS.buttonOffsetY),
+  buttonOffsetX: parseWholeNumber(dataset.buttonOffsetX, DEFAULTS.buttonOffsetX),
+  buttonOffsetY: parseWholeNumber(dataset.buttonOffsetY, DEFAULTS.buttonOffsetY),
   tabSide: pick(dataset.tabSide, TAB_SIDES, DEFAULTS.tabSide),
-  tabOffsetY: toLength(dataset.tabOffsetY, DEFAULTS.tabOffsetY),
-  zIndex: toWholeNumber(dataset.zIndex, DEFAULTS.zIndex),
+  tabOffsetY: parseLength(dataset.tabOffsetY, DEFAULTS.tabOffsetY),
+  zIndex: parseWholeNumber(dataset.zIndex, DEFAULTS.zIndex),
   game: dataset.game ?? DEFAULTS.game,
   lang: (dataset.lang ?? DEFAULTS.lang).toLowerCase(),
 });

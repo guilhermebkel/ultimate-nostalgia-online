@@ -8,8 +8,8 @@ const WHEEL = [
   { fill: "#397BE9", d: "M48.00 128.00A80.00 80.00 0 0 1 128.00 48.00L128.00 75.01A52.99 52.99 0 0 0 75.01 128.00Z" },
 ];
 
-// Why: the color wheel on the fan's dark card is our own drawing (the four game colors), so the icon library has no equal.
 export const CardWheelIcon = () => (
+  // Why: the color wheel on the fan's dark card is our own drawing (the four game colors), so the icon library has no equal.
   <svg viewBox="0 0 256 256" aria-hidden="true">
     <g>
       {WHEEL.map((slice) => (

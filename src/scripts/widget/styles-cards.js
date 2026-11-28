@@ -1,4 +1,3 @@
-// The game cards: the colors, the art and the button of the cards of the site, at the size of a chat.
 export const CARDS_CSS = `
 .card{position:relative;flex:none;display:flex;flex-direction:column;justify-content:space-between;height:168px;padding:16px;border-radius:22px;background:var(--c);color:#fff;box-shadow:0 10px 22px rgb(20 17 15/.16);transition:translate .3s var(--ease),box-shadow .3s}
 .banner{position:absolute;inset:0;z-index:9;border-radius:inherit}

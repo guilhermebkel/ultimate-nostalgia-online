@@ -12,11 +12,11 @@ export class SiteDataUtil {
 
   private static readonly LOCALE_KEY_TO_LOCALE: Record<LocaleKey, Locale> = { en, "pt-br": ptBr };
 
-  static localeOf(key: LocaleKey): Locale {
+  static getLocale(key: LocaleKey): Locale {
     return SiteDataUtil.LOCALE_KEY_TO_LOCALE[key];
   }
 
-  static urlOf(locale: Locale): string {
+  static getUrl(locale: Locale): string {
     return `${SiteDataUtil.SITE.url}${locale.path}`;
   }
 }

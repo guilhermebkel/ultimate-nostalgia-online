@@ -1,4 +1,3 @@
-// The brand SVGs come from design/svg/ unchanged; this only makes them safe and lets the three tiles hop one by one.
 const TITLE = /<title>[^<]*<\/title>/;
 const ROLE = / role="img"/;
 const TILE = /<rect[^>]*\/><rect[^>]*\/><path[^>]*\/>/g;

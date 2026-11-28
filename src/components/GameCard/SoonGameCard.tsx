@@ -12,9 +12,9 @@ type SoonGameCardProps = {
   text: { name: string; text: string };
 };
 
-// Why: a coming-soon card is not a link, so nothing on it can lead to a game that does not exist yet.
 export const SoonGameCard = ({ game, theme, locale, text }: SoonGameCardProps) => {
   const titleId = `${game.id}-title`;
+  // Why: a coming-soon card is not a link, so nothing on it can lead to a game that does not exist yet.
   return (
     <article
       aria-labelledby={titleId}

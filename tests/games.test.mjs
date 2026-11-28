@@ -6,10 +6,10 @@ const site = readJson("src/data/site.json");
 const games = readJson("src/data/games.json");
 const locales = Object.fromEntries(site.locales.map((key) => [key, readJson(`src/locales/${key}.json`)]));
 
-const keysOf = (value, prefix = "") =>
+const listKeys = (value, prefix = "") =>
   Object.entries(value).flatMap(([key, child]) =>
     typeof child === "object" && child !== null && !Array.isArray(child)
-      ? keysOf(child, `${prefix}${key}.`)
+      ? listKeys(child, `${prefix}${key}.`)
       : [`${prefix}${key}`],
   );
 
@@ -53,7 +53,7 @@ describe("games.json", () => {
 
 describe("locales", () => {
   it("have exactly the same keys in every language", () => {
-    const [first, ...others] = Object.values(locales).map((locale) => keysOf(locale).sort());
+    const [first, ...others] = Object.values(locales).map((locale) => listKeys(locale).sort());
     for (const keys of others) {
       expect(keys).toEqual(first);
     }

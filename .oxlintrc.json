@@ -1,8 +1,14 @@
 {
   "plugins": ["typescript", "react", "jsx-a11y"],
   "jsPlugins": ["eslint-plugin-sonarjs", "./scripts/eslint-local-rules.mjs"],
-  "categories": { "correctness": "error" },
-  "env": { "builtin": true, "node": true, "browser": true },
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "builtin": true,
+    "node": true,
+    "browser": true
+  },
   "ignorePatterns": [
     "dist/",
     ".next/",
@@ -20,8 +26,21 @@
     "prefer-const": "error",
     "no-unused-vars": "error",
     "no-console": "error",
-    "no-magic-numbers": ["error", { "ignore": [0, 1, -1], "ignoreArrayIndexes": true }],
-    "max-lines": ["error", { "max": 150, "skipBlankLines": true, "skipComments": true }],
+    "no-magic-numbers": [
+      "error",
+      {
+        "ignore": [0, 1, -1],
+        "ignoreArrayIndexes": true
+      }
+    ],
+    "max-lines": [
+      "error",
+      {
+        "max": 150,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
     "max-depth": ["error", 3],
     "max-params": ["error", 3],
     "max-classes-per-file": ["error", 1],
@@ -39,7 +58,32 @@
     "local/literal-dispatch": "error",
     "local/map-name": "error",
     "local/known-keys": "error",
-    "local/no-bare-string-field": "error"
+    "local/no-bare-string-field": "error",
+    "local/comment-placement": "error",
+    "local/class-matches-file": "error",
+    "local/verb-function-name": "error",
+    "local/protocol-types-only": "error",
+    "local/interface-for-contracts": "error",
+    "sonarjs/expression-complexity": "error",
+    "sonarjs/no-nested-functions": "error",
+    "sonarjs/no-nested-switch": "error",
+    "sonarjs/no-nested-assignment": "error",
+    "sonarjs/no-nested-incdec": "error",
+    "sonarjs/elseif-without-else": "error",
+    "sonarjs/too-many-break-or-continue-in-loop": "error",
+    "sonarjs/no-alphabetical-sort": "error",
+    "sonarjs/no-all-duplicated-branches": "error",
+    "sonarjs/no-misleading-array-reverse": "error",
+    "sonarjs/misplaced-loop-counter": "error",
+    "sonarjs/function-return-type": "error",
+    "sonarjs/super-linear-regex": "error",
+    "sonarjs/concise-regex": "error",
+    "sonarjs/regex-complexity": "error",
+    "sonarjs/duplicates-in-character-class": "error",
+    "sonarjs/shorthand-property-grouping": "error",
+    "sonarjs/array-constructor": "error",
+    "no-nested-ternary": "error",
+    "prefer-arrow-callback": "error"
   },
   "overrides": [
     {
@@ -53,47 +97,73 @@
     },
     {
       "files": ["scripts/eslint-local-rules.mjs", "scripts/eslint-local-rules.test.mjs"],
-      "rules": { "max-lines": "off" }
+      "rules": {
+        "max-lines": "off"
+      }
     },
     {
       "files": ["src/Utils/**/*.test.ts"],
-      "rules": { "local/describe-target": "error" }
+      "rules": {
+        "local/describe-target": "error"
+      }
     },
     {
       "files": ["src/components/**/*.tsx"],
-      "rules": { "local/one-component-per-file": "error" }
+      "rules": {
+        "local/one-component-per-file": "error"
+      }
     },
     {
       "files": ["src/app/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}"],
-      "rules": { "local/no-inline-svg": "error" }
+      "rules": {
+        "local/no-inline-svg": "error"
+      }
     },
     {
       "files": ["e2e/*.spec.mjs"],
-      "rules": { "local/e2e-tag": "error" }
+      "rules": {
+        "local/e2e-tag": "error"
+      }
     },
     {
       "files": ["e2e/**", "tests/**", "**/*.test.ts", "**/*.test.tsx"],
-      "rules": { "local/no-fixed-wait": "error" }
+      "rules": {
+        "local/no-fixed-wait": "error"
+      }
     },
     {
       "files": ["e2e/**", "playwright.config.mjs"],
-      "rules": { "local/no-test-retries": "error" }
+      "rules": {
+        "local/no-test-retries": "error"
+      }
     },
     {
       "files": ["scripts/**"],
-      "rules": { "no-console": "off", "no-magic-numbers": "off" }
+      "rules": {
+        "no-console": "off",
+        "no-magic-numbers": "off"
+      }
     },
     {
       "files": ["src/app/**"],
-      "rules": { "import/no-default-export": "off" }
+      "rules": {
+        "import/no-default-export": "off"
+      }
     },
     {
       "files": ["src/components/Icons/**"],
-      "rules": { "max-lines": "off", "max-params": "off" }
+      "rules": {
+        "max-lines": "off",
+        "max-params": "off"
+      }
     },
     {
       "files": ["src/scripts/**"],
-      "rules": { "no-magic-numbers": "off", "local/comment-marker": "off", "no-console": "off" }
+      "rules": {
+        "no-magic-numbers": "off",
+        "local/comment-marker": "off",
+        "no-console": "off"
+      }
     }
   ]
 }

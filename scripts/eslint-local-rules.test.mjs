@@ -17,29 +17,34 @@ const plainTester = new RuleTester({ languageOptions: { ecmaVersion: 2024, sourc
 
 const { rules } = eslintLocalRules;
 
-const at = (name, filename) => ({ name, filename, code: "export const value = 1;" });
-const missing = (name, filename) => ({ ...at(name, filename), errors: [{ messageId: "missing" }] });
+const PROTOCOL_FILE = "src/Protocols/ChatProtocol.ts";
+const SERVICE_FILE = "src/Utils/ChatUtil.ts";
+const TIME_UTIL_FILE = "src/Utils/TimeUtil.ts";
+const CHAT_SCHEMA_FILE = "src/Schemas/ChatSchema.ts";
+
+const buildValid = (name, filename) => ({ name, filename, code: "export const value = 1;" });
+const buildMissing = (name, filename) => ({ ...buildValid(name, filename), errors: [{ messageId: "missing" }] });
 
 plainTester.run("file-suffix", rules["file-suffix"], {
   valid: [
-    at("an adapter", "/repo/src/Adapters/GitAdapter.ts"),
-    at("a builder", "/repo/src/Builders/GameBuilder.ts"),
-    at("a protocol", "/repo/src/Protocols/SiteProtocol.ts"),
-    at("a util and its test", "/repo/src/Utils/SitemapUtil.test.ts"),
-    at("a file in a subfolder of a mapped folder", "/repo/src/Utils/Deep/ThingUtil.ts"),
-    at("a barrel", "/repo/src/Utils/index.ts"),
-    at("a component, outside the map", "/repo/src/components/GameCard/LiveGameCard.tsx"),
-    at("a route, outside the map", "/repo/src/app/(en)/page.tsx"),
-    at("a browser script, outside the map", "/repo/src/scripts/fan-tilt.js"),
-    at("a tool script, outside the map", "/repo/scripts/prepare.mjs"),
-    at("a test of the built site, outside the map", "/repo/tests/seo.test.mjs"),
-    at("an e2e spec, outside the map", "/repo/e2e/tracking.spec.mjs"),
+    buildValid("an adapter", "/repo/src/Adapters/GitAdapter.ts"),
+    buildValid("a builder", "/repo/src/Builders/GameBuilder.ts"),
+    buildValid("a protocol", "/repo/src/Protocols/SiteProtocol.ts"),
+    buildValid("a util and its test", "/repo/src/Utils/SitemapUtil.test.ts"),
+    buildValid("a file in a subfolder of a mapped folder", "/repo/src/Utils/Deep/ThingUtil.ts"),
+    buildValid("a barrel", "/repo/src/Utils/index.ts"),
+    buildValid("a component, outside the map", "/repo/src/components/GameCard/LiveGameCard.tsx"),
+    buildValid("a route, outside the map", "/repo/src/app/(en)/page.tsx"),
+    buildValid("a browser script, outside the map", "/repo/src/scripts/fan-tilt.js"),
+    buildValid("a tool script, outside the map", "/repo/scripts/prepare.mjs"),
+    buildValid("a test of the built site, outside the map", "/repo/tests/seo.test.mjs"),
+    buildValid("an e2e spec, outside the map", "/repo/e2e/tracking.spec.mjs"),
   ],
   invalid: [
-    missing("an adapter without the suffix", "/repo/src/Adapters/Git.ts"),
-    missing("a builder without the suffix", "/repo/src/Builders/Game.ts"),
-    missing("a protocol without the suffix", "/repo/src/Protocols/Site.ts"),
-    missing("a util with a plural suffix", "/repo/src/Utils/SitemapUtils.ts"),
+    buildMissing("an adapter without the suffix", "/repo/src/Adapters/Git.ts"),
+    buildMissing("a builder without the suffix", "/repo/src/Builders/Game.ts"),
+    buildMissing("a protocol without the suffix", "/repo/src/Protocols/Site.ts"),
+    buildMissing("a util with a plural suffix", "/repo/src/Utils/SitemapUtils.ts"),
   ],
 });
 
@@ -370,7 +375,7 @@ ruleTester.run("describe-target", rules["describe-target"], {
     },
     {
       name: "a method the class does not have",
-      code: 'describe("SitemapUtil.missing()", () => {});',
+      code: 'describe("SitemapUtil.buildMissing()", () => {});',
       filename: UTIL_TEST,
       errors: [{ messageId: "notPublic" }],
     },
@@ -379,6 +384,165 @@ ruleTester.run("describe-target", rules["describe-target"], {
       code: 'it("a", () => {});',
       filename: UTIL_TEST,
       errors: [{ messageId: "outside" }],
+    },
+  ],
+});
+
+plainTester.run("class-matches-file", rules["class-matches-file"], {
+  valid: [
+    {
+      name: "one exported class named after its file",
+      filename: TIME_UTIL_FILE,
+      code: "export class TimeUtil {}",
+    },
+    {
+      name: "a class expression inside a function is not the file's class",
+      filename: TIME_UTIL_FILE,
+      code: "export class TimeUtil { static make() { return class {}; } }",
+    },
+  ],
+  invalid: [
+    {
+      name: "a second class in the file",
+      filename: "src/Adapters/ClaudeCode/Services/ClaudeCodeInventoryService.ts",
+      code: "class InventoryBuilder {} export class ClaudeCodeInventoryService {}",
+      errors: [{ messageId: "mismatch", data: { name: "InventoryBuilder", file: "ClaudeCodeInventoryService" } }],
+    },
+    {
+      name: "a file named after something else",
+      filename: "src/Utils/SessionFactsFixtureUtil.ts",
+      code: "export class SessionFactsBuilder {}",
+      errors: [{ messageId: "mismatch", data: { name: "SessionFactsBuilder", file: "SessionFactsFixtureUtil" } }],
+    },
+  ],
+});
+
+ruleTester.run("comment-placement", rules["comment-placement"], {
+  valid: [
+    {
+      name: "a comment next to the line whose rule it explains",
+      filename: TIME_UTIL_FILE,
+      code: 'export class TimeUtil {\n  static parse(value: string) {\n    // Why: "3m" means months.\n    return value;\n  }\n}',
+    },
+    {
+      name: "a comment on a constant",
+      filename: "src/Utils/GitUtil.ts",
+      code: 'import { x } from "y";\n// Why: porcelain prints a status and a space first.\nconst OFFSET = 3;',
+    },
+    {
+      name: "tool directives anywhere, even in a type file",
+      filename: "src/Protocols/SessionProtocol.ts",
+      code: "// eslint-disable-next-line no-var\nexport interface ThreadRef { id: string }",
+    },
+  ],
+  invalid: [
+    {
+      name: "a file header",
+      filename: "src/Modules/CLIModule.ts",
+      code: '// Why: the only module that writes to stdout.\n\nimport { x } from "y";',
+      errors: [{ messageId: "header" }],
+    },
+    {
+      name: "any comment in a type file",
+      filename: "src/Protocols/ConfigProtocol.ts",
+      code: "export interface ModelPrice {\n  // Why: USD per million tokens.\n  input: number;\n}",
+      errors: [{ messageId: "protocol" }],
+    },
+    {
+      name: "a comment above a method, once for consecutive lines",
+      filename: "src/Services/StoreService.ts",
+      code: "export class StoreService {\n  // Why: writes atomically,\n  // so a crash never leaves half a file.\n  async writeJson() {}\n}",
+      errors: [{ messageId: "declaration", line: 2 }],
+    },
+    {
+      name: "a comment above an exported class or a function constant",
+      filename: "src/Services/GapService.ts",
+      code: 'import { x } from "y";\n// Why: what the script couldn\'t map.\nexport class GapService {}\n// Why: numeric order.\nconst compare = () => 0;',
+      errors: [
+        { messageId: "declaration", line: 2 },
+        { messageId: "declaration", line: 4 },
+      ],
+    },
+  ],
+});
+
+plainTester.run("verb-function-name", rules["verb-function-name"], {
+  valid: [
+    { name: "a function that starts with a verb", code: "function getBlocks() {}" },
+    { name: "an arrow function that starts with a verb", code: "const buildCard = () => {};" },
+    { name: "a method that starts with a verb", code: "class A { findLicense() {} }" },
+    { name: "a predicate", code: "const isVisible = () => true; function hasLicense() {}" },
+    { name: "a React hook", code: "function useWorkspaceLayout() {}" },
+    { name: "a PascalCase component", code: "function ChatThread() {}\nconst Panel = () => null;" },
+    { name: "a constructor and a getter", code: "class A { constructor() {} get title() { return 1; } }" },
+    { name: "a value that is not a function", code: "const blocks = [];" },
+    { name: "a predicate with a modal prefix", code: "const canEdit = () => true; const mustReview = () => true;" },
+  ],
+  invalid: [
+    {
+      name: "a name that reads as a noun phrase",
+      code: "function blocksOf() {}",
+      errors: [{ messageId: "verb", data: { name: "blocksOf" } }],
+    },
+    {
+      name: "a preposition as the first word",
+      code: "function fromHtml() {}",
+      errors: [{ messageId: "verb", data: { name: "fromHtml" } }],
+    },
+    {
+      name: "a noun or a third-person verb as the first word",
+      code: "const htmlToText = () => {}; function issueList() {} const needsSkill = () => {};",
+      errors: [{ messageId: "verb" }, { messageId: "verb" }, { messageId: "verb" }],
+    },
+    {
+      name: "an arrow function and a method with no verb",
+      code: "const cardOf = () => {};\nclass A { history() {} }",
+      errors: [{ messageId: "verb" }, { messageId: "verb" }],
+    },
+    {
+      name: "a verb stuck to another word",
+      code: "const getter = () => {}; function reader() {}",
+      errors: [{ messageId: "verb" }, { messageId: "verb" }],
+    },
+  ],
+});
+
+ruleTester.run("protocol-types-only", rules["protocol-types-only"], {
+  valid: [
+    {
+      name: "types, interfaces, enums and imports in a Protocol file",
+      filename: PROTOCOL_FILE,
+      code: 'import type { A } from "x"; export type B = A; export interface CPort { run(): void } export enum D { E } export type { A };',
+    },
+    {
+      name: "values in a Schema file",
+      filename: CHAT_SCHEMA_FILE,
+      code: "export const MAX = 1; export function f() {}",
+    },
+    { name: "values in any other file", filename: SERVICE_FILE, code: "export const MAX = 1; export class A {}" },
+  ],
+  invalid: [
+    { name: "a constant", filename: PROTOCOL_FILE, code: "export const MAX = 1;", errors: [{ messageId: "value" }] },
+    {
+      name: "a function and a class",
+      filename: PROTOCOL_FILE,
+      code: "function f() {} export class A {}",
+      errors: [{ messageId: "value" }, { messageId: "value" }],
+    },
+  ],
+});
+
+ruleTester.run("interface-for-contracts", rules["interface-for-contracts"], {
+  valid: [
+    { name: "an interface that is the contract of a class", code: "interface ChatRepositoryPort { find(): void }" },
+    { name: "a type", code: "type Chat = { id: string };" },
+  ],
+  invalid: [
+    { name: "an interface for data", code: "interface Chat { id: string }", errors: [{ messageId: "contract" }] },
+    {
+      name: "an exported interface that extends",
+      code: "export interface Chat extends Base { id: string }",
+      errors: [{ messageId: "contract" }],
     },
   ],
 });

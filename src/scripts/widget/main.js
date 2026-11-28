@@ -1,7 +1,7 @@
 import site from "../../data/site.json";
 import { HOST_ID } from "./constants.js";
 import { createController, watchLayout } from "./controller.js";
-import { h } from "./dom.js";
+import { buildElement } from "./dom.js";
 import { injectFonts } from "./fonts.js";
 import { buildFab, buildTab } from "./launcher.js";
 import { buildModel } from "./model.js";
@@ -12,16 +12,16 @@ import { buildCss } from "./styles.js";
 // The embeddable widget (docs/widget.md): <script src="https://uno.guilherr.me/widget.js" defer></script>
 const script = document.currentScript;
 
-// Why: the fonts and images are served by the same host as this script, so a page that loads it from a mirror gets them from the mirror.
-const originOf = () => {
+const getOrigin = () => {
   try {
+    // Why: the fonts and images are served by the same host as this script, so a page that loads it from a mirror gets them from the mirror.
     return new URL(script.src).origin;
   } catch {
     return site.url;
   }
 };
 
-const rootAttributes = (options) => {
+const buildRootAttributes = (options) => {
   const [vertical, horizontal] = options.buttonPosition.split("-");
   const variables = `--z:${options.zIndex};--bx:${options.buttonOffsetX}px;--by:${options.buttonOffsetY}px;--ty:${options.tabOffsetY}`;
   return {
@@ -40,14 +40,14 @@ const mount = () => {
   }
   const options = parseOptions(script?.dataset ?? {});
   const model = buildModel({ options, hostname: location.hostname, documentLang: document.documentElement.lang });
-  const origin = originOf();
+  const origin = getOrigin();
   const { panel, closeButton } = buildPanel({ model, origin });
   const fab = buildFab(model.text.open);
   const tab = buildTab(model.text.open);
-  const scrim = h("button", { class: "scrim", type: "button", tabindex: "-1", "aria-hidden": "true" });
-  const root = h("div", rootAttributes(options), [scrim, panel, fab, tab]);
-  const host = h("div", { id: HOST_ID });
-  host.attachShadow({ mode: "open" }).append(h("style", {}, [buildCss(origin)]), root);
+  const scrim = buildElement("button", { class: "scrim", type: "button", tabindex: "-1", "aria-hidden": "true" });
+  const root = buildElement("div", buildRootAttributes(options), [scrim, panel, fab, tab]);
+  const host = buildElement("div", { id: HOST_ID });
+  host.attachShadow({ mode: "open" }).append(buildElement("style", {}, [buildCss(origin)]), root);
   injectFonts(origin);
   watchLayout({ root, layout: options.layout });
   createController({ host, root, parts: { closeButton, fab, tab, scrim } });

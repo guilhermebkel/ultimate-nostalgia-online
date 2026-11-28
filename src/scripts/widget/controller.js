@@ -1,6 +1,5 @@
 import { BREAKPOINT_QUERY } from "./constants.js";
 
-// The layout: the floating button on a wide screen, the tab on a phone, unless the page chose one (data-layout).
 export const watchLayout = ({ root, layout }) => {
   if (layout !== "auto") {
     root.dataset.mode = layout;
@@ -14,11 +13,10 @@ export const watchLayout = ({ root, layout }) => {
   query.addEventListener("change", apply);
 };
 
-// Open and close: the buttons, the dark area behind the drawer, Escape, and a press outside the panel.
 export const createController = ({ host, root, parts }) => {
   const { closeButton, fab, tab, scrim } = parts;
   const isOpen = () => root.dataset.open === "true";
-  const launcher = () => ({ tab, button: fab })[root.dataset.mode];
+  const getLauncher = () => ({ tab, button: fab })[root.dataset.mode];
 
   const setOpen = ({ shouldOpen, shouldRestoreFocus }) => {
     root.dataset.open = String(shouldOpen);
@@ -26,8 +24,10 @@ export const createController = ({ host, root, parts }) => {
     tab.setAttribute("aria-expanded", String(shouldOpen));
     if (shouldOpen) {
       closeButton.focus();
-    } else if (shouldRestoreFocus) {
-      launcher().focus();
+      return;
+    }
+    if (shouldRestoreFocus) {
+      getLauncher().focus();
     }
   };
   const toggle = () => setOpen({ shouldOpen: !isOpen(), shouldRestoreFocus: true });

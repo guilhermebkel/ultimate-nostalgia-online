@@ -1,5 +1,3 @@
-// Values shared by the parts of the widget (docs/widget.md).
-// The colors are the tokens of src/app/globals.css; tests/widget.test.mjs keeps the two in step.
 export const HOST_ID = "uno-widget";
 export const FONT_STYLE_ID = "uno-widget-fonts";
 export const BREAKPOINT_QUERY = "(max-width: 899px)";

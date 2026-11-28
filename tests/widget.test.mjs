@@ -1,14 +1,14 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GAME_ID_TO_ART } from "../src/scripts/widget/constants.js";
-import { currentGameIdOf, localeKeyOf } from "../src/scripts/widget/model.js";
+import { getCurrentGameId, getLocaleKey } from "../src/scripts/widget/model.js";
 import { DEFAULTS, parseOptions } from "../src/scripts/widget/options.js";
 import { prepareSvg, wrapTiles } from "../src/scripts/widget/svg.js";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const games = readJson("src/data/games.json");
 const live = games.filter((game) => game.status === "live");
-const widgetBundle = () => readFileSync(new URL("../dist/widget.js", import.meta.url), "utf8");
+const readWidgetBundle = () => readFileSync(new URL("../dist/widget.js", import.meta.url), "utf8");
 
 describe("the options of the script tag", () => {
   it("falls back to the defaults of the prototype when the page sets nothing", () => {
@@ -45,16 +45,16 @@ describe("the options of the script tag", () => {
 
 describe("the model of the widget", () => {
   it("picks the language of the page, then the language of <html>, then the default", () => {
-    expect(localeKeyOf({ lang: "pt-br", documentLang: "en" })).toBe("pt-br");
-    expect(localeKeyOf({ lang: "", documentLang: "pt-BR" })).toBe("pt-br");
-    expect(localeKeyOf({ lang: "", documentLang: "fr" })).toBe("en");
+    expect(getLocaleKey({ lang: "pt-br", documentLang: "en" })).toBe("pt-br");
+    expect(getLocaleKey({ lang: "", documentLang: "pt-BR" })).toBe("pt-br");
+    expect(getLocaleKey({ lang: "", documentLang: "fr" })).toBe("en");
   });
 
   it("knows the current game by the host or by data-game", () => {
     const [first] = live;
-    expect(currentGameIdOf({ game: "", hostname: new URL(first.url).hostname })).toBe(first.id);
-    expect(currentGameIdOf({ game: first.id, hostname: "example.com" })).toBe(first.id);
-    expect(currentGameIdOf({ game: "", hostname: "example.com" })).toBe("");
+    expect(getCurrentGameId({ game: "", hostname: new URL(first.url).hostname })).toBe(first.id);
+    expect(getCurrentGameId({ game: first.id, hostname: "example.com" })).toBe(first.id);
+    expect(getCurrentGameId({ game: "", hostname: "example.com" })).toBe("");
   });
 
   it("has art for every game, so a new game cannot ship a broken card", () => {
@@ -78,7 +78,7 @@ describe("the brand svg", () => {
 
 describe("dist/widget.js", () => {
   it("links every live game and none that is coming soon", () => {
-    const bundle = widgetBundle();
+    const bundle = readWidgetBundle();
     for (const game of live) {
       expect(bundle).toContain(game.url);
     }
@@ -88,7 +88,7 @@ describe("dist/widget.js", () => {
   });
 
   it("is a single file: no import, no require and no placeholder left", () => {
-    const bundle = widgetBundle();
+    const bundle = readWidgetBundle();
     expect(bundle).not.toMatch(/\bimport\s*[({"']|\brequire\(|{{|undefined\//);
   });
 });

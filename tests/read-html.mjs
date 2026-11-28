@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 
-// Why: React writes void tags with a slash, empty attributes as ="" and a few attribute names in camelCase; the tests compare the plain HTML form.
 export const normalizeHtml = (html) =>
   html
+    // Why: React writes void tags with a slash, empty attributes as ="" and a few attribute names in camelCase; the tests compare the plain HTML form.
     .replaceAll("/>", ">")
     .replaceAll('=""', "")
     .replaceAll("hrefLang=", "hreflang=")

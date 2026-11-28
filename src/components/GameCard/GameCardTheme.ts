@@ -84,7 +84,7 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
     art: {
       kind: "ogre",
       className:
-        "absolute right-0 bottom-[5%] z-[3] w-[108px] rotate-[calc(6deg+var(--tilt,0)*1deg)] [filter:drop-shadow(0_14px_16px_rgb(0_0_0/.3))_grayscale(.9)_brightness(.97)] transition-[rotate,scale] duration-[400ms] ease-out group-hover:scale-[1.05] hub:right-[-2%] hub:bottom-[3%] hub:w-[clamp(150px,15vw,230px)] motion-safe:animate-bob-fast",
+        "absolute right-0 bottom-[5%] z-[3] w-[108px] rotate-[calc(6deg+var(--tilt,0)*1deg)] [filter:drop-shadow(0_14px_16px_rgb(0_0_0/.3))_grayscale(.9)_brightness(.97)] transition-[rotate,scale] duration-[400ms] ease-out group-hover:scale-[1.05] hub:right-[4%] hub:bottom-[3%] hub:w-[clamp(150px,15vw,230px)] motion-safe:animate-bob-fast",
     },
   },
 };

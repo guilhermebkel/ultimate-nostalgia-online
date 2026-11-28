@@ -54,6 +54,8 @@ test(
   "a hover of more than half a second on a card is sent when the pointer leaves",
   { tag: CRITICAL_FLOW },
   async ({ page }) => {
+    // Why: the card pops in on load, and a box measured before the page settles misses the card.
+    await page.waitForLoadState("networkidle");
     const card = page.locator('[data-track-card="ogro-party"]');
     await card.scrollIntoViewIfNeeded();
     const box = await card.boundingBox();

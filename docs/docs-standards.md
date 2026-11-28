@@ -13,6 +13,7 @@ What goes in `docs/` and where everything else goes.
 | ----------------------- | ----- |
 | `docs/adding-a-game.md` | guide |
 | `docs/deploying.md`     | guide |
+| `docs/widget.md`        | guide |
 
 ## What a standard never contains
 

@@ -14,6 +14,8 @@
 | A click and a hover push the right events into `dataLayer`                                                   | Playwright          | `e2e/tracking.spec.mjs`                |
 | The page works at real widths: no horizontal scroll, the fan below the button, the 404                       | Playwright          | `e2e/responsive.spec.mjs`              |
 | Nothing breaks WCAG A or AA                                                                                  | Playwright with axe | `e2e/accessibility.spec.mjs`           |
+| The widget's options, texts and art, and `dist/widget.js`                                                    | Vitest              | `tests/widget.test.mjs`                |
+| The widget opens, closes and sits where the page asks, as a button and as a tab                              | Playwright          | `e2e/widget.spec.mjs`                  |
 
 A unit test sits next to its source file (`Foo.test.ts`); a test in `tests/` or `e2e/` is in kebab-case (`seo.test.mjs`, `tracking.spec.mjs`; ADR 0008); a test across files, over the data or over `dist/` is in `tests/`. Tests read `dist/` through `tests/read-html.mjs`, which writes React's HTML in its plain form (`/>`, `hrefLang`). Pick the lowest level that can prove it. A rule about the HTML text is a Vitest test over `dist/`, not a browser test.
 

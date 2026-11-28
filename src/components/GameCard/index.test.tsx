@@ -23,7 +23,10 @@ describe("GameCard", () => {
   });
 
   it("escapes the texts that come from the locale files", () => {
-    const locale = { ...english, games: { ...english.games, "ogro-party": { name: "<b>x</b>", text: "a & b" } } };
+    const locale = {
+      ...english,
+      games: { ...english.games, "ogro-party": { name: "<b>x</b>", text: "a & b", short: "a & b" } },
+    };
     const html = render(GameBuilder.soon(), locale);
     expect(html).not.toContain("<b>x</b>");
     expect(html).toContain("&lt;b&gt;x&lt;/b&gt;");

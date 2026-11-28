@@ -12,25 +12,50 @@
   "githubLink": "GitHub",
   "feedbackLink": "Send feedback",
   "issueLink": "Report an issue",
-  "status": { "live": "Out now", "soon": "Coming soon" },
-  "cta": { "live": "Play now" },
+  "status": {
+    "live": "Out now",
+    "soon": "Coming soon"
+  },
+  "cta": {
+    "live": "Play now"
+  },
+  "widget": {
+    "open": "Open uno",
+    "close": "Close uno",
+    "panel": "uno: other games and help",
+    "home": "uno: see all games",
+    "greetingGame": "Hi! You are playing {game}. Want to see the other uno games? They are all free.",
+    "greetingAny": "Hi! Want to play something else? All the uno games are free.",
+    "help": "Found a problem or have an idea? Tell us.",
+    "helpNav": "Help and feedback",
+    "play": "Play",
+    "current": "You are here"
+  },
   "games": {
     "zerod": {
       "name": "Zerod",
-      "text": "A free card game for up to 12 friends. Open a room, send the code and play in the browser."
+      "text": "A free card game for up to 12 friends. Open a room, send the code and play in the browser.",
+      "short": "A free card game for up to 12 friends."
     },
     "heros-play": {
       "name": "Hero's Play",
-      "text": "A rock rhythm game in the browser. Play the songs, climb the leaderboards and face your friends in multiplayer."
+      "text": "A rock rhythm game in the browser. Play the songs, climb the leaderboards and face your friends in multiplayer.",
+      "short": "A rock rhythm game in the browser."
     },
     "pebo": {
       "name": "Pebo",
-      "text": "Online 3D foosball. Teams of 1, 2 or 4 players. Open a room, send the code and play in the browser."
+      "text": "Online 3D foosball. Teams of 1, 2 or 4 players. Open a room, send the code and play in the browser.",
+      "short": "Online 3D foosball. Teams of 1, 2 or 4 players."
     },
     "ogro-party": {
       "name": "Ogro Party",
-      "text": "Nine minigames in the mud. Up to 8 players, online, in the browser."
+      "text": "Nine minigames in the mud. Up to 8 players, online, in the browser.",
+      "short": "Nine minigames in the mud. Up to 8 players, online."
     }
   },
-  "notFound": { "title": "Page not found - uno", "text": "This page does not exist.", "home": "Back to the games" }
+  "notFound": {
+    "title": "Page not found - uno",
+    "text": "This page does not exist.",
+    "home": "Back to the games"
+  }
 }

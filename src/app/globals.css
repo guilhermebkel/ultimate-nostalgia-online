@@ -35,6 +35,7 @@
 
   --breakpoint-hub: 900px;
   --spacing-gutter: clamp(12px, 2.6vw, 36px);
+  --container-content: 1366px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-pop-1: pop 800ms var(--ease-out) 150ms backwards;

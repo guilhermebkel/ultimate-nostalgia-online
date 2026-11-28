@@ -4,7 +4,7 @@ import type { Locale, Site } from "@/Protocols/SiteProtocol";
 type SiteHeaderProps = { site: Site; locale: Locale };
 
 export const SiteHeader = ({ site, locale }: SiteHeaderProps) => (
-  <header className="relative z-[2] flex flex-col items-center gap-3.5 px-gutter pt-10 pb-8 text-center motion-safe:animate-rise hub:pb-9">
+  <header className="relative z-[2] mx-auto flex w-full max-w-content flex-col items-center gap-3.5 px-gutter pt-10 pb-8 text-center motion-safe:animate-rise hub:pb-9">
     <a className="logo-link flex-none" href="./" aria-label={site.name}>
       <UnoLogoIcon />
     </a>

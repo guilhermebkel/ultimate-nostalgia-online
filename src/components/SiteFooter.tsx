@@ -13,7 +13,7 @@ export const SiteFooter = ({ site, locale }: SiteFooterProps) => {
     { track: "github", href: site.repo, label: locale.githubLink },
   ];
   return (
-    <footer className="relative z-[2] flex min-h-24 items-center justify-between gap-4 px-gutter pt-6 pb-7 text-[.9375rem] font-semibold text-ink-soft max-[560px]:items-start">
+    <footer className="relative z-[2] mx-auto flex min-h-24 w-full max-w-content items-center justify-between gap-4 px-gutter pt-6 pb-7 text-[.9375rem] font-semibold text-ink-soft max-[560px]:items-start">
       <p className="max-[560px]:[&>span:not([aria-hidden])]:block">
         <span className="font-semibold">{locale.expansion.join(" ")}</span>
         <span className="max-[560px]:hidden" aria-hidden="true">

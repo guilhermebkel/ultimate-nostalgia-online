@@ -75,6 +75,8 @@ test("the tab can move to the left edge", { tag: NEEDS_BROWSER }, async ({ page 
 
 for (const width of [390, 1440]) {
   test(`the open widget at ${width}px has no WCAG A or AA violations`, { tag: NEEDS_BROWSER }, async ({ page }) => {
+    // Why: the cards fade in, and axe reads the blended colors of a half-visible card as low contrast; without motion they are final at once.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width, height: 900 });
     await mountWidget(page);
     await page.locator(width > 899 ? "#uno-widget .fab" : "#uno-widget .tab").click();

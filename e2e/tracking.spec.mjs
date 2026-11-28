@@ -20,6 +20,17 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => document.addEventListener("click", (event) => event.preventDefault()));
 });
 
+test("a click beside the button of a live card is a click on the banner", { tag: CRITICAL_FLOW }, async ({ page }) => {
+  const card = page.locator("#zerod");
+  const button = await card.locator('a[data-track-click="button"]').boundingBox();
+  const box = await card.boundingBox();
+  // Why: this point is on the row of the button, far from it: the card is clickable there, not only on the banner.
+  await page.mouse.click(box.x + box.width * 0.75, button.y + button.height / 2);
+  expect(await events(page)).toEqual([
+    { event: "game_card_click", locale: "en", game_id: "zerod", status: "live", placement: "banner" },
+  ]);
+});
+
 test("sends nothing until the visitor does something", { tag: CRITICAL_FLOW }, async ({ page }) => {
   expect(await events(page)).toEqual([]);
 });

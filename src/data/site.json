@@ -9,5 +9,5 @@
   },
   "defaultLocale": "en",
   "locales": ["en", "pt-br"],
-  "gtmScript": "https://static.guilherr.me/js/gtm.js"
+  "gtmScript": "https://static.guilherr.me/js/gbkel.js"
 }

@@ -18,4 +18,4 @@ The site is static files in `dist/`, published to GitHub Pages by `.github/workf
 - Open `https://uno.guilherr.me/` and `/pt-br/`, `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
 - Validate the structured data in the Rich Results Test and validator.schema.org.
 - Add the domain to Google Search Console and Bing Webmaster and submit `sitemap.xml`.
-- Check that the GTM script loads: the owner's file is `https://static.guilherr.me/js/gtm.js`.
+- Check that the GTM script loads: the owner's file is `https://static.guilherr.me/js/gbkel.js`.

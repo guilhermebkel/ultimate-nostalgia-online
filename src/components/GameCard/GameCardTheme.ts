@@ -20,8 +20,7 @@ export type LiveCardTheme = CardBase & {
 
 export type SoonCardTheme = CardBase & {
   status: "soon";
-  // Why: the wordmark replaces the visible title, so the name stays in the page for screen readers.
-  title: { kind: "wordmark" } | { kind: "text"; className: string };
+  title: { className: string };
   art: CardArt;
 };
 
@@ -61,24 +60,27 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
     },
   },
   pebo: {
-    status: "soon",
-    tilt: 10,
-    className: "bg-pebo motion-safe:animate-pop-2",
-    title: { kind: "wordmark" },
+    status: "live",
+    heading: "h2",
+    tilt: 8,
+    className:
+      "col-span-full min-h-[420px] overflow-visible bg-pebo p-(--pad) pb-[calc(var(--pad)+var(--ph)*.85)] text-white [--pad:clamp(24px,3.2vw,48px)] [--ph:250px] hub:min-h-[340px] hub:pb-(--pad) motion-safe:animate-pop-2",
+    titleClassName: "mt-[14px] text-[clamp(2.6rem,1rem+4.4vw,5.2rem)] leading-[.95]",
+    textClassName: "mt-4",
     art: {
       kind: "image",
       src: "/img/pebo-figure.png",
       width: 225,
       height: 532,
       className:
-        "absolute right-[4%] bottom-[-3%] z-[3] h-full w-auto origin-bottom rotate-[calc(4deg+var(--tilt,0)*1deg)] [filter:drop-shadow(0_14px_16px_rgb(0_0_0/.3))_grayscale(.9)_brightness(.97)] transition-[rotate,scale] duration-[400ms] ease-out group-hover:scale-[1.05] hub:right-[6%] hub:h-[104%] motion-safe:animate-bob-slow",
+        "absolute left-1/2 bottom-[-3%] z-[3] h-(--ph) w-auto -translate-x-1/2 origin-bottom rotate-[calc(4deg+var(--tilt,0)*1deg)] [filter:drop-shadow(0_14px_16px_rgb(0_0_0/.3))] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[6%] hub:bottom-auto hub:left-auto hub:h-[104%] hub:translate-x-0 hub:-translate-y-1/2",
     },
   },
   "ogro-party": {
     status: "soon",
     tilt: 10,
     className: "bg-ogro motion-safe:animate-pop-3",
-    title: { kind: "text", className: "text-[clamp(2.2rem,.8rem+2.6vw,3.6rem)]" },
+    title: { className: "text-[clamp(2.2rem,.8rem+2.6vw,3.6rem)]" },
     art: {
       kind: "ogre",
       className:

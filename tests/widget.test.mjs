@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { GAME_ID_TO_ART } from "../src/scripts/widget/constants.js";
-import { getCurrentGameId, getLocaleKey } from "../src/scripts/widget/model.js";
-import { DEFAULTS, parseOptions } from "../src/scripts/widget/options.js";
-import { prepareSvg, wrapTiles } from "../src/scripts/widget/svg.js";
+import { GAME_ID_TO_ART } from "../src/embeds/widget/constants.js";
+import { getCurrentGameId, getLocaleKey } from "../src/embeds/widget/model.js";
+import { DEFAULTS, parseOptions } from "../src/embeds/widget/options.js";
+import { prepareSvg, wrapTiles } from "../src/embeds/widget/svg.js";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const games = readJson("src/data/games.json");

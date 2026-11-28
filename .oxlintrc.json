@@ -158,7 +158,7 @@
       }
     },
     {
-      "files": ["src/scripts/**"],
+      "files": ["src/scripts/**", "src/embeds/**"],
       "rules": {
         "no-magic-numbers": "off",
         "local/comment-marker": "off",

@@ -15,7 +15,7 @@ const SCRIPTS = ["fan-tilt.js", "tracking.js"];
 const buildWidget = () =>
   build({
     // Why: the widget is one file that other sites embed, so its modules, games.json and the brand SVGs are bundled into it.
-    entryPoints: [join(root, "src/scripts/widget/main.js")],
+    entryPoints: [join(root, "src/embeds/widget/main.js")],
     outfile: join(publicDir, "widget.js"),
     bundle: true,
     format: "iife",

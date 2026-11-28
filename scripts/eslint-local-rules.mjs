@@ -47,7 +47,7 @@ const commentMarker = {
   },
 };
 
-// Why: the map is the only list of folders the rule covers. `src/components/`, `src/app/`, `src/data/`, `src/locales/`, `src/scripts/`, `scripts/`, `tests/` and `e2e/` are outside it (ADR 0008), like `scripts/` and `e2e/` in tocomevidencia.
+// Why: the map is the only list of folders the rule covers. `src/components/`, `src/app/`, `src/data/`, `src/locales/`, `src/scripts/`, `src/embeds/`, `scripts/`, `tests/` and `e2e/` are outside it (ADR 0008), like `scripts/` and `e2e/` in tocomevidencia.
 const SUFFIX_BY_FOLDER = {
   Adapters: "Adapter",
   Builders: "Builder",

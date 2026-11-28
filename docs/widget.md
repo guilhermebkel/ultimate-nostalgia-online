@@ -36,14 +36,14 @@ An invalid value falls back to its default. Put the tag before `</body>` or use 
 
 ## How it is built
 
-- Source: `src/scripts/widget/`. `main.js` reads the options and mounts the Shadow DOM; `model.js` joins `games.json` and the locales; `panel.js`, `card.js` and `launcher.js` build the markup; `styles*.js` hold the CSS; `controller.js` opens, closes and picks the layout.
+- Source: `src/embeds/widget/`. `main.js` reads the options and mounts the Shadow DOM; `model.js` joins `games.json` and the locales; `panel.js`, `card.js` and `launcher.js` build the markup; `styles*.js` hold the CSS; `controller.js` opens, closes and picks the layout.
 - `scripts/prepare.mjs` bundles it into `public/widget.js` (esbuild, one IIFE). It is git-ignored.
 - The visual spec is the Design prototype: the button is the app icon with a yellow outline and a slow float, the tab has the same outline and hides while the drawer is open.
 - Texts are in the `widget` block of each file in `src/locales/`, and each game has a `short` line there.
 
 ## A new game in the widget
 
-`games.json` and the locales (`docs/adding-a-game.md`) are enough for the list. Add one entry for the id in `GAME_ID_TO_ART` (`src/scripts/widget/constants.js`): its card color and `fan`, `image` (with `src`, `size`, `className`) or `none`.
+`games.json` and the locales (`docs/adding-a-game.md`) are enough for the list. Add one entry for the id in `GAME_ID_TO_ART` (`src/embeds/widget/constants.js`): its card color and `fan`, `image` (with `src`, `size`, `className`) or `none`.
 
 ## Check it by hand
 

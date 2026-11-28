@@ -47,7 +47,7 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
     heading: "h2",
     tilt: 8,
     className:
-      "col-span-full min-h-[420px] overflow-visible bg-heros p-(--pad) pb-[calc(var(--pad)+var(--pw)+36px)] text-[#f6e7c8] [--pad:clamp(24px,3.2vw,48px)] [--pw:min(62vw,300px)] hub:min-h-[340px] hub:pb-(--pad) motion-safe:animate-pop-2",
+      "col-span-full min-h-[420px] overflow-visible bg-heros p-(--pad) pb-[calc(var(--pad)+var(--pw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--pw:min(62vw,300px)] hub:min-h-[340px] hub:pb-(--pad) motion-safe:animate-pop-2",
     titleClassName: "mt-[14px] text-[clamp(2.6rem,1rem+4.4vw,5.2rem)] leading-[.95]",
     textClassName: "mt-4",
     art: {

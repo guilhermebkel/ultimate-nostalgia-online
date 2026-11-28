@@ -18,8 +18,9 @@ export const SoonGameCard = ({ game, theme, locale, text }: SoonGameCardProps) =
   return (
     <article
       aria-labelledby={titleId}
-      data-track-card={game.id}
-      data-track-status="soon"
+      data-track-hover="game_card_hover"
+      data-track-param-game-id={game.id}
+      data-track-param-status="soon"
       data-tilt-card={theme.tilt}
       className={`${SLAB} ${SOON_CARD} ${theme.className}`}
     >

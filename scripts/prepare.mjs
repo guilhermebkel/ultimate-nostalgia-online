@@ -10,7 +10,7 @@ const FONTS = [
   ["@fontsource-variable/fredoka", "fredoka-latin-wght-normal.woff2", "fredoka.woff2"],
   ["@fontsource-variable/figtree", "figtree-latin-wght-normal.woff2", "figtree.woff2"],
 ];
-const SCRIPTS = ["fan-tilt.js", "tracking.js"];
+const SCRIPTS = ["fan-tilt.js"];
 
 const buildWidget = () =>
   build({

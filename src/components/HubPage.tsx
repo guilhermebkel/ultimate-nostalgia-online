@@ -33,7 +33,6 @@ export const HubPage = ({ localeKey }: HubPageProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JsonLdUtil.buildGraph({ site, locale, games })) }}
       />
       <script src="/fan-tilt.js" defer />
-      <script src="/tracking.js" defer />
     </>
   );
 };

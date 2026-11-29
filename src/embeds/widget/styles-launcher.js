@@ -26,9 +26,9 @@ export const LAUNCHER_CSS = `
 [data-side=right] .tab{right:0;border-right:0;border-radius:16px 0 0 16px}
 [data-side=left] .tab{left:0;border-left:0;border-radius:0 16px 16px 0}
 [data-side=left] .chev{scale:-1 1}
-[data-mode=tab] .fab,[data-mode=button] .tab,[data-mode=tab][data-open=true] .tab{display:none}
+[data-mode=tab] .fab,[data-mode=button] .tab,[data-mode=tab][data-open=true] .tab,[data-mode=tab][data-closing=true] .tab{display:none}
 .scrim{display:none;position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:rgb(20 17 15/.55)}
-[data-mode=tab][data-open=true] .scrim{display:block}
+[data-mode=tab][data-open=true] .scrim,[data-mode=tab][data-closing=true] .scrim{display:block}
 @media (prefers-reduced-motion:no-preference){
 @keyframes bob{50%{translate:0 -8px}}
 @keyframes hop{0%,16%,100%{translate:0 0}8%{translate:0 -22px}}

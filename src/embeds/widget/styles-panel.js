@@ -1,6 +1,9 @@
+import { PANEL_MS } from "./constants.js";
+
 export const buildPanelCss = (origin) => `
 .panel{display:none;position:absolute;flex-direction:column;overflow:hidden;width:min(380px,calc(100vw - 32px));height:min(660px,calc(100dvh - var(--by) - 96px));border-radius:28px;background:var(--paper) url("${origin}/img/grain.png") 0 0/160px 160px;box-shadow:0 18px 38px rgb(20 17 15/.35)}
-[data-open=true] .panel{display:flex}
+[data-open=true] .panel,[data-closing=true] .panel{display:flex}
+[data-closing=true] .panel{pointer-events:none}
 [data-mode=button][data-v=bottom] .panel{bottom:calc(var(--by) + 80px)}
 [data-mode=button][data-v=top] .panel{top:calc(var(--by) + 80px)}
 [data-mode=button][data-h=right] .panel{right:var(--bx)}
@@ -24,9 +27,17 @@ export const buildPanelCss = (origin) => `
 @media (prefers-reduced-motion:no-preference){
 @keyframes float{from{opacity:0;translate:0 14px;scale:.97}}
 @keyframes slide{from{opacity:0;translate:calc(var(--nudge)*40px) 0}}
+@keyframes floatOut{to{opacity:0;translate:0 14px;scale:.97}}
+@keyframes slideOut{to{opacity:0;translate:calc(var(--nudge)*40px) 0}}
+@keyframes fade{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
 @keyframes rise{from{opacity:0;translate:0 12px}}
-[data-open=true] .panel{animation:float .3s var(--ease)}
-[data-mode=tab][data-open=true] .panel{animation:slide .3s var(--ease)}
+[data-open=true] .panel{animation:float ${PANEL_MS}ms var(--ease)}
+[data-mode=tab][data-open=true] .panel{animation:slide ${PANEL_MS}ms var(--ease)}
+[data-closing=true] .panel{animation:floatOut ${PANEL_MS}ms var(--ease) forwards}
+[data-mode=tab][data-closing=true] .panel{animation:slideOut ${PANEL_MS}ms var(--ease) forwards}
+[data-open=true] .scrim{animation:fade ${PANEL_MS}ms var(--ease)}
+[data-closing=true] .scrim{animation:fadeOut ${PANEL_MS}ms var(--ease) forwards}
 .bubble,.links{animation:rise .6s var(--ease) var(--d,0ms) backwards}
 }
 `;

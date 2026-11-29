@@ -27,6 +27,7 @@ const buildRootAttributes = (options) => {
   return {
     class: "root",
     "data-open": "false",
+    "data-closing": "false",
     "data-v": vertical,
     "data-h": horizontal,
     "data-side": options.tabSide,

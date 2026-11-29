@@ -1,6 +1,8 @@
 export const HOST_ID = "uno-widget";
 export const FONT_STYLE_ID = "uno-widget-fonts";
 export const BREAKPOINT_QUERY = "(max-width: 899px)";
+export const MOTION_QUERY = "(prefers-reduced-motion: no-preference)";
+export const PANEL_MS = 300;
 export const DEFAULT_Z_INDEX = 2147483000;
 export const FAB_SIZE_PX = 64;
 export const FAB_GAP_PX = 16;

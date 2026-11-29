@@ -73,6 +73,47 @@ test("the tab can move to the left edge", { tag: NEEDS_BROWSER }, async ({ page 
   expect(box.x).toBe(0);
 });
 
+test(
+  "the panel stays while it closes, then goes, and the focus returns to the button",
+  { tag: NEEDS_BROWSER },
+  async ({ page }) => {
+    await page.clock.install();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await mountWidget(page);
+    await getFab(page).click();
+    await getPanel(page).getByRole("button").first().click();
+    await expect(page.locator("#uno-widget .root")).toHaveAttribute("data-closing", "true");
+    await expect(getPanel(page)).toBeVisible();
+    await page.clock.runFor(1000);
+    await expect(getPanel(page)).toBeHidden();
+    await expect(getFab(page)).toBeFocused();
+  },
+);
+
+test("the drawer slides out before the tab comes back", { tag: NEEDS_BROWSER }, async ({ page }) => {
+  await page.clock.install();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mountWidget(page);
+  await getTab(page).click();
+  await getPanel(page).getByRole("button").first().click();
+  await expect(getPanel(page)).toBeVisible();
+  await expect(getTab(page)).toBeHidden();
+  await page.clock.runFor(1000);
+  await expect(getPanel(page)).toBeHidden();
+  await expect(getTab(page)).toBeVisible();
+  await expect(getTab(page)).toBeFocused();
+});
+
+test("with reduced motion the panel closes at once", { tag: NEEDS_BROWSER }, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await mountWidget(page);
+  await getFab(page).click();
+  await getPanel(page).getByRole("button").first().click();
+  await expect(getPanel(page)).toBeHidden();
+  await expect(page.locator("#uno-widget .root")).toHaveAttribute("data-closing", "false");
+});
+
 for (const width of [390, 1440]) {
   test(`the open widget at ${width}px has no WCAG A or AA violations`, { tag: NEEDS_BROWSER }, async ({ page }) => {
     // Why: the cards fade in, and axe reads the blended colors of a half-visible card as low contrast; without motion they are final at once.

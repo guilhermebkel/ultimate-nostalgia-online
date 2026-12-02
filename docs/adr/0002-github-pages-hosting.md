@@ -1,6 +1,6 @@
 # 0002. GitHub Pages hosting
 
-Status: accepted
+Status: accepted; the publishing trigger is amended by [0011](0011-manual-release-of-the-site.md) (a manual release, not every push to `main`)
 
 ## Context
 

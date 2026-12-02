@@ -39,7 +39,7 @@ Playwright needs a browser once: `pnpm exec playwright install chromium`.
 
 ## Deploys
 
-Every push to `main` is published to GitHub Pages by `.github/workflows/deploy.yml`. One-time setup (Pages source, DNS, HTTPS) is in [`docs/deploying.md`](docs/deploying.md).
+The site is published to GitHub Pages by hand: Actions, Release, Run workflow, on `main`. A merge alone does not publish it ([ADR 0011](docs/adr/0011-manual-release-of-the-site.md)). One-time setup (Pages source, DNS, HTTPS) is in [`docs/deploying.md`](docs/deploying.md).
 
 ## FAQ
 

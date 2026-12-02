@@ -1,6 +1,6 @@
 # Deploying
 
-The site is static files in `dist/`, published to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main` (and by hand with "Run workflow").
+The site is static files in `dist/`, published to GitHub Pages by `.github/workflows/release.yml`. It runs by hand only: Actions, Release, Run workflow, on `main`. A push to `main` does not publish the site ([ADR 0011](adr/0011-manual-release-of-the-site.md)).
 
 ## One-time setup
 
@@ -11,7 +11,7 @@ The site is static files in `dist/`, published to GitHub Pages by `.github/workf
 
 ## Each deploy
 
-`deploy.yml` runs `pnpm build`, uploads `dist/` with `actions/upload-pages-artifact` and publishes it with `actions/deploy-pages`. A pull request does not deploy: look at it with `pnpm dev`, or download the `dist` artifact of its CI run.
+`release.yml` first requires a green `ci.yml` on the commit of `main` being released, then runs `pnpm build`, uploads `dist/` with `actions/upload-pages-artifact` and publishes it with `actions/deploy-pages`. It does not run the tests again. Merging to `main` publishes nothing until the release runs. A pull request does not deploy: look at it with `pnpm dev`, or download the `dist` artifact of its CI run.
 
 ## After the first deploy
 

@@ -38,23 +38,23 @@ One pnpm package. Next.js with a static export: Server Components only, the HTML
 
 ## How to act on a task
 
-| When                                                                                    | Read                                                | Run                            |
-| --------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------ |
-| Starting a session                                                                      | `README.md`, `GLOSSARY.md`                          | `nvm use`, `pnpm ensure-deps`  |
-| Given a GitHub issue number                                                             | `docs/agents/issue-tracker.md`                      | `gh issue view <n> --comments` |
-| Triage labels on an issue                                                               | `docs/agents/triage-labels.md`                      | none                           |
-| Domain terms or an ADR                                                                  | `docs/agents/domain.md`, `GLOSSARY.md`, `docs/adr/` | none                           |
-| Writing or changing code or markup                                                      | `docs/code-standards.md`                            | `pnpm check`                   |
-| Writing or changing tests                                                               | `docs/test-standards.md`                            | `pnpm test`                    |
-| Text the visitor reads                                                                  | `docs/copy-standards.md`                            | none                           |
-| Anything that search engines or AI assistants read (head, JSON-LD, sitemap, `llms.txt`) | `docs/seo-standards.md`                             | `pnpm test`                    |
-| Adding a game                                                                           | `docs/adding-a-game.md`                             | `pnpm check`                   |
-| Embedding the widget in a game, or changing it                                          | `docs/widget.md`                                    | `pnpm check`                   |
-| Brand, logo or icons                                                                    | `design/README.md`                                  | none                           |
-| Events sent to Google Analytics                                                         | `docs/tracking-standards.md`                        | `pnpm test`                    |
-| Deploying or changing the domain                                                        | `docs/deploying.md`                                 | none                           |
-| Writing or moving docs under `docs/`                                                    | `docs/docs-standards.md`                            | none                           |
-| Changing the harness (lint rules, scripts, `AGENTS.md`)                                 | `docs/harness-standards.md`                         | `pnpm check:changed`           |
+| When                                                                                    | Read                                                | Run                                        |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------ |
+| Starting a session                                                                      | `README.md`, `GLOSSARY.md`                          | `nvm use`, `pnpm ensure-deps`              |
+| Given a GitHub issue number                                                             | `docs/agents/issue-tracker.md`                      | `gh issue view <n> --comments`             |
+| Triage labels on an issue                                                               | `docs/agents/triage-labels.md`                      | none                                       |
+| Domain terms or an ADR                                                                  | `docs/agents/domain.md`, `GLOSSARY.md`, `docs/adr/` | none                                       |
+| Writing or changing code or markup                                                      | `docs/code-standards.md`                            | `pnpm check`                               |
+| Writing or changing tests                                                               | `docs/test-standards.md`                            | `pnpm test`                                |
+| Text the visitor reads                                                                  | `docs/copy-standards.md`                            | none                                       |
+| Anything that search engines or AI assistants read (head, JSON-LD, sitemap, `llms.txt`) | `docs/seo-standards.md`                             | `pnpm test`                                |
+| Adding a game                                                                           | `docs/adding-a-game.md`                             | `pnpm check`                               |
+| Embedding the widget in a game, or changing it                                          | `docs/widget.md`                                    | `pnpm check`                               |
+| Brand, logo or icons                                                                    | `design/README.md`                                  | none                                       |
+| Events sent to Google Analytics                                                         | `docs/tracking-standards.md`                        | `pnpm test`                                |
+| Deploying or changing the domain                                                        | `docs/deploying.md`                                 | Actions, Release, Run workflow (on `main`) |
+| Writing or moving docs under `docs/`                                                    | `docs/docs-standards.md`                            | none                                       |
+| Changing the harness (lint rules, scripts, `AGENTS.md`)                                 | `docs/harness-standards.md`                         | `pnpm check:changed`                       |
 
 ## Rules
 

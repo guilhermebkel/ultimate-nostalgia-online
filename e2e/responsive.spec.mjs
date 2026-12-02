@@ -86,6 +86,8 @@ for (const name of ["zerod", "heros-play", "pebo", "ogro-party"]) {
     const card = page.locator(`[data-track-param-game-id="${name}"]`);
     const art = card.locator("[data-tilt-target]");
     await card.scrollIntoViewIfNeeded();
+    // Why: the card scales in on load (pop), so a box measured before the entrance ends is not where the card finally sits, and the pointer would end up inside it.
+    await card.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
     const box = await card.boundingBox();
     await page.mouse.move(box.x + box.width * 0.9, box.y + box.height / 2);
     await expect.poll(() => art.evaluate((element) => element.style.getPropertyValue("--tilt"))).not.toBe("");

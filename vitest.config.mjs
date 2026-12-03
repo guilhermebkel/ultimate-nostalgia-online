@@ -7,5 +7,7 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.mjs", "scripts/**/*.test.mjs", "src/**/*.test.{ts,tsx}"],
     globalSetup: ["tests/build-setup.mjs"],
+    // Why: the environment is node; a file that needs the DOM opts in with a `@vitest-environment jsdom` comment.
+    setupFiles: ["tests/unit-setup.mjs"],
   },
 });

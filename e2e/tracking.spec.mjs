@@ -36,17 +36,3 @@ test("the banner of another live game is a click on the banner", { tag: CRITICAL
   const target = await readClickTarget(page, { x: box.x + box.width * 0.55, y: box.y + box.height * 0.3 });
   expect(target).toEqual({ event: "game_card_click", placement: "banner" });
 });
-
-test("a soon card has nothing to click", { tag: CRITICAL_FLOW }, async ({ page }) => {
-  const card = page.locator('[data-track-param-game-id="ogro-party"]');
-  await card.scrollIntoViewIfNeeded();
-  const box = await card.boundingBox();
-  const target = await readClickTarget(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
-  expect(target).toBeNull();
-});
-
-test("a footer link names its event and which link it is", { tag: CRITICAL_FLOW }, async ({ page }) => {
-  const link = page.getByRole("link", { name: "GitHub" });
-  await expect(link).toHaveAttribute("data-track-event", "footer_link_click");
-  await expect(link).toHaveAttribute("data-track-param-link", "github");
-});

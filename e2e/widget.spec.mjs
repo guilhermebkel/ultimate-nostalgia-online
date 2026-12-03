@@ -17,32 +17,20 @@ const getFab = (page) => page.locator("#uno-widget .fab");
 const getTab = (page) => page.locator("#uno-widget .tab");
 const getPanel = (page) => page.locator("#uno-widget .panel");
 
-test("the button opens the panel with the live games and closes it again", { tag: CRITICAL_FLOW }, async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await mountWidget(page);
-  await expect(getPanel(page)).toBeHidden();
-  await getFab(page).click();
-  await expect(getPanel(page)).toBeVisible();
-  await expect(getPanel(page).locator(".card")).not.toHaveCount(0);
-  await getPanel(page).getByRole("button").first().click();
-  await expect(getPanel(page)).toBeHidden();
-});
-
-test("Escape closes the panel and gives the focus back to the button", { tag: CRITICAL_FLOW }, async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await mountWidget(page);
-  await getFab(page).click();
-  await page.keyboard.press("Escape");
-  await expect(getPanel(page)).toBeHidden();
-  await expect(getFab(page)).toBeFocused();
-});
-
-test("data-game marks the card of the current game", { tag: CRITICAL_FLOW }, async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await mountWidget(page, { game: "zerod" });
-  await getFab(page).click();
-  await expect(getPanel(page).locator(".chip")).toHaveCount(1);
-});
+// Why: the panel's state, focus and cards are unit tests (tests/widget-controller.test.mjs); these tests keep what only a browser shows.
+test(
+  "the button shows the panel on screen and the close button takes it away",
+  { tag: CRITICAL_FLOW },
+  async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await mountWidget(page);
+    await expect(getPanel(page)).toBeHidden();
+    await getFab(page).click();
+    await expect(getPanel(page)).toBeVisible();
+    await getPanel(page).getByRole("button").first().click();
+    await expect(getPanel(page)).toBeHidden();
+  },
+);
 
 test("the button sits at the position the page chose", { tag: NEEDS_BROWSER }, async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -73,22 +61,16 @@ test("the tab can move to the left edge", { tag: NEEDS_BROWSER }, async ({ page 
   expect(box.x).toBe(0);
 });
 
-test(
-  "the panel stays while it closes, then goes, and the focus returns to the button",
-  { tag: NEEDS_BROWSER },
-  async ({ page }) => {
-    await page.clock.install();
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await mountWidget(page);
-    await getFab(page).click();
-    await getPanel(page).getByRole("button").first().click();
-    await expect(page.locator("#uno-widget .root")).toHaveAttribute("data-closing", "true");
-    await expect(getPanel(page)).toBeVisible();
-    await page.clock.runFor(1000);
-    await expect(getPanel(page)).toBeHidden();
-    await expect(getFab(page)).toBeFocused();
-  },
-);
+test("the panel stays on screen while it closes, then goes", { tag: NEEDS_BROWSER }, async ({ page }) => {
+  await page.clock.install();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await mountWidget(page);
+  await getFab(page).click();
+  await getPanel(page).getByRole("button").first().click();
+  await expect(getPanel(page)).toBeVisible();
+  await page.clock.runFor(1000);
+  await expect(getPanel(page)).toBeHidden();
+});
 
 test("the drawer slides out before the tab comes back", { tag: NEEDS_BROWSER }, async ({ page }) => {
   await page.clock.install();
@@ -101,17 +83,6 @@ test("the drawer slides out before the tab comes back", { tag: NEEDS_BROWSER }, 
   await page.clock.runFor(1000);
   await expect(getPanel(page)).toBeHidden();
   await expect(getTab(page)).toBeVisible();
-  await expect(getTab(page)).toBeFocused();
-});
-
-test("with reduced motion the panel closes at once", { tag: NEEDS_BROWSER }, async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await mountWidget(page);
-  await getFab(page).click();
-  await getPanel(page).getByRole("button").first().click();
-  await expect(getPanel(page)).toBeHidden();
-  await expect(page.locator("#uno-widget .root")).toHaveAttribute("data-closing", "false");
 });
 
 for (const width of [390, 1440]) {

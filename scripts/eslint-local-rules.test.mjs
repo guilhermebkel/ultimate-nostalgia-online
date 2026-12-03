@@ -275,6 +275,18 @@ ruleTester.run("e2e-tag", rules["e2e-tag"], {
       filename: SPEC_FILE,
       errors: [{ messageId: "unknown" }],
     },
+    {
+      name: "a skipped test without a tag",
+      code: 'test.skip("a", async () => {});',
+      filename: SPEC_FILE,
+      errors: [{ messageId: "missing" }],
+    },
+    {
+      name: "a fixme test with an unknown tag",
+      code: 'test.fixme("a", { tag: "@slow" }, async () => {});',
+      filename: SPEC_FILE,
+      errors: [{ messageId: "unknown" }],
+    },
   ],
 });
 
@@ -543,6 +555,131 @@ ruleTester.run("interface-for-contracts", rules["interface-for-contracts"], {
       name: "an exported interface that extends",
       code: "export interface Chat extends Base { id: string }",
       errors: [{ messageId: "contract" }],
+    },
+  ],
+});
+
+ruleTester.run("comment-marker", rules["comment-marker"], {
+  valid: [
+    { name: "a comment with its Why marker", code: "// Why: the page loads the script late.\nexport const value = 1;" },
+    { name: "a legacy marker", code: "// @legacy: old stored shape.\nexport const value = 1;" },
+    {
+      name: "a vitest environment directive",
+      // Why: vitest looks for this directive in the text of every file, so the sample is joined here, not written out.
+      code: `// ${["@vitest", "environment jsdom"].join("-")}\nexport const value = 1;`,
+      filename: "/repo/tests/widget-controller.test.mjs",
+    },
+  ],
+  invalid: [
+    {
+      name: "a comment that says what the code does",
+      code: "// Opens the panel.\nexport const value = 1;",
+      errors: [{ messageId: "missing" }],
+    },
+  ],
+});
+
+ruleTester.run("no-focused-or-skipped-tests", rules["no-focused-or-skipped-tests"], {
+  valid: [
+    { name: "a plain test", code: 'test("a", async () => {});' },
+    { name: "a plain describe", code: 'describe("a", () => {});' },
+  ],
+  invalid: [
+    { name: "test.only", code: 'test.only("a", () => {});', errors: [{ messageId: "focused" }] },
+    { name: "it.skip", code: 'it.skip("a", () => {});', errors: [{ messageId: "focused" }] },
+    { name: "test.fixme", code: 'test.fixme("a", () => {});', errors: [{ messageId: "focused" }] },
+    { name: "describe.skip", code: 'describe.skip("a", () => {});', errors: [{ messageId: "focused" }] },
+    { name: "test.describe.only", code: 'test.describe.only("a", () => {});', errors: [{ messageId: "focused" }] },
+  ],
+});
+
+ruleTester.run("no-network-idle", rules["no-network-idle"], {
+  valid: [
+    { name: "a load event", code: 'await page.waitForLoadState("load");' },
+    { name: "an expect that retries", code: "await expect(page.locator('main')).toBeVisible();" },
+  ],
+  invalid: [
+    {
+      name: "waitForLoadState networkidle",
+      code: 'await page.waitForLoadState("networkidle");',
+      errors: [{ messageId: "networkIdle" }],
+    },
+    {
+      name: "goto with networkidle",
+      code: 'await page.goto("/", { waitUntil: "networkidle" });',
+      errors: [{ messageId: "networkIdle" }],
+    },
+  ],
+});
+
+ruleTester.run("no-force-option", rules["no-force-option"], {
+  valid: [
+    { name: "a click that waits", code: 'await page.locator("a").click();' },
+    { name: "force false", code: 'await page.locator("a").click({ force: false });' },
+  ],
+  invalid: [
+    {
+      name: "a click forced through",
+      code: 'await page.locator("a").click({ force: true });',
+      errors: [{ messageId: "force" }],
+    },
+  ],
+});
+
+ruleTester.run("no-nondeterminism-in-tests", rules["no-nondeterminism-in-tests"], {
+  valid: [
+    { name: "a fixed date", code: 'const day = new Date("2026-01-01T00:00:00Z");' },
+    {
+      name: "a clock read that says why it needs the real one",
+      code: "// Why: the harness measures real elapsed time.\nconst start = Date.now();",
+    },
+  ],
+  invalid: [
+    { name: "Date.now", code: "const start = Date.now();", errors: [{ messageId: "clock" }] },
+    { name: "new Date without an argument", code: "const now = new Date();", errors: [{ messageId: "clock" }] },
+    { name: "Math.random", code: "const roll = Math.random();", errors: [{ messageId: "clock" }] },
+    { name: "performance.now", code: "const at = performance.now();", errors: [{ messageId: "clock" }] },
+  ],
+});
+
+ruleTester.run("no-empty-catch-in-tests", rules["no-empty-catch-in-tests"], {
+  valid: [{ name: "a catch that rethrows", code: "try { run(); } catch (error) { throw error; }" }],
+  invalid: [
+    { name: "an empty catch", code: "try { run(); } catch {}", errors: [{ messageId: "empty" }] },
+    {
+      name: "a catch with only a comment",
+      code: "try { run(); } catch (error) {\n  // nothing to do\n}",
+      errors: [{ messageId: "empty" }],
+    },
+  ],
+});
+
+ruleTester.run("e2e-fixture-import", rules["e2e-fixture-import"], {
+  valid: [
+    { name: "test from the fixture", code: 'import { expect, test } from "./fixtures.mjs";', filename: SPEC_FILE },
+    {
+      name: "the fixture itself imports the base test",
+      code: 'import { test as base, expect } from "@playwright/test";',
+      filename: "/repo/e2e/fixtures.mjs",
+    },
+    {
+      name: "a helper that is not a test",
+      code: 'import { defineConfig } from "@playwright/test";',
+      filename: SPEC_FILE,
+    },
+  ],
+  invalid: [
+    {
+      name: "test from @playwright/test",
+      code: 'import { test } from "@playwright/test";',
+      filename: SPEC_FILE,
+      errors: [{ messageId: "source" }],
+    },
+    {
+      name: "expect from @playwright/test next to the fixture",
+      code: 'import { expect, test } from "@playwright/test";',
+      filename: SPEC_FILE,
+      errors: [{ messageId: "source" }, { messageId: "source" }],
     },
   ],
 });

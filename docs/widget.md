@@ -36,7 +36,7 @@ An invalid value falls back to its default. Put the tag before `</body>` or use 
 
 ## How it is built
 
-- Source: `src/embeds/widget/`. `main.js` reads the options and mounts the Shadow DOM; `model.js` joins `games.json` and the locales; `panel.js`, `card.js` and `launcher.js` build the markup; `styles*.js` hold the CSS; `controller.js` opens, closes and picks the layout.
+- Source: `src/embeds/widget/`. `assemble.js` builds the host (the Shadow DOM, the root and the controller) and `main.js` reads the options and mounts it; `model.js` joins `games.json` and the locales; `panel.js`, `card.js` and `launcher.js` build the markup; `styles*.js` hold the CSS; `controller.js` opens, closes and picks the layout.
 - `scripts/prepare.mjs` bundles it into `public/widget.js` (esbuild, one IIFE). It is git-ignored.
 - Opening and closing are mirrors: the popover grows from the button and shrinks back into it, the drawer slides in from the edge and slides back out. While it closes (`data-closing`, `PANEL_MS` in `constants.js`) the panel stays on screen and the tab stays hidden, then the tab returns and takes the focus. With reduced motion everything is instant.
 - The visual spec is the Design prototype: the button is the app icon with a yellow outline and a slow float, the tab has the same outline and hides while the drawer is open.

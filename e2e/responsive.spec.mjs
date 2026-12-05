@@ -105,6 +105,7 @@ for (const width of [390, 1440]) {
       const logo = await page.locator("header a svg").first().boundingBox();
       const intro = await page.locator("header p").boundingBox();
       const getMiddle = (box) => box.x + box.width / 2;
+      // Why: the logo is an SVG and the intro a block of text, so their boxes can differ by a sub-pixel; the 2 px tolerance tests the layout, not that rounding.
       expect(Math.abs(getMiddle(logo) - width / 2)).toBeLessThan(2);
       expect(Math.abs(getMiddle(intro) - width / 2)).toBeLessThan(2);
       expect(intro.y).toBeGreaterThan(logo.y + logo.height);

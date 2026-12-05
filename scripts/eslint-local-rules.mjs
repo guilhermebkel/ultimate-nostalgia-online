@@ -9,7 +9,7 @@ const isStringKeyword = (typeNode) => {
 };
 
 const COMMENT_MARKER = /^(Why|@legacy): \S/;
-const TOOL_DIRECTIVE = /^(eslint-disable|eslint-enable|oxlint-disable|@ts-expect-error|global )/;
+const TOOL_DIRECTIVE = /^(eslint-disable|eslint-enable|oxlint-disable|@ts-expect-error|@vitest-environment |global )/;
 const LINE_COMMENT_TYPE = "Line";
 
 const getFirstLine = (comment) =>
@@ -585,7 +585,7 @@ const noInlineSvg = {
 
 const E2E_TAGS = ["@critical-flow", "@needs-browser"];
 
-// Why: the same tag repeats in every test, so specs may name it through the constants of e2e/tags.ts.
+// Why: the same tag repeats in every test, so specs may name it through the constants of e2e/tags.mjs.
 const E2E_TAG_CONSTANTS = ["CRITICAL_FLOW", "NEEDS_BROWSER"];
 
 const tagValues = (tagProperty) => {
@@ -611,7 +611,10 @@ const e2eTag = {
   },
   create(context) {
     return {
-      "CallExpression[callee.type='Identifier'][callee.name='test']"(node) {
+      // Why: test.skip, test.fixme and test.only take the same options; a spec that skips a test still names its tag.
+      "CallExpression[callee.type='Identifier'][callee.name='test'], CallExpression[callee.type='MemberExpression'][callee.object.name='test'][callee.property.name=/^(skip|fixme|only)$/]"(
+        node,
+      ) {
         const options = node.arguments.find((argument) => argument.type === "ObjectExpression");
         const tagProperty = options?.properties.find(
           (property) => property.type === "Property" && property.key.name === "tag",
@@ -1211,6 +1214,161 @@ const interfaceForContracts = {
   },
 };
 
+const FOCUS_OR_SKIP_PROPERTY = /^(only|skip|fixme)$/;
+const TEST_CONTAINER_NAME = /^(test|it|describe)$/;
+
+const noFocusedOrSkippedTests = {
+  meta: {
+    type: "problem",
+    messages: {
+      focused:
+        "Do not leave a test {{ name }}: a run that skips or focuses it proves nothing about the rest. Fix the test, or delete it.",
+    },
+  },
+  create(context) {
+    return {
+      [`CallExpression[callee.object.name=${TEST_CONTAINER_NAME}][callee.property.name=${FOCUS_OR_SKIP_PROPERTY}], CallExpression[callee.object.property.name='describe'][callee.property.name=${FOCUS_OR_SKIP_PROPERTY}]`](
+        node,
+      ) {
+        context.report({ node, messageId: "focused", data: { name: `.${node.callee.property.name}` } });
+      },
+    };
+  },
+};
+
+const noNetworkIdle = {
+  meta: {
+    type: "problem",
+    messages: {
+      networkIdle:
+        'Do not wait for "networkidle": a page with a script that polls is never idle. Wait for the element or the condition the test checks (an expect that retries, or document.fonts.ready).',
+    },
+  },
+  create(context) {
+    return {
+      "Literal[value='networkidle']"(node) {
+        context.report({ node, messageId: "networkIdle" });
+      },
+    };
+  },
+};
+
+const isForceTrue = (property) =>
+  property.key.name === "force" && property.value.type === "Literal" && property.value.value === true;
+
+const noForceOption = {
+  meta: {
+    type: "problem",
+    messages: {
+      force:
+        "Do not pass force: true: it clicks through an element that a user could not click. Wait until the element is actionable, and let the action check it.",
+    },
+  },
+  create(context) {
+    return {
+      Property(node) {
+        if (isForceTrue(node)) {
+          context.report({ node, messageId: "force" });
+        }
+      },
+    };
+  },
+};
+
+const NONDETERMINISTIC_CALLEES = new Set(["Date.now", "performance.now", "Math.random"]);
+
+const hasWhyOnLineAbove = (context, node) =>
+  context.sourceCode
+    .getAllComments()
+    .some(
+      (comment) =>
+        COMMENT_MARKER.test(getFirstLine(comment)) &&
+        (comment.loc.end.line === node.loc.start.line || comment.loc.end.line === node.loc.start.line - 1),
+    );
+
+const getCalleeText = (callee) => `${callee.object?.name ?? ""}.${callee.property?.name ?? ""}`;
+
+const isBareDate = (node) => node.callee.name === "Date" && node.arguments.length === 0;
+
+const noNondeterminismInTests = {
+  meta: {
+    type: "problem",
+    messages: {
+      clock:
+        "Do not read the clock or the random source in a test: the result changes on each run. Pass the value in, or use a fake clock. A rule that needs the real one takes a `Why:` comment on the line above.",
+    },
+  },
+  create(context) {
+    const report = (node) => {
+      if (!hasWhyOnLineAbove(context, node)) {
+        context.report({ node, messageId: "clock" });
+      }
+    };
+    return {
+      CallExpression(node) {
+        if (NONDETERMINISTIC_CALLEES.has(getCalleeText(node.callee))) {
+          report(node);
+        }
+      },
+      NewExpression(node) {
+        if (isBareDate(node)) {
+          report(node);
+        }
+      },
+    };
+  },
+};
+
+const noEmptyCatchInTests = {
+  meta: {
+    type: "problem",
+    messages: {
+      empty:
+        "Do not swallow an error in a test: an empty catch hides the failure that made the test go wrong. Let the error throw, or assert on it.",
+    },
+  },
+  create(context) {
+    return {
+      CatchClause(node) {
+        if (node.body.body.length === 0) {
+          context.report({ node, messageId: "empty" });
+        }
+      },
+    };
+  },
+};
+
+// Why: the fixture is the one file that imports the base test; every spec takes test and expect from it, so the network guard always applies.
+const FIXTURE_FILE = /\/e2e\/fixtures\.mjs$/;
+const FIXTURE_NAMES = new Set(["test", "expect"]);
+
+const e2eFixtureImport = {
+  meta: {
+    type: "problem",
+    messages: {
+      source:
+        'Import {{ name }} from "./fixtures.mjs", not from "@playwright/test": the fixture is what blocks the network.',
+    },
+  },
+  create(context) {
+    if (FIXTURE_FILE.test(context.filename.replaceAll("\\", "/"))) {
+      return {};
+    }
+    return {
+      ImportDeclaration(node) {
+        if (node.source.value !== "@playwright/test") {
+          return;
+        }
+        for (const specifier of node.specifiers.filter((item) => item.type === "ImportSpecifier")) {
+          if (FIXTURE_NAMES.has(specifier.imported.name)) {
+            context.report({ node: specifier, messageId: "source", data: { name: specifier.imported.name } });
+          }
+        }
+      },
+    };
+  },
+};
+
 export default {
   meta: { name: "local" },
   rules: {
@@ -1226,6 +1384,12 @@ export default {
     "e2e-tag": e2eTag,
     "no-fixed-wait": noFixedWait,
     "no-test-retries": noTestRetries,
+    "no-focused-or-skipped-tests": noFocusedOrSkippedTests,
+    "no-network-idle": noNetworkIdle,
+    "no-force-option": noForceOption,
+    "no-nondeterminism-in-tests": noNondeterminismInTests,
+    "no-empty-catch-in-tests": noEmptyCatchInTests,
+    "e2e-fixture-import": e2eFixtureImport,
     "arrow-function": arrowFunction,
     "comment-placement": commentPlacement,
     "class-matches-file": classMatchesFile,

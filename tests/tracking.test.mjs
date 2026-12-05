@@ -33,10 +33,42 @@ describe("tracking markup", () => {
     expect(links).toEqual(["feedback", "issue", "github"]);
   });
 
+  it.each(pages)("%s names the GitHub footer link by its text, so a reader and the event agree", (file) => {
+    expect(read(file)).toMatch(/data-track-param-link="github">GitHub<\/a>/);
+  });
+
+  it.each(pages)("%s gives each live card a banner and a button, and the soon card no link", (file) => {
+    const html = read(file);
+    const getPlacements = (gameId) =>
+      [...getCard(html, gameId).matchAll(/<a [^>]*data-track-param-placement="([a-z]+)"/g)].map((match) => match[1]);
+    expect(getPlacements("zerod")).toEqual(["banner", "button"]);
+    expect(getPlacements("pebo")).toEqual(["banner", "button"]);
+    expect(getPlacements("heros-play")).toEqual(["banner", "button"]);
+    expect(getCard(html, "ogro-party").match(/<a /g)).toBeNull();
+  });
+
+  it.each(pages)("%s hides the banner from screen readers and leaves the button for them", (file) => {
+    const html = read(file);
+    const getBanner = (gameId) => getCard(html, gameId).match(/<a [^>]*data-track-param-placement="banner"[^>]*>/)[0];
+    const getButton = (gameId) => getCard(html, gameId).match(/<a [^>]*data-track-param-placement="button"[^>]*>/)[0];
+    for (const gameId of ["zerod", "pebo", "heros-play"]) {
+      expect(getBanner(gameId)).toContain('aria-hidden="true"');
+      expect(getButton(gameId)).not.toContain("aria-hidden");
+    }
+  });
+
   it.each(pages)("%s has no tracking script of its own: gbkel.js reads the attributes", (file) => {
     expect(read(file)).not.toContain("tracking.js");
   });
 });
+
+const getCard = (html, gameId) => {
+  // Why: a card is a section, or an article for a soon game; the card is the element that carries its game id.
+  const start = html.indexOf(`data-track-param-game-id="${gameId}"`);
+  const open = Math.max(html.lastIndexOf("<section ", start), html.lastIndexOf("<article ", start));
+  const close = html.slice(open).search(/<\/(?:section|article)>/);
+  return html.slice(open, open + close);
+};
 
 describe("tracking catalog", () => {
   it.each(pages)("documents exactly the events that %s marks", (file) => {

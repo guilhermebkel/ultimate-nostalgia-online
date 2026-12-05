@@ -126,13 +126,26 @@
       }
     },
     {
-      "files": ["e2e/**", "tests/**", "**/*.test.ts", "**/*.test.tsx"],
+      "files": ["e2e/**", "tests/**", "**/*.test.ts", "**/*.test.tsx", "**/*.test.mjs"],
       "rules": {
-        "local/no-fixed-wait": "error"
+        "local/no-fixed-wait": "error",
+        "local/no-focused-or-skipped-tests": "error",
+        "local/no-network-idle": "error",
+        "local/no-force-option": "error",
+        "local/no-nondeterminism-in-tests": "error",
+        "local/no-empty-catch-in-tests": "error",
+        "local/e2e-fixture-import": "error"
       }
     },
     {
-      "files": ["e2e/**", "playwright.config.mjs"],
+      "files": [
+        "e2e/**",
+        "playwright.config.mjs",
+        "vitest.config.mjs",
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/*.test.mjs"
+      ],
       "rules": {
         "local/no-test-retries": "error"
       }

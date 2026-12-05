@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+import { render as renderInDom, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { GameBuilder } from "@/Builders/GameBuilder";
@@ -13,6 +15,12 @@ describe("GameCard", () => {
     const html = render(GameBuilder.buildLive());
     expect(html.match(/href="https:\/\/zerod\.example"/g)).toHaveLength(2);
     expect(html).toContain('data-track-param-status="live"');
+  });
+
+  it("leaves a screen reader one link to a live game: the button, since the banner is hidden", () => {
+    renderInDom(<GameCard game={GameBuilder.buildLive()} locale={english} />);
+    const placements = screen.getAllByRole("link").map((link) => link.getAttribute("data-track-param-placement"));
+    expect(placements).toEqual(["button"]);
   });
 
   it("gives a soon game no link at all", () => {

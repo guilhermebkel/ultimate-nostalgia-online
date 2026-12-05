@@ -16,7 +16,7 @@ One pnpm package. Next.js with a static export: Server Components only, the HTML
 - `scripts/`: `build.mjs` and `dev.mjs` (copy the files outside the app into `public/`, then run Next), `prepare.mjs`, and `eslint-local-rules.mjs` with `eslint-local-rules.test.mjs` (all our lint rules in one file, like zerod and pebo: `file-suffix`, `comment-marker`, `comment-placement`, `verb-function-name`, `class-matches-file`, `protocol-types-only`, `interface-for-contracts`, `literal-dispatch`, `map-name`, `known-keys`, `no-bare-string-field` and more).
 - `public/`: files served as they are (`CNAME`, `.nojekyll`, `robots.txt`, `og.png`, `img/`). `scripts/prepare.mjs` also copies `design/web/`, the two fonts and the browser scripts here; those copies are git-ignored.
 - `design/`: the brand kit (logo, icons, web files; `design/README.md`).
-- Every file in a mapped folder (`Adapters`, `Builders`, `Protocols`, `Utils`) ends its name with the folder's name, singular (`SitemapUtil.ts`; lint `local/file-suffix`, ADR 0008). `tests/`, `e2e/` and `scripts/` are outside the map, in kebab-case (`seo.test.mjs`, `tracking.spec.mjs`). `process.env` is read only in `src/Utils/EnvUtil.ts`. Tests sit next to the file they test (`*.test.ts`); tests of the built site and of the data are in `tests/`. `e2e/`: Playwright (responsive, accessibility, tracking, 404); every test carries a tag from `e2e/tags.mjs`.
+- Every file in a mapped folder (`Adapters`, `Builders`, `Protocols`, `Utils`) ends its name with the folder's name, singular (`SitemapUtil.ts`; lint `local/file-suffix`, ADR 0008). `tests/`, `e2e/` and `scripts/` are outside the map, in kebab-case (`seo.test.mjs`, `tracking.spec.mjs`). `process.env` is read only in `src/Utils/EnvUtil.ts`. Tests sit next to the file they test (`*.test.ts`); tests of the built site and of the data are in `tests/`. `e2e/`: Playwright (responsive, accessibility, tracking, widget, 404); every test carries a tag from `e2e/tags.mjs`. `scripts/pyramid.json` is the test pyramid's ratchet (`docs/test-standards.md`, "The pyramid").
 - `docs/`: standards, guides and decisions. `.github/`: workflows, issue forms and the pull request template.
 
 ## Commands
@@ -33,8 +33,9 @@ One pnpm package. Next.js with a static export: Server Components only, the HTML
     pnpm test          # Vitest (builds first)
     pnpm test:changed  # tests related to files changed against origin/main
     pnpm test:e2e      # Playwright on dist/ (builds first)
+    pnpm check:pyramid # fails when the e2e share of the executed cases is above maxE2eShare in scripts/pyramid.json
     pnpm check:changed # only what the branch changed against origin/main (what the agent runs before a commit); the full pnpm check when a shared root changed
-    pnpm check         # everything: lint, quality, test and e2e (CI runs it)
+    pnpm check         # everything: lint, quality, test, check:pyramid and e2e (CI runs it)
 
 ## How to act on a task
 
@@ -58,7 +59,7 @@ One pnpm package. Next.js with a static export: Server Components only, the HTML
 
 ## Rules
 
-- Commit once per task, after a clean `pnpm check:changed`; CI runs the full `pnpm check` as the gate. Never raise a limit or add an ignore to pass.
+- Commit once per task, after a clean `pnpm check:changed`; CI runs the full `pnpm check` as the gate. Never raise a limit or add an ignore to pass. The one limit that only goes down is `maxE2eShare` in `scripts/pyramid.json`.
 - Start new work on a branch from `main` and open a pull request; `.github/PULL_REQUEST_TEMPLATE.md` has the checklist.
 - Branch names are `<type>/<short-name>` in lowercase kebab-case: `feat` (new behavior), `fix` (bug fix) or `chore` (anything else). For issue work the name starts with the issue number: `feat/<n>-short-slug`.
 - The pull request body starts with `Closes #<n>`; one pull request closes one issue.

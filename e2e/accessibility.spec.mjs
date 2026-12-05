@@ -1,3 +1,4 @@
+import { waitForFiniteAnimations } from "./settle.mjs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixtures.mjs";
 import { NEEDS_BROWSER } from "./tags.mjs";
@@ -8,6 +9,7 @@ for (const path of ["/", "/pt-br/"]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
+      await waitForFiniteAnimations(page);
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();

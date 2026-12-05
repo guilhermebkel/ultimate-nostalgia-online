@@ -1,3 +1,4 @@
+import { waitForFiniteAnimations } from "./settle.mjs";
 import { expect, test } from "./fixtures.mjs";
 import { CRITICAL_FLOW, NEEDS_BROWSER } from "./tags.mjs";
 
@@ -18,6 +19,7 @@ for (const path of pages) {
       test("has no horizontal scroll", { tag: NEEDS_BROWSER }, async ({ page }) => {
         await page.goto(path);
         await page.evaluate(() => document.fonts.ready);
+        await waitForFiniteAnimations(page);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );
@@ -46,6 +48,7 @@ test.describe("Zerod card", () => {
   test("keeps the card fan below the Play button on a phone", { tag: NEEDS_BROWSER }, async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
+    await waitForFiniteAnimations(page);
     const button = await page.locator("#zerod a:not([aria-hidden])").boundingBox();
     const fan = await page.locator("#fan").boundingBox();
     expect(button).not.toBeNull();

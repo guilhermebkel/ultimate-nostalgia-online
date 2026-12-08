@@ -13,7 +13,7 @@ One pnpm package. Next.js with a static export: Server Components only, the HTML
 - `src/Protocols/`, `src/Utils/`, `src/Adapters/`, `src/Builders/`: types, pure helpers (metadata, JSON-LD, sitemap, `llms.txt`), the one `git` call, and test data. A layer imports only the ones before it in that list; `Builders` are imported by tests only (architecture test).
 - `src/scripts/`: the browser script of the site, `fan-tilt.js` (a pointer tilt for the art of the cards). No bundler; `scripts/prepare.mjs` copies it to `public/`.
 - `src/embeds/`: one folder per script that other sites embed. `widget/` is the widget of `docs/widget.md`; `scripts/prepare.mjs` bundles it with esbuild into `public/widget.js` (ADR 0009).
-- `scripts/`: `build.mjs` and `dev.mjs` (copy the files outside the app into `public/`, then run Next), `prepare.mjs`, and `eslint-local-rules.mjs` with `eslint-local-rules.test.mjs` (all our lint rules in one file, like zerod and pebo: `file-suffix`, `comment-marker`, `comment-placement`, `verb-function-name`, `class-matches-file`, `protocol-types-only`, `interface-for-contracts`, `literal-dispatch`, `map-name`, `known-keys`, `no-bare-string-field` and more).
+- `scripts/`: `build.mjs` and `dev.mjs` (copy the files outside the app into `public/`, then run Next), `prepare.mjs`, `check-budgets.mjs` (the script budget and the font subsets of `dist/`), `perf.mjs` (Lighthouse on `dist/`, median of three runs; `docs/adr/0013-performance-budgets.md`), and `eslint-local-rules.mjs` with `eslint-local-rules.test.mjs` (all our lint rules in one file, like zerod and pebo: `file-suffix`, `comment-marker`, `comment-placement`, `verb-function-name`, `class-matches-file`, `protocol-types-only`, `interface-for-contracts`, `literal-dispatch`, `map-name`, `known-keys`, `no-bare-string-field` and more).
 - `public/`: files served as they are (`CNAME`, `.nojekyll`, `robots.txt`, `og.png`, `img/`). `scripts/prepare.mjs` also copies `design/web/`, the two fonts and the browser scripts here; those copies are git-ignored.
 - `design/`: the brand kit (logo, icons, web files; `design/README.md`).
 - Every file in a mapped folder (`Adapters`, `Builders`, `Protocols`, `Utils`) ends its name with the folder's name, singular (`SitemapUtil.ts`; lint `local/file-suffix`, ADR 0008). `tests/`, `e2e/` and `scripts/` are outside the map, in kebab-case (`seo.test.mjs`, `tracking.spec.mjs`). `process.env` is read only in `src/Utils/EnvUtil.ts`. Tests sit next to the file they test (`*.test.ts`); tests of the built site and of the data are in `tests/`. `e2e/`: Playwright (responsive, accessibility, tracking, widget, 404); every test carries a tag from `e2e/tags.mjs`. `scripts/pyramid.json` is the test pyramid's ratchet (`docs/test-standards.md`, "The pyramid").
@@ -34,8 +34,10 @@ One pnpm package. Next.js with a static export: Server Components only, the HTML
     pnpm test:changed  # tests related to files changed against origin/main
     pnpm test:e2e      # Playwright on dist/ (builds first)
     pnpm check:pyramid # fails when the e2e share of the executed cases is above maxE2eShare in scripts/pyramid.json
-    pnpm check:changed # only what the branch changed against origin/main (what the agent runs before a commit); the full pnpm check when a shared root changed
-    pnpm check         # everything: lint, quality, test, check:pyramid and e2e (CI runs it)
+    pnpm check:budgets # over dist/: the gzipped JavaScript of the home page and the woff2 unicode-range subsets of @font-face
+    pnpm perf          # Lighthouse on dist/ (mobile and desktop, / and /pt-br/); the budgets of docs/adr/0013-performance-budgets.md
+    pnpm check:changed # only what the branch changed against origin/main (what the agent runs before a commit); the full pnpm check when a shared root changed; builds and runs check:budgets when a file the page renders changed
+    pnpm check         # everything: lint, quality, test, check:pyramid, check:budgets, perf and e2e (CI runs it)
 
 ## How to act on a task
 

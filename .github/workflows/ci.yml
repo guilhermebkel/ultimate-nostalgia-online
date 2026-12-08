@@ -81,7 +81,7 @@ jobs:
           path: dist
           retention-days: 7
 
-  lighthouse:
+  perf:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -94,5 +94,16 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('pnpm-lock.yaml') }}
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium
+      - if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
       - run: pnpm build
-      - run: pnpm dlx @lhci/cli@0.14.x autorun
+      # Why: the budgets are performance budgets, so they run with the Lighthouse run; a failing budget does not hide the e2e results of build-e2e.
+      - run: pnpm check:budgets
+      - run: pnpm perf

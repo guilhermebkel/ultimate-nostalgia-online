@@ -18,9 +18,20 @@ const SHARED_ROOT_FILES = new Set([
   "playwright.config.mjs",
 ]);
 const CHANGED_STEPS = ["format:check", "typecheck", "lint:oxlint", "lint:eslint", "quality", "test:changed"];
+// Why: the budgets read dist/, so a change to what the page renders builds it and checks the budgets; the Lighthouse run (`pnpm perf`) stays in the full check.
+const SITE_ROOT_PREFIXES = ["src/app/", "src/components/", "src/scripts/", "src/embeds/", "public/", "design/"];
+const BUDGET_STEPS = ["build", "check:budgets"];
 
 export const isSharedRoot = (path) => {
   return SHARED_ROOT_FILES.has(path) || SHARED_ROOT_PREFIXES.some((prefix) => path.startsWith(prefix));
+};
+
+export const isSiteRoot = (path) => {
+  return SITE_ROOT_PREFIXES.some((prefix) => path.startsWith(prefix));
+};
+
+export const planSteps = (changedPaths) => {
+  return changedPaths.some(isSiteRoot) ? [...CHANGED_STEPS, ...BUDGET_STEPS] : CHANGED_STEPS;
 };
 
 export const planCheck = ({ base, changedPaths }) => {
@@ -65,8 +76,8 @@ const run = (args) => {
   return spawnSync("pnpm", args, { stdio: "inherit" }).status ?? 1;
 };
 
-const runChangedSteps = () => {
-  for (const step of CHANGED_STEPS) {
+const runChangedSteps = (steps) => {
+  for (const step of steps) {
     const status = run([step]);
     if (status !== 0) {
       return status;
@@ -91,7 +102,7 @@ const runChecks = () => {
     process.stdout.write("Nothing changed since the base; nothing to check.\n");
     return 0;
   }
-  return runChangedSteps();
+  return runChangedSteps(planSteps(changedPaths));
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

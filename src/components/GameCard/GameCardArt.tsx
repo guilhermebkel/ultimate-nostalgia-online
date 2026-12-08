@@ -16,6 +16,7 @@ const ART_KIND_TO_RENDERER: { [Kind in ArtKind]: ArtRenderer<Kind> } = {
       src={art.src}
       width={art.width}
       height={art.height}
+      loading="lazy"
       alt=""
       aria-hidden="true"
     />

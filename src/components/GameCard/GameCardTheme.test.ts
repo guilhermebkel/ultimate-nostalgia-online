@@ -15,6 +15,11 @@ describe("GAME_ID_TO_CARD_THEME", () => {
     }
   });
 
+  // Why: the fan of the Zerod card is the page's largest element on a phone; an entrance that fades the card would move its paint after the fade.
+  it("gives the Zerod card no entrance animation", () => {
+    expect(GAME_ID_TO_CARD_THEME.zerod.className).not.toContain("animate-pop");
+  });
+
   it("makes exactly one card the page heading", () => {
     const headings = Object.values(GAME_ID_TO_CARD_THEME).filter(
       (theme) => theme.status === "live" && theme.heading === "h1",

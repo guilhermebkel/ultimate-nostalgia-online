@@ -24,7 +24,9 @@
     "test:e2e": "pnpm build && playwright test",
     "check:changed": "node scripts/check-changed.mjs",
     "check:pyramid": "node scripts/check-pyramid.mjs",
-    "check": "pnpm ensure-deps && pnpm lint && pnpm quality && pnpm test && pnpm check:pyramid && pnpm test:e2e"
+    "check:budgets": "node scripts/check-budgets.mjs",
+    "perf": "node scripts/perf.mjs",
+    "check": "pnpm ensure-deps && pnpm lint && pnpm quality && pnpm test && pnpm check:pyramid && pnpm check:budgets && pnpm perf && pnpm test:e2e"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
@@ -43,6 +45,7 @@
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "chrome-launcher": "^1.2.3",
     "dpdm": "^4.3.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.15.0",
@@ -52,6 +55,7 @@
     "jscpd": "^5.4.3",
     "jsdom": "^31.0.1",
     "knip": "^6.47.0",
+    "lighthouse": "^13.7.0",
     "oxlint": "^1.94.0",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",

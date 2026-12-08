@@ -83,10 +83,15 @@ const waitForServer = async (url) => {
   throw new Error(`perf: the server at ${url} did not start.`);
 };
 
+export const findChromePath = (env) => {
+  // Why: CHROME_PATH lets a runner use its own Chromium; without it, the Chromium of this project's Playwright version is used (pnpm exec playwright install chromium).
+  return env.CHROME_PATH || chromium.executablePath();
+};
+
 const startChrome = async () => {
   try {
     return await chromeLauncher.launch({
-      chromePath: chromium.executablePath(),
+      chromePath: findChromePath(process.env),
       chromeFlags: ["--headless=new", "--no-sandbox"],
     });
   } catch (error) {

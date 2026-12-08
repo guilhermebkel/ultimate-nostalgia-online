@@ -1,8 +1,29 @@
 import { describe, it, expect } from "vitest";
-import { findBudgetFailures, findMedian, readMedianResult } from "./perf.mjs";
+import { chromium } from "@playwright/test";
+import { findBudgetFailures, findChromePath, findMedian, readMedianResult } from "./perf.mjs";
 
 const PASSING_SCORES = { performance: 0.97, accessibility: 1, "best-practices": 1, seo: 1 };
 const PASSING_TIMINGS = { "largest-contentful-paint": 1200, "cumulative-layout-shift": 0, "total-blocking-time": 50 };
+
+describe("findChromePath()", () => {
+  describe("CHROME_PATH set to a Chromium of the runner", () => {
+    it("uses that Chromium", () => {
+      expect(findChromePath({ CHROME_PATH: "/usr/bin/chromium" })).toBe("/usr/bin/chromium");
+    });
+  });
+
+  describe("CHROME_PATH not set", () => {
+    it("uses the Chromium of this project's Playwright", () => {
+      expect(findChromePath({})).toBe(chromium.executablePath());
+    });
+  });
+
+  describe("CHROME_PATH set to an empty string", () => {
+    it("is not set, and uses the Chromium of Playwright", () => {
+      expect(findChromePath({ CHROME_PATH: "" })).toBe(chromium.executablePath());
+    });
+  });
+});
 
 describe("findBudgetFailures()", () => {
   describe("a mobile page with every score and timing inside its budget", () => {

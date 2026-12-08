@@ -234,8 +234,9 @@
   text-shadow: none;
 }
 
+/* Why: the yellow card holds the "0", the largest element of the home page on a phone (the LCP); it is shown at once, since a fade from opacity 0 would delay its paint. The other cards keep the deal. */
 @media (prefers-reduced-motion: no-preference) {
-  .pc {
+  .pc:not(.y) {
     animation: deal 820ms var(--ease-out) backwards;
     animation-delay: calc((var(--k) + 2) * 80ms + 150ms);
   }

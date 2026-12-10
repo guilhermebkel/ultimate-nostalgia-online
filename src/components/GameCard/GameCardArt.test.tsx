@@ -11,4 +11,13 @@ describe("GameCardArt", () => {
       expect(markup).toContain('loading="lazy"');
     });
   });
+
+  describe("the art of the Bestiadle card", () => {
+    it("is a decorative drawing that the pointer tilts and a screen reader skips", () => {
+      const markup = renderToStaticMarkup(<GameCardArt art={GAME_ID_TO_CARD_THEME.bestiadle.art} />);
+
+      expect(markup).toMatch(/^<div data-tilt-target(="[^"]*")? class="[^"]+" aria-hidden="true"><svg /);
+      expect(markup).not.toContain("<img");
+    });
+  });
 });

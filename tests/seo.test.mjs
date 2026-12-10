@@ -156,7 +156,8 @@ describe("links that leave the page", () => {
     (file) => {
       const anchors = [...read(file).matchAll(/<a\s[^>]*>/g)].map((m) => m[0]);
       const external = anchors.filter((tag) => /href="https?:\/\//.test(tag));
-      expect(external.length).toBe(9);
+      // Why: each live card has two external links (the banner and the button), the footer has three; Bestiadle adds two to the six of the other live cards.
+      expect(external.length).toBe(11);
       for (const tag of external) {
         expect(tag, tag).toContain('target="_blank"');
         expect(tag, tag).toContain('rel="noopener"');

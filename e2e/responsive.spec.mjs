@@ -35,7 +35,12 @@ for (const path of pages) {
     test(`the playable links of ${path} are on screen at ${width}px`, { tag: NEEDS_BROWSER }, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
-      for (const origin of ["https://zerod.guilherr.me", "https://pebo.guilherr.me", "https://herosplay.online"]) {
+      for (const origin of [
+        "https://zerod.guilherr.me",
+        "https://pebo.guilherr.me",
+        "https://bestiadle.com",
+        "https://herosplay.online",
+      ]) {
         await expect(page.locator(`main a[href^="${origin}"]:not([aria-hidden])`)).toBeVisible();
       }
     });
@@ -81,7 +86,7 @@ test("the whole Zerod banner opens the game in a new tab", { tag: CRITICAL_FLOW 
   expect(popup.url()).toContain("zerod.guilherr.me");
 });
 
-for (const name of ["zerod", "heros-play", "pebo", "ogro-party"]) {
+for (const name of ["zerod", "pebo", "bestiadle", "heros-play", "ogro-party"]) {
   test(`the art of the ${name} card follows the pointer`, { tag: NEEDS_BROWSER }, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");

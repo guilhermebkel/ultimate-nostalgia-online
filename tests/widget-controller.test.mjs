@@ -51,7 +51,8 @@ describe("the panel of the widget", () => {
     expect(root.dataset.open).toBe("true");
     expect(fab.getAttribute("aria-expanded")).toBe("true");
     expect(within(shadow).getByRole("dialog")).toBe(shadow.querySelector(".panel"));
-    expect(shadow.querySelectorAll(".card")).toHaveLength(3);
+    // Why: the panel lists the four live games of games.json (Zerod, Pebo, Bestiadle, Hero's Play); Ogro Party is soon.
+    expect(shadow.querySelectorAll(".card")).toHaveLength(4);
     fireEvent.click(closeButton);
     expect(root.dataset.open).toBe("false");
     expect(fab.getAttribute("aria-expanded")).toBe("false");

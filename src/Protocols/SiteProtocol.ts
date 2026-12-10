@@ -4,7 +4,7 @@ export type Locale = typeof en;
 
 export type GameStatus = "live" | "soon";
 
-export type GameId = "zerod" | "heros-play" | "pebo" | "ogro-party";
+export type GameId = "zerod" | "pebo" | "bestiadle" | "heros-play" | "ogro-party";
 
 export type LocaleKey = "en" | "pt-br";
 

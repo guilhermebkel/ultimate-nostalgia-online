@@ -24,6 +24,8 @@ export const FONTS = [
 // Why: the card colors and art of each game. A test fails when a game of games.json has no entry here (or the reverse).
 export const GAME_ID_TO_ART = {
   zerod: { color: "#2f6fdd", kind: "fan" },
+  // Why: the art of Bestiadle is an inline SVG of the site, which the widget does not draw; its card shows the color only, as Ogro Party does.
+  bestiadle: { color: "#143b3e", kind: "none" },
   "heros-play": {
     color: "#3a1f1b",
     kind: "image",

@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { BestiadleIcon } from "@/components/Icons/BestiadleIcon";
 import { OgreIcon } from "@/components/Icons/OgreIcon";
 import { FanArt } from "./FanArt";
 import type { ArtKind, ArtOfKind, CardArt } from "./GameCardTheme";
@@ -24,6 +25,11 @@ const ART_KIND_TO_RENDERER: { [Kind in ArtKind]: ArtRenderer<Kind> } = {
   ogre: (art) => (
     <div data-tilt-target className={art.className} aria-hidden="true">
       <OgreIcon />
+    </div>
+  ),
+  bestiadle: (art) => (
+    <div data-tilt-target className={art.className} aria-hidden="true">
+      <BestiadleIcon />
     </div>
   ),
 };

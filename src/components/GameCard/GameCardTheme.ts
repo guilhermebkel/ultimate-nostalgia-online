@@ -3,8 +3,7 @@ import type { GameId } from "@/Protocols/SiteProtocol";
 export type CardArt =
   | { kind: "fan" }
   | { kind: "image"; src: string; width: number; height: number; className: string }
-  | { kind: "ogre"; className: string }
-  | { kind: "bestiadle"; className: string };
+  | { kind: "ogre"; className: string };
 
 type CardBase = {
   tilt: number;
@@ -49,13 +48,16 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
     heading: "h2",
     tilt: 8,
     className:
-      "col-span-full min-h-[420px] overflow-visible bg-bestiadle p-(--pad) pb-[calc(var(--pad)+var(--bw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--bw:min(56vw,270px)] hub:min-h-[340px] hub:pb-(--pad) motion-safe:animate-pop-2",
+      "col-span-full min-h-[420px] overflow-visible bg-bestiadle p-(--pad) pb-[calc(var(--pad)+var(--bw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--bw:min(39vw,150px)] hub:min-h-[340px] hub:pb-(--pad) motion-safe:animate-pop-2",
     titleClassName: "mt-[14px] text-[clamp(2.6rem,1rem+4.4vw,5.2rem)] leading-[.95] uppercase italic",
     textClassName: "mt-4",
     art: {
-      kind: "bestiadle",
+      kind: "image",
+      src: "/img/bestiadle.webp",
+      width: 192,
+      height: 192,
       className:
-        "absolute left-1/2 bottom-[24px] z-[3] w-(--bw) -translate-x-1/2 rotate-[calc(-4deg+var(--tilt,0)*1deg)] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[5%] hub:bottom-auto hub:left-auto hub:translate-x-0 hub:w-[clamp(200px,20vw,300px)] hub:-translate-y-1/2",
+        "absolute left-1/2 bottom-[24px] z-[3] w-(--bw) -translate-x-1/2 rotate-[calc(-4deg+var(--tilt,0)*1deg)] rounded-[10px] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[5%] hub:bottom-auto hub:left-auto hub:translate-x-0 hub:w-[clamp(140px,14vw,192px)] hub:-translate-y-1/2",
     },
   },
   "heros-play": {

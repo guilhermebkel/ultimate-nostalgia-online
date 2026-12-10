@@ -16,28 +16,47 @@ const VP8X_WIDTH_OFFSET = 24;
 const VP8X_HEIGHT_OFFSET = 27;
 const UINT24_BYTES = 3;
 const DIMENSION_MASK = 0x3fff;
+// Why: a lossless WebP (VP8L) keeps its size in the 14-bit fields that follow its signature byte, and the second field starts 14 bits later.
+const VP8L_HEADER_OFFSET = 21;
+const VP8L_HEIGHT_SHIFT = 14;
 
 // Why: the sizes are written here by hand, so a change of the file alone fails the test until the cards and the widget agree with it.
 const EXPECTED_IMAGE_SIZES = {
   "/img/heros-play.webp": { format: "VP8 ", width: 544, height: 534 },
   "/img/pebo-figure.webp": { format: "VP8X", width: 217, height: 514 },
+  "/img/bestiadle.webp": { format: "VP8L", width: 192, height: 192 },
+};
+
+// Why: each WebP container keeps its size at its own offsets, so each format has its own reader.
+const FORMAT_TO_HEADER_READER = {
+  "VP8 ": (bytes) => ({
+    format: "VP8 ",
+    width: bytes.readUInt16LE(VP8_WIDTH_OFFSET) & DIMENSION_MASK,
+    height: bytes.readUInt16LE(VP8_HEIGHT_OFFSET) & DIMENSION_MASK,
+  }),
+  VP8X: (bytes) => ({
+    format: "VP8X",
+    width: bytes.readUIntLE(VP8X_WIDTH_OFFSET, UINT24_BYTES) + 1,
+    height: bytes.readUIntLE(VP8X_HEIGHT_OFFSET, UINT24_BYTES) + 1,
+  }),
+  VP8L: (bytes) => {
+    const bits = bytes.readUInt32LE(VP8L_HEADER_OFFSET);
+    return {
+      format: "VP8L",
+      width: (bits & DIMENSION_MASK) + 1,
+      height: ((bits >>> VP8L_HEIGHT_SHIFT) & DIMENSION_MASK) + 1,
+    };
+  },
 };
 
 const readWebpHeader = (src) => {
   const bytes = readFileSync(join(publicDir, src));
   const format = bytes.toString("ascii", WEBP_FORMAT_OFFSET, WEBP_FORMAT_OFFSET + WEBP_FORMAT_LENGTH);
-  if (format === "VP8X") {
-    return {
-      format,
-      width: bytes.readUIntLE(VP8X_WIDTH_OFFSET, UINT24_BYTES) + 1,
-      height: bytes.readUIntLE(VP8X_HEIGHT_OFFSET, UINT24_BYTES) + 1,
-    };
+  const readHeader = FORMAT_TO_HEADER_READER[format];
+  if (readHeader === undefined) {
+    throw new Error(`${src} is not a WebP format the test reads: "${format}"`);
   }
-  return {
-    format,
-    width: bytes.readUInt16LE(VP8_WIDTH_OFFSET) & DIMENSION_MASK,
-    height: bytes.readUInt16LE(VP8_HEIGHT_OFFSET) & DIMENSION_MASK,
-  };
+  return readHeader(bytes);
 };
 
 const cardImages = Object.values(GAME_ID_TO_CARD_THEME)

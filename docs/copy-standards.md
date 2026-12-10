@@ -7,6 +7,6 @@ Text the visitor reads lives in `src/locales/<locale>.json`, in English and pt-B
 - Statuses are two words or fewer: "Out now", "Coming soon". A soon game has no button; its status says what is true. Say that the games are free where the page introduces them.
 - Numbers are exact and match the game (12 players, 9 minigames, up to 8 players). If a game changes, change the text in the same pull request.
 - pt-BR is written, not translated word by word: "Pebolim 3D online", not "Futebol de mesa 3D online". Use "você", the short form of the verb and no regional slang.
-- Names are not translated: Zerod, Pebo, Ogro Party, uno.
+- Names are not translated: Zerod, Pebo, Bestiadle, Ogro Party, uno.
 - The expansion is "Ultimate Nostalgia Online" in both languages, written as plain text in the footer.
 - Alt text: decorative art has an empty `alt`; the share image has its own text in `ogImageAlt`.

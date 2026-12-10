@@ -15,6 +15,7 @@
 | ----------- | --------------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------- |
 | Zerod       | A free card game for up to 12 friends. Open a room, send the code and play in the browser.                      | Out now     | [zerod.guilherr.me](https://zerod.guilherr.me) |
 | Pebo        | Online 3D foosball. Teams of 1, 2 or 4 players. Open a room, send the code and play in the browser.             | Out now     | [pebo.guilherr.me](https://pebo.guilherr.me)   |
+| Bestiadle   | A free daily guessing game about animals. Guess the build of today's animal in your browser, no account needed. | Out now     | [bestiadle.com](https://bestiadle.com/)        |
 | Hero's Play | A rock rhythm game in the browser. Play the songs, climb the leaderboards and face your friends in multiplayer. | Out now     | [herosplay.online](https://herosplay.online/)  |
 | Ogro Party  | Nine minigames in the mud. Up to 8 players, online, in the browser.                                             | Coming soon | None yet                                       |
 

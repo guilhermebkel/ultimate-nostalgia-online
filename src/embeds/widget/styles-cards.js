@@ -12,6 +12,7 @@ export const CARDS_CSS = `
 .chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:rgb(20 17 15/.4);font-family:uno-fredoka,ui-rounded,sans-serif;font-weight:600;font-size:13px}
 .art{position:absolute;z-index:1;rotate:calc(var(--r,0deg) + var(--tilt,0deg));transition:rotate .45s var(--ease)}
 .art-heros{right:5%;top:50%;translate:0 -50%;width:108px;height:auto;--r:-4deg;border-radius:10px;box-shadow:0 14px 26px rgb(0 0 0/.45)}
+.art-bestiadle{right:5%;top:50%;translate:0 -50%;width:96px;height:auto;--r:-4deg;border-radius:10px;box-shadow:0 14px 26px rgb(0 0 0/.45)}
 .art-pebo{right:7%;top:50%;translate:0 -50%;height:84%;width:auto;--r:4deg;filter:drop-shadow(0 10px 12px rgb(0 0 0/.3))}
 .fan{--cw:54px;left:calc(100% - 16px - var(--cw)*1.48);bottom:calc(16px + var(--cw)*.29);width:0;height:calc(var(--cw)*1.5);filter:drop-shadow(0 8px 10px rgb(10 20 60/.35))}
 .pc{position:absolute;left:calc(var(--cw)*-.5);bottom:0;z-index:var(--z);display:grid;place-items:center;width:var(--cw);aspect-ratio:2/3;border-radius:calc(var(--cw)*.1);color:#fff;background:var(--c);transform-origin:50% 190%;transform:rotate(calc(var(--k)*11deg));box-shadow:inset 0 0 0 calc(var(--cw)*.03) rgb(255 255 255/.2),inset 0 1px 0 rgb(255 255 255/.35)}

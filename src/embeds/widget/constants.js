@@ -24,6 +24,13 @@ export const FONTS = [
 // Why: the card colors and art of each game. A test fails when a game of games.json has no entry here (or the reverse).
 export const GAME_ID_TO_ART = {
   zerod: { color: "#2f6fdd", kind: "fan" },
+  bestiadle: {
+    color: "#143b3e",
+    kind: "image",
+    src: "/img/bestiadle.webp",
+    size: { width: 192, height: 192 },
+    className: "art-bestiadle",
+  },
   "heros-play": {
     color: "#3a1f1b",
     kind: "image",

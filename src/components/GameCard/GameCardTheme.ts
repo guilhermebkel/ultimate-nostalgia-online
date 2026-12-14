@@ -10,7 +10,6 @@ type CardBase = {
 
 export type LiveCardTheme = CardBase & {
   status: "live";
-  heading: "h1" | "h2";
   titleClassName: string;
   textClassName: string;
   art: CardArt;
@@ -32,7 +31,6 @@ export type ArtOfKind<Kind extends ArtKind> = Extract<CardArt, { kind: Kind }>;
 export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
   zerod: {
     status: "live",
-    heading: "h1",
     tilt: 8,
     // Why: the numbers of the fan are the largest element on a phone (the LCP); a card that fades in hides them until the fade ends, so the Zerod card has no entrance.
     className:
@@ -43,7 +41,6 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
   },
   bestiadle: {
     status: "live",
-    heading: "h2",
     tilt: 8,
     className:
       "col-span-full min-h-[420px] overflow-visible bg-bestiadle p-(--pad) pb-[calc(var(--pad)+var(--bw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--bw:min(39vw,150px)] hub:min-h-[340px] hub:pb-(--pad) motion-safe:animate-pop-2",
@@ -60,7 +57,6 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
   },
   "heros-play": {
     status: "live",
-    heading: "h2",
     tilt: 8,
     className:
       "col-span-full min-h-[420px] overflow-visible bg-heros p-(--pad) pb-[calc(var(--pad)+var(--pw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--pw:min(62vw,300px)] hub:min-h-[340px] hub:pb-(--pad) motion-safe:animate-pop-2",
@@ -77,7 +73,6 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
   },
   pebo: {
     status: "live",
-    heading: "h2",
     tilt: 8,
     className:
       "col-span-full min-h-[420px] overflow-visible bg-pebo p-(--pad) pb-[calc(var(--pad)+var(--ph)*1.05)] text-white [--pad:clamp(24px,3.2vw,48px)] [--ph:250px] hub:min-h-[340px] hub:pb-(--pad) motion-safe:animate-pop-2",

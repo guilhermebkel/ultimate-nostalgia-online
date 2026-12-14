@@ -8,8 +8,8 @@ export const SiteHeader = ({ site, locale }: SiteHeaderProps) => (
     <a className="logo-link flex-none" href="./" aria-label={site.name}>
       <UnoLogoIcon />
     </a>
-    <p className="max-w-[34ch] font-display text-[clamp(1.3rem,.9rem+1.2vw,2.1rem)] leading-[1.12] font-semibold tracking-[-.02em] text-brand-navy">
+    <h1 className="max-w-[34ch] font-display text-[clamp(1.3rem,.9rem+1.2vw,2.1rem)] leading-[1.12] font-semibold tracking-[-.02em] text-brand-navy">
       {locale.intro}
-    </p>
+    </h1>
   </header>
 );

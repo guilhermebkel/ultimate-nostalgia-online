@@ -6,7 +6,7 @@ The site must be easy for search engines and AI assistants to read, because that
 
 A page is ready when its entry in `src/data/pages.json` says `"status": "ready"`; `tests/seo.test.mjs` checks every ready page in every language.
 
-- One `h1` (today the name of the featured game), a unique `title` of 10 to 65 characters, and a `description` of 70 to 175 characters that says what the hub is and which game is live.
+- One `h1` (the intro line of the home, a plain sentence that says what the site is), a unique `title` of 10 to 65 characters, and a `description` of 70 to 175 characters that says what the hub is.
 - A canonical, absolute, `https`, with the host `uno.guilherr.me`, equal to `og:url`.
 - `hreflang` alternates for every locale and `x-default` pointing at `/`, on every page (the alternates are reciprocal).
 - Open Graph and Twitter tags, with `og.png` at 1200×630 and an `og:image:alt`.
@@ -18,7 +18,7 @@ A page is ready when its entry in `src/data/pages.json` says `"status": "ready"`
 - All the text is in the static HTML. No script builds, translates or reveals it.
 - The first thing on the page says what it is: the intro line. Keep it a plain sentence, not a slogan.
 - Facts that change (a game going live) change in `games.json` and the locales, and `lastmod` follows the last commit.
-- Use real names: "Zerod", "Pebo", "Bestiadle", "Hero's Play". The name of the hub is written "uno - Ultimate Nostalgia Online".
+- Use real names: "Zerod", "Pebo", "Bestiadle", "Hero's Play". The hub is "uno" in lowercase; the full name, "Ultimate Nostalgia Online", is written in the description and the footer.
 
 ## Site files (all generated)
 

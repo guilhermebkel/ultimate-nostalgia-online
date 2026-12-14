@@ -13,7 +13,6 @@ type LiveGameCardProps = {
 };
 
 export const LiveGameCard = ({ game, theme, locale, text }: LiveGameCardProps) => {
-  const Heading = theme.heading;
   const titleId = `${game.id}-title`;
   return (
     <section
@@ -26,9 +25,9 @@ export const LiveGameCard = ({ game, theme, locale, text }: LiveGameCardProps) =
       className={`group ${SLAB} flex flex-col justify-center ${theme.className}`}
     >
       <GameCardStatus status="live" label={locale.status.live} />
-      <Heading id={titleId} className={`${LIVE_TITLE_BASE} ${theme.titleClassName}`}>
+      <h2 id={titleId} className={`${LIVE_TITLE_BASE} ${theme.titleClassName}`}>
         {text.name}
-      </Heading>
+      </h2>
       <p className={`${LIVE_TEXT} ${theme.textClassName}`}>{text.text}</p>
       <GameCardLinks url={game.url} cta={locale.cta.live} />
       <GameCardArt art={theme.art} />

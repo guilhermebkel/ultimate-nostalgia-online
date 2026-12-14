@@ -19,11 +19,4 @@ describe("GAME_ID_TO_CARD_THEME", () => {
   it("gives the Zerod card no entrance animation", () => {
     expect(GAME_ID_TO_CARD_THEME.zerod.className).not.toContain("animate-pop");
   });
-
-  it("makes exactly one card the page heading", () => {
-    const headings = Object.values(GAME_ID_TO_CARD_THEME).filter(
-      (theme) => theme.status === "live" && theme.heading === "h1",
-    );
-    expect(headings).toHaveLength(1);
-  });
 });

@@ -36,6 +36,11 @@ describe("GameCard", () => {
     expect(placements).toEqual(["button"]);
   });
 
+  // Why: the intro line is the h1 of the page, so a game title is a level-2 heading.
+  it("titles a live game with a level-2 heading", () => {
+    expect(render(GameBuilder.buildLive())).toMatch(/<h2 [^>]*>Zerod<\/h2>/);
+  });
+
   it("gives a soon game no link at all", () => {
     const html = renderSoon(english.games.pebo);
     expect(html).not.toContain("<a ");

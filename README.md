@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="design/png/social-preview.png" alt="uno, Ultimate Nostalgia Online: famous games remastered with multiplayer and new mechanics, free in your browser" width="640">
+  <img src="design/png/social-preview.png" alt="uno, Ultimate Nostalgia Online: games you grew up with, reimagined with multiplayer and new mechanics. Free to play with your friends in the browser" width="640">
 </p>
 
 <p align="center">
@@ -7,7 +7,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
-**uno** (Ultimate Nostalgia Online) is a hub of famous games remastered with multiplayer and new mechanics, free to play with your friends in the browser.
+**uno** (Ultimate Nostalgia Online): games you grew up with, reimagined with multiplayer and new mechanics. Free to play with your friends in the browser.
 
 ## Games
 

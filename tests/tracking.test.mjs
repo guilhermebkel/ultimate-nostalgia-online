@@ -70,6 +70,25 @@ const getCard = (html, gameId) => {
   return html.slice(open, open + close);
 };
 
+describe("contact page links", () => {
+  const contactPages = ["dist/contact/index.html", "dist/pt-br/contato/index.html"];
+
+  it.each(contactPages)("%s marks the feedback and issue links with the footer event, and the GitHub link", (file) => {
+    const links = [...read(file).matchAll(/data-track-event="footer_link_click" data-track-param-link="([^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    expect(links.sort()).toEqual(["feedback", "github", "issue"]);
+  });
+
+  it.each(contactPages)("%s sends no card event", (file) => {
+    expect(read(file)).not.toMatch(/game_card_(click|hover)/);
+  });
+
+  it.each(contactPages)("%s has no tracking script of its own: gbkel.js reads the attributes", (file) => {
+    expect(read(file)).not.toContain("tracking.js");
+  });
+});
+
 describe("tracking catalog", () => {
   it.each(pages)("documents exactly the events that %s marks", (file) => {
     const sent = [

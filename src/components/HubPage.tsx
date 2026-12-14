@@ -29,7 +29,7 @@ export const HubPage = ({ localeKey }: HubPageProps) => {
         </h1>
         <div className="mt-9 grid grid-cols-1 gap-5 hub:grid-cols-2">
           {unoGames.map((game) => (
-            <GameCard key={game.id} game={game} locale={locale} />
+            <GameCard key={game.id} game={game} locale={locale} localeKey={localeKey} />
           ))}
         </div>
         {otherGames.length > 0 && (
@@ -42,7 +42,7 @@ export const HubPage = ({ localeKey }: HubPageProps) => {
             </h2>
             <div className="mt-5 grid grid-cols-1 gap-5 hub:grid-cols-2">
               {otherGames.map((game) => (
-                <GameCard key={game.id} game={game} locale={locale} />
+                <GameCard key={game.id} game={game} locale={locale} localeKey={localeKey} />
               ))}
             </div>
           </section>

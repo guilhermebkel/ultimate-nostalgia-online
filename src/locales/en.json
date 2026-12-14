@@ -35,7 +35,8 @@
   },
   "cta": {
     "live": "Play now",
-    "other": "Play on their site"
+    "other": "Play on their site",
+    "howTo": "How to play"
   },
   "groups": {
     "other": "Games by other developers"

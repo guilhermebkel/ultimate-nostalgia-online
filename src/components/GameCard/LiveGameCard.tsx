@@ -13,9 +13,10 @@ type LiveGameCardProps = {
   theme: LiveCardTheme;
   locale: Locale;
   text: { name: string; text: string };
+  howToHref?: string;
 };
 
-export const LiveGameCard = ({ game, theme, locale, text }: LiveGameCardProps) => {
+export const LiveGameCard = ({ game, theme, locale, text, howToHref }: LiveGameCardProps) => {
   const titleId = `${game.id}-title`;
   return (
     <section
@@ -32,7 +33,11 @@ export const LiveGameCard = ({ game, theme, locale, text }: LiveGameCardProps) =
         {text.name}
       </h2>
       <p className={`${LIVE_TEXT} ${theme.textClassName}`}>{text.text}</p>
-      <GameCardLinks url={game.url} cta={locale.cta[MAKER_TO_CTA_KEY[game.maker]]} />
+      <GameCardLinks
+        url={game.url}
+        cta={locale.cta[MAKER_TO_CTA_KEY[game.maker]]}
+        howTo={howToHref === undefined ? undefined : { href: howToHref, label: locale.cta.howTo }}
+      />
       <GameCardArt art={theme.art} />
     </section>
   );

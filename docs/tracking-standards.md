@@ -20,6 +20,8 @@ The page tells Google Analytics what visitors do with the cards, so the owner ca
 | `data-track-event="game_card_click"` and `data-track-param-placement` (`banner` or `button`)                                 | The link that covers a live card, and its button.                                 |
 | `data-track-event="footer_link_click"` and `data-track-param-link` (`github`, or `feedback` and `issue` on the contact page) | The GitHub link of the footer; on the contact page, the feedback and issue links. |
 
+The "How to play" link of a game of uno goes to the page of the game on the same site, so it has no event: a link to a page of this site is not tracked, only the play buttons are.
+
 `data-track-param-game-id` becomes the parameter `game_id` (hyphens become underscores).
 
 ## Events

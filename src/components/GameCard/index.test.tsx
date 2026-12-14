@@ -2,6 +2,7 @@
 import { render as renderInDom, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import type { LocaleKey } from "@/Protocols/SiteProtocol";
 import { GameBuilder } from "@/Builders/GameBuilder";
 import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 import { GameCard } from "./index";
@@ -9,8 +10,8 @@ import type { SoonCardTheme } from "./GameCardTheme";
 import { SoonGameCard } from "./SoonGameCard";
 
 const english = SiteDataUtil.getLocale("en");
-const render = (game: Parameters<typeof GameCard>[0]["game"], locale = english) =>
-  renderToStaticMarkup(<GameCard game={game} locale={locale} />);
+const render = (game: Parameters<typeof GameCard>[0]["game"], locale = english, localeKey: LocaleKey = "en") =>
+  renderToStaticMarkup(<GameCard game={game} locale={locale} localeKey={localeKey} />);
 
 // Why: no game of games.json is soon now, so the soon card is rendered from its own theme and text.
 const SOON_THEME: SoonCardTheme = {
@@ -30,10 +31,11 @@ describe("GameCard", () => {
     expect(html).toContain('data-track-param-status="live"');
   });
 
-  it("leaves a screen reader one link to a live game: the button, since the banner is hidden", () => {
-    renderInDom(<GameCard game={GameBuilder.buildLive()} locale={english} />);
-    const placements = screen.getAllByRole("link").map((link) => link.getAttribute("data-track-param-placement"));
-    expect(placements).toEqual(["button"]);
+  // Why: the banner is hidden from a screen reader, so the links it reads are the play button and the how-to link, and no third one for the game.
+  it("leaves a screen reader the play button and the how-to link of a live game, and no banner", () => {
+    renderInDom(<GameCard game={GameBuilder.buildLive()} locale={english} localeKey="en" />);
+    const names = screen.getAllByRole("link").map((link) => link.textContent);
+    expect(names).toEqual(["Play now", "How to play"]);
   });
 
   // Why: the intro line is the h1 of the page, so a game title is a level-2 heading.
@@ -43,6 +45,17 @@ describe("GameCard", () => {
 
   it("gives a game of another developer the button of its own site", () => {
     expect(render(GameBuilder.buildLive({ id: "bestiadle", maker: "other" }))).toContain(english.cta.other);
+  });
+
+  it("links a game of uno to its page with a how-to link in the language of the page", () => {
+    expect(render(GameBuilder.buildLive(), english, "en")).toContain('href="/zerod/">How to play</a>');
+    expect(render(GameBuilder.buildLive(), SiteDataUtil.getLocale("pt-br"), "pt-br")).toContain(
+      'href="/pt-br/zerod/">Como jogar</a>',
+    );
+  });
+
+  it("gives a game of another developer no how-to link, since it has no page of uno", () => {
+    expect(render(GameBuilder.buildLive({ id: "bestiadle", maker: "other" }))).not.toContain("How to play");
   });
 
   it("gives a soon game no link at all", () => {

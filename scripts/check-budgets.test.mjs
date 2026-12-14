@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { collectModernScriptSources, findFontFaceProblems, findOverBudget } from "./check-budgets.mjs";
+import {
+  collectModernScriptSources,
+  findFontFaceProblems,
+  findOverBudget,
+  findPageProblems,
+} from "./check-budgets.mjs";
 
 describe("collectModernScriptSources()", () => {
   describe("a page with a module script, a no-module fallback and the owner's tag loader", () => {
@@ -58,6 +63,61 @@ describe("findFontFaceProblems()", () => {
       const css = '@font-face{font-family:"Figtree";src:url(/fonts/figtree.woff2) format("woff2")}';
 
       expect(findFontFaceProblems(css)).toStrictEqual(["no unicode-range (not a subset): /fonts/figtree.woff2"]);
+    });
+  });
+});
+
+describe("findPageProblems()", () => {
+  const html =
+    '<link rel="stylesheet" href="/_next/static/app.css"/><script src="/_next/static/app.js" async=""></script><script src="/fan-tilt.js" defer=""></script>';
+  const css =
+    '@font-face{font-family:"Figtree";src:url(/fonts/figtree.woff2) format("woff2");unicode-range:U+0000-00FF}';
+
+  describe("a page whose scripts add up to the budget and whose fonts are subsets", () => {
+    it("reports no problem and the total of the page", () => {
+      const sizes = { "/_next/static/app.js": 100 * 1024, "/fan-tilt.js": 40 * 1024 };
+
+      expect(
+        findPageProblems({
+          route: "/zerod/",
+          readGzipSize: (source) => sizes[source],
+          readText: () => css,
+          html,
+        }),
+      ).toStrictEqual({ scriptCount: 2, total: 140 * 1024, problems: [] });
+    });
+  });
+
+  describe("a page whose scripts are one byte over the budget", () => {
+    it("names the page, the total and the budget", () => {
+      const sizes = { "/_next/static/app.js": 140 * 1024, "/fan-tilt.js": 1 };
+
+      const report = findPageProblems({
+        route: "/pebo/",
+        readGzipSize: (source) => sizes[source],
+        readText: () => css,
+        html,
+      });
+
+      expect(report.problems).toStrictEqual([
+        `/pebo/ over the script budget: ${140 * 1024 + 1} bytes gzip > ${140 * 1024}`,
+      ]);
+    });
+  });
+
+  describe("a page whose font is not a subset", () => {
+    it("names the page and the font problem", () => {
+      const sizes = { "/_next/static/app.js": 1, "/fan-tilt.js": 1 };
+      const loose = '@font-face{font-family:"Figtree";src:url(/fonts/figtree.woff2) format("woff2")}';
+
+      const report = findPageProblems({
+        route: "/about/",
+        readGzipSize: (source) => sizes[source],
+        readText: () => loose,
+        html,
+      });
+
+      expect(report.problems).toStrictEqual(["/about/ font: no unicode-range (not a subset): /fonts/figtree.woff2"]);
     });
   });
 });

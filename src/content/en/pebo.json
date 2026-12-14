@@ -1,0 +1,299 @@
+{
+  "title": "Pebo: online 3D foosball, free in your browser",
+  "description": "Pebo is free online 3D foosball for 1v1, 2v2 and 4v4. Open a room, send the link to your friends and play in the browser on a phone or a computer.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Pebo is 3D foosball that you play online, in the browser. Two teams face each other on the same table. Each player moves the rods of their team to get the ball into the other team's goal. You do not need an account, and the game is free."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Teams of 1, 2 or 4 players"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Teams always have the same size: 1 against 1, 2 against 2 or 4 against 4. Each team has four rods: goalkeeper, defense, midfield and attack. In a 2 against 2 or 4 against 4 match, the table has eight rods in play. A 1 against 1 match uses a shorter table with four rods and no goalkeeper."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "No player controls more than two rods. With one player per team, that player controls two rods. With two players, each one controls two. With four players, each one controls one. The split is set when the match starts and stays the same until the end."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "How to open a room and invite friends"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Open a room. The game creates it and gives you a room code of six characters."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "In the waiting room, copy the room link and send it to your friends. Anyone who opens the link goes straight into the room."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The two teams are shown in the lobby. You can switch to the other team while you wait, as long as that team has a free place."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Only the host can change the settings. You can choose 3, 5 or 7 goals to win, and a time of 3 minutes, 5 minutes or no limit. The default is two players per team, 5 goals and 5 minutes."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Only the host starts the match. If the host leaves, the next player in line becomes the host."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "After a match, the host can choose \"Play again\". It starts a new match with the same players and the same split of rods."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "How to move, turn and kick"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "On a computer"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Move the mouse to move the rods you have selected. If you select both of your rods, they move together."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Hold key 1 or key 2 to select one of your rods. Key 1 is the rod closest to the goal."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The arrow keys do not move the rods on their own."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Hold the left mouse button to charge a kick. Let go to kick."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "After a kick charged to its maximum, press the right mouse button. The rod spins five full turns."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "On a phone"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Play in landscape. If you hold the phone upright, the game asks you to turn it, and it sends no moves until you do."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Drag a rod up or down to move it."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Hold the Kick button to charge a kick. Let go to kick."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "After a kick charged to its maximum, tap \"Kick again\" to spin the rod."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "How goals, the score and the end of a match work"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A goal counts when the whole ball is inside the goal. The server counts it and updates the score. After each goal, the rods go back to the center."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A match ends when a team reaches the number of goals set for the match. If the match has a time limit and the time runs out, the team in front wins. If the score is tied at that moment, a golden goal period of 60 seconds starts. The next goal wins it. If the score is still tied when it ends, the match is a draw."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Languages"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Pebo is available in English and Brazilian Portuguese (pt-BR). Your language, your sound settings and your list of controls are device settings. They stay in your browser and are not sent to the room."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Privacy"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Pebo has no accounts, no email and no ranking between matches. Your nickname stays in your browser, and the room keeps only what the match needs. The room is removed when everyone has left, and a match in progress exists only in the server's memory."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Read more"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "page",
+            "pageId": "3d-foosball",
+            "text": "How the Pebo 3D foosball table works"
+          }
+        ],
+        [
+          {
+            "type": "page",
+            "pageId": "fair-server",
+            "text": "Why the server decides the play"
+          }
+        ],
+        [
+          {
+            "type": "page",
+            "pageId": "privacy",
+            "text": "Privacy"
+          }
+        ],
+        [
+          {
+            "type": "page",
+            "pageId": "games",
+            "text": "All uno games"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "external",
+          "href": "https://pebo.guilherr.me",
+          "text": "Play Pebo now"
+        }
+      ]
+    }
+  ]
+}

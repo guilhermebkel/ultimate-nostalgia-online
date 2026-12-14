@@ -17,8 +17,11 @@ export const getLocaleKey = ({ lang, documentLang }) => {
 
 const getHost = (url) => new URL(url).hostname;
 
+const isWidgetGame = (item) => item.status === "live" && item.maker === "uno";
+
 export const getCurrentGameId = ({ game, hostname }) => {
-  const live = gamesJson.filter((item) => item.status === "live");
+  // Why: the widget lists the games made by uno only; a game of another developer has its own site and is not in the panel.
+  const live = gamesJson.filter(isWidgetGame);
   if (live.some((item) => item.id === game)) {
     return game;
   }
@@ -30,16 +33,14 @@ export const buildModel = ({ options, hostname, documentLang }) => {
   const localeKey = getLocaleKey({ lang: options.lang, documentLang });
   const locale = LOCALE_KEY_TO_LOCALE[localeKey];
   const currentId = getCurrentGameId({ game: options.game, hostname });
-  const games = gamesJson
-    .filter((item) => item.status === "live")
-    .map((item) => ({
-      id: item.id,
-      url: item.url,
-      name: locale.games[item.id].name,
-      short: locale.games[item.id].short,
-      isCurrent: item.id === currentId,
-      art: GAME_ID_TO_ART[item.id],
-    }));
+  const games = gamesJson.filter(isWidgetGame).map((item) => ({
+    id: item.id,
+    url: item.url,
+    name: locale.games[item.id].name,
+    short: locale.games[item.id].short,
+    isCurrent: item.id === currentId,
+    art: GAME_ID_TO_ART[item.id],
+  }));
   const current = games.find((item) => item.isCurrent);
   const text = locale.widget;
   const greeting = current ? text.greetingGame.replace("{game}", current.name) : text.greetingAny;

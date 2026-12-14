@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
+import { getPageRoutes, readPageRegistry } from "./page-routes.mjs";
 
 const BYTES_PER_KIB = 1024;
 // Why: the home page's JavaScript, gzipped, is 132 KiB when the budget is set; 140 KiB leaves about 6% for the next change. A raise needs a line in docs/adr/0013-performance-budgets.md.
@@ -57,31 +58,48 @@ export const findFontFaceProblems = (css) => {
 
 const readGzipSize = (path) => gzipSync(readFileSync(path)).length;
 
+export const findPageProblems = ({ route, html, readGzipSize: sizeOf, readText }) => {
+  const scripts = collectModernScriptSources(html);
+  const sizesByPath = Object.fromEntries(scripts.map((source) => [source, sizeOf(source)]));
+  const total = computeTotal(sizesByPath);
+  const over = findOverBudget({ sizesByPath, budget: SCRIPT_BUDGET_BYTES });
+  const fontProblems = collectStylesheetSources(html).flatMap((source) => findFontFaceProblems(readText(source)));
+  const problems = [];
+  if (over !== undefined) {
+    problems.push(`${route} over the script budget: ${over.total} bytes gzip > ${over.budget}`);
+  }
+  for (const problem of fontProblems) {
+    problems.push(`${route} font: ${problem}`);
+  }
+  return { scriptCount: scripts.length, total, problems };
+};
+
 const isMain = () => {
   return process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
 };
 
 if (isMain()) {
+  // Why: the budgets are checked on the same pages as the performance run: one page of each kind, in both languages (docs/adr/0017-performance-pages-by-kind.md).
   const root = join(process.cwd(), "dist");
-  const html = readFileSync(join(root, "index.html"), "utf8");
-  const scripts = collectModernScriptSources(html);
-  const sizesByPath = Object.fromEntries(scripts.map((source) => [source, readGzipSize(join(root, source))]));
-  const over = findOverBudget({ sizesByPath, budget: SCRIPT_BUDGET_BYTES });
-  const fontProblems = collectStylesheetSources(html).flatMap((source) => {
-    const css = readFileSync(join(root, source), "utf8");
-    return findFontFaceProblems(css);
-  });
-  const total = computeTotal(sizesByPath);
-  process.stdout.write(
-    `check-budgets: ${scripts.length} scripts on /, ${total} bytes gzip (budget ${SCRIPT_BUDGET_BYTES}).\n`,
-  );
-  if (over !== undefined) {
-    process.stderr.write(`over the script budget: ${over.total} bytes gzip > ${over.budget}\n`);
+  const routes = getPageRoutes(readPageRegistry());
+  let failed = false;
+  for (const route of routes) {
+    const html = readFileSync(join(root, route.path, "index.html"), "utf8");
+    const report = findPageProblems({
+      route: route.path,
+      readGzipSize: (source) => readGzipSize(join(root, source)),
+      readText: (source) => readFileSync(join(root, source), "utf8"),
+      html,
+    });
+    process.stdout.write(
+      `check-budgets: ${report.scriptCount} scripts on ${route.path}, ${report.total} bytes gzip (budget ${SCRIPT_BUDGET_BYTES}).\n`,
+    );
+    for (const problem of report.problems) {
+      process.stderr.write(`${problem}\n`);
+    }
+    failed ||= report.problems.length > 0;
   }
-  for (const problem of fontProblems) {
-    process.stderr.write(`font: ${problem}\n`);
-  }
-  if (over !== undefined || fontProblems.length > 0) {
+  if (failed) {
     process.exit(1);
   }
 }

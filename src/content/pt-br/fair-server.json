@@ -1,0 +1,430 @@
+{
+  "title": "Por que os jogos do uno deixam o servidor decidir",
+  "description": "O que o navegador envia ao servidor, o que volta, por que cada jogador do Zerod vê só a própria mão e o que o servidor guarda.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Muitos jogos de navegador confiam mais no navegador do que deveriam. A página envia uma jogada, o jogo aceita e todas as outras telas acompanham. Isso funciona para um quebra-cabeça que você resolve sozinho. Não funciona para um jogo de cartas em que outras pessoas seguram cartas que você não vê, nem para uma partida em que alguns milissegundos decidem um gol. Os jogos do uno seguem outro caminho: o servidor decide as regras, e o navegador só mostra o que o servidor devolve."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Se você quer primeiro as regras do jogo, leia o "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod-guide",
+          "text": "guia do Zerod"
+        },
+        {
+          "type": "text",
+          "text": " ou o "
+        },
+        {
+          "type": "page",
+          "pageId": "3d-foosball",
+          "text": "guia do Pebolim 3D"
+        },
+        {
+          "type": "text",
+          "text": ". Os dois jogos são grátis para jogar no navegador."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O que significa \"o servidor decide\""
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Um servidor autoritativo é a máquina que tem a última palavra. Num jogo com várias pessoas, cada tela é só uma cópia da partida. O servidor guarda o estado verdadeiro, aplica as regras e conta a cada tela o que mudou. Quando a tela e o servidor discordam, quem está certo é o servidor."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Nos dois jogos, a tela envia intenções. Uma intenção é um pedido, como \"jogar esta carta\" ou \"mover esta barra\". O servidor confere o pedido contra as regras. Se ele quebra alguma regra, o servidor recusa e a tela mostra uma mensagem curta. Por isso, mesmo quem altera o código do navegador não consegue fazer uma jogada que as regras não permitem."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O que o navegador envia e o que volta"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O navegador nunca envia o resultado de uma jogada. Ele envia só o pedido para fazê-la. Um pedido no Zerod pode dizer \"jogar esta carta na pilha de descarte\". Um pedido no Pebo pode dizer \"subir esta barra\". Quem decide o que esse pedido faz é o servidor."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O que volta é uma visão. A visão traz só o que um jogador pode saber. No Zerod, a sua visão mostra as suas cartas, a quantidade de cartas que cada outro jogador tem e as quatro cartas do topo da pilha de descarte. O resto da mesa fica no servidor. Cada jogador recebe uma visão diferente da mesma partida, e é justamente essa diferença que importa."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Por que cada jogador do Zerod recebe só a própria mão"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Jogos de cartas dependem de segredos. No Zerod, cada jogador recebe só a própria mão. Os outros veem quantas cartas aquela mão tem, e nada além disso. A ordem da pilha de compra nunca sai do servidor, e a tela mostra apenas quantas cartas ainda restam nela."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O motivo é prático. Se o navegador recebesse todas as mãos, uma página alterada poderia lê-las, e nenhuma checagem na tela conseguiria impedir isso. Por isso as cartas ficam no servidor, e cada uma só chega ao jogador que a segura."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Duas cartas pedem cuidado extra. A carta Espiar deixa quem a jogou ver a mão de um alvo por oito segundos. Os outros veem apenas um aviso de que alguém olhou. A carta Trocar mãos envia as duas mãos novas só para os dois jogadores envolvidos. O restante da mesa sabe que houve uma troca, mas não sabe quais cartas mudaram de mão."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Como o Pebo separa previsão e física"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O Pebo funciona de outro jeito, porque uma mesa de pebolim não esconde nada. Todos veem a bola e todas as barras, então não há segredo a proteger. Isso muda a conta. O navegador pode fazer parte da física, mas quem decide o resultado continua sendo o servidor."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O servidor roda a partida a 60 passos por segundo, e cada passo tem 8 subpassos. Ele decide os gols, o placar, os eventos, o limite de velocidade e o caminho que cada barra pode percorrer. Uma entrada nunca teleporta uma barra. O servidor também confere quem é o dono de cada barra, então um jogador não move uma barra atribuída a outro."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O navegador prevê só as suas barras e o contato delas com a bola, no tempo em que a bola é desenhada na sua tela. As outras barras são interpoladas, ou seja, desenhadas um pouco atrás, na linha do tempo do servidor. A razão é o tempo de rede. Um snapshot do servidor chega a quem joga entre 50 e 200 milissegundos depois de feito, então o navegador não pode esperar por ele para mexer na sua barra."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Até o chute é conferido contra o momento que você viu. O servidor volta até 16 passos, cerca de 267 milissegundos, para aplicar a entrada no quadro que você estava olhando. Antes dessa mudança, um chute que acertava a bola na tela muitas vezes errava no servidor. O problema apareceu durante os testes de jogo, e é por isso que esse passo existe."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Sem conta, e o que o servidor guarda"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Nenhum dos jogos tem conta. Não há login, nem senha, nem e-mail. Você escolhe um apelido, de até 16 caracteres no Zerod e 14 no Pebo, e é esse apelido que aparece na sala. O navegador guarda o apelido junto com um segredo de sessão, que comprova que você é a mesma pessoa quando volta."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O servidor guarda menos do que se imagina. No Zerod, salas, jogadores, mãos e a pilha de compra ficam só na memória do servidor, sem banco de dados. O servidor guarda apenas um hash do segredo de sessão, e apelidos, mensagens e segredos nunca chegam ao log. A sala mantém as últimas 50 mensagens do chat, também na memória, e elas somem junto com a sala. No Pebo, os membros, as configurações e a fase da sala ficam no armazenamento próprio da sala até ela esvaziar. Uma partida em andamento existe só na memória."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Um recurso conversa com um serviço externo. Quando alguém escreve uma regra para a Carta de Regra no Zerod, o texto da regra vai a um serviço de modelo, que o transforma em código. Esse pedido não leva apelido, chat, mão nem código de sala, e pede ao provedor que não guarde os dados. Se alguém dita a mesma carta por voz, o áudio vai ao nosso servidor e depois a um serviço de transcrição, e o servidor devolve só o texto. Não encontramos, no código do servidor, nenhum ponto que guarde o áudio."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Como testamos"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Quando o servidor decide, as próprias regras precisam de testes, separados das telas. No Zerod, as regras vivem numa engine de funções puras. Elas não leem relógio, não sorteiam nada por conta própria e não fazem entrada nem saída. O servidor passa a hora e o embaralhamento. Assim, a mesma entrada dá sempre a mesma resposta. Movemos as regras para essa engine compartilhada justamente para que simulações possam jogá-las."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A pirâmide de testes é verificada, o que significa que a parte de testes de ponta a ponta fica limitada a uma fração fixa do total. Os testes de ponta a ponta do Zerod rodam num ambiente fixo, com fuso UTC e idioma en-US, e bloqueiam qualquer requisição que saia da própria máquina. No Pebo, os testes de ponta a ponta também rodam em ambiente fixo, e não passam de 5% dos casos."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Há ainda um teste direto da regra de visão. Ele reprova a visão se o id de uma carta de outra mão aparecer nela. Assim, a regra de que cada jogador vê só a própria mão é checada por código que roda."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Nem todo número é definitivo. Os 60 passos por segundo do Pebo são provisórios até medirmos na Cloudflare. Já medimos localmente, e essa medição está registrada. Outros números vieram das partidas de teste: a velocidade da bola e a sensação do chute mudaram depois que jogamos. Vale o que está no código."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O que essa escolha custa"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Decidir no servidor tem custos, e aceitamos esses custos de propósito."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O primeiro é a latência. Sua jogada vai ao servidor, e a resposta volta. No Pebo, um snapshot pode levar de 50 a 200 milissegundos para chegar. Uma conexão melhor ajuda, mas nenhum desenho elimina a distância. Por isso o servidor volta no tempo, e o navegador prevê só as suas barras."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O segundo é o servidor único, por enquanto. Enquanto as salas do Zerod vivem na memória, rodamos uma única instância do servidor. Rodar mais de uma exigiria, antes, tirar as salas da memória do processo."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O terceiro é que as salas somem quando o servidor reinicia. No Zerod, um reinício apaga salas, jogadores, mãos e chat. No Pebo, uma partida em andamento existe só na memória. Se o objeto da sala for removido no meio de uma partida, a sala volta ao lobby com um aviso."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O quarto é o custo de guardar dados. O Pebo deixa a sala hibernar só no lobby, porque o loop de 60 passos a mantém acordada durante a partida. Gravar cada passo no armazenamento custaria mais do que a partida vale, então não fazemos isso."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Por fim, o servidor precisa lidar com quedas de conexão. A conexão consegue recuperar a sessão por até dois minutos. Depois disso, o jogador volta com o segredo de sessão. No lobby, a vaga fica guardada por 60 segundos. Na partida, ela fica guardada até o fim."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O que isso significa para quem joga"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Para quem joga, a escolha aparece de três formas."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Primeiro, há menos trapaça. Uma página alterada não consegue ler as mãos dos outros, nem fazer jogadas que as regras recusam. Num jogo de cartas, isso importa, porque a mão deve ficar escondida."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Segundo, todos jogam a mesma partida. O servidor mantém uma linha do tempo para cada sala, então regras, cronômetro e resultado são iguais em todas as telas. Se a sua conexão estiver lenta, você pode ver algumas coisas com atraso, mas a partida segue a resposta do servidor."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Terceiro, quem sai não para a mesa. No Zerod, se um jogador está fora, o servidor joga por ele um segundo depois do início da vez dele. No Pebo, o servidor conta cada gol uma vez, então duas telas não podem discordar sobre ele."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Decidir no servidor não elimina o atraso da sua própria conexão. A escolha só reduz o peso desse atraso."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A troca"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O navegador pede, e o servidor responde. Isso mantém as cartas escondidas, as regras iguais para todos e o código do navegador sem poder de decisão. O preço é algum atraso, um servidor único e salas que acabam quando o servidor reinicia. Para jogos com amigos, achamos que é a troca certa."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Quer jogar? Abra o "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod",
+          "text": "Zerod"
+        },
+        {
+          "type": "text",
+          "text": " para jogar cartas com até 12 amigos, ou experimente o "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "Pebo"
+        },
+        {
+          "type": "text",
+          "text": ", pebolim 3D online. Para ver com mais detalhes o que guardamos e por quanto tempo, leia a nossa "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "página de privacidade"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    }
+  ]
+}

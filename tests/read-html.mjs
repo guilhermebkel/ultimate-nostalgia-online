@@ -6,6 +6,7 @@ export const normalizeHtml = (html) =>
     .replaceAll("/>", ">")
     .replaceAll('=""', "")
     .replaceAll("hrefLang=", "hreflang=")
+    .replaceAll("dateTime=", "datetime=")
     .replaceAll("charSet=", "charset=")
     .replaceAll("tabIndex=", "tabindex=");
 

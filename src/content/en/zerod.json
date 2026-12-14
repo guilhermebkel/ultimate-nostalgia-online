@@ -1,0 +1,351 @@
+{
+  "title": "Zerod: free card game for up to 12 players",
+  "description": "Zerod is a free card game for up to 12 players, played in the browser. Open a room, send the code to your friends and play. Nickname only, no account.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod is a free card game for 2 to 12 players. It runs in the browser, so your friends do not need to install anything. You pick a nickname and start. There is no account and no login. Zerod is one of the free games on "
+        },
+        {
+          "type": "page",
+          "pageId": "games",
+          "text": "uno"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The goal is to empty your hand before anyone else. Each card you play has to match the card on top of the discard pile, by color or by number, unless it is a special card. Zerod has number cards, action cards and a few special cards that change the table."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "How to start a match in three steps"
+        }
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Create a room."
+          },
+          {
+            "type": "text",
+            "text": " On the home screen, press \"Create room\" and choose a nickname. You become the host."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Invite your friends."
+          },
+          {
+            "type": "text",
+            "text": " Send them the room code, which has six letters or numbers, or copy the room link. They can type the code on the home screen or open the link."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Start the match."
+          },
+          {
+            "type": "text",
+            "text": " When at least two players are in the room, the host presses \"Start match\". A room holds up to 12 players."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Rules in short"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Deck."
+          },
+          {
+            "type": "text",
+            "text": " Each of the four colors has one 0, two cards of each number from 1 to 9, two Block, two Reverse and two +2. The deck also has four Wild and four Wild +4 cards. Up to 10 players use one deck. From 11 players, the game uses two."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Hand."
+          },
+          {
+            "type": "text",
+            "text": " Every player starts with seven cards."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Turn."
+          },
+          {
+            "type": "text",
+            "text": " On your turn, you play one or more allowed cards, or you draw one card. You can draw only once per turn."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Special cards."
+          },
+          {
+            "type": "text",
+            "text": " Besides the number and action cards, Zerod has Spy, Swap hands, Hot potato, +4 Reverse, Draw ten, Block all and the Rule card. The "
+          },
+          {
+            "type": "page",
+            "pageId": "zerod-guide",
+            "text": "Zerod guide"
+          },
+          {
+            "type": "text",
+            "text": " explains each one with an example."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Last card!"
+          },
+          {
+            "type": "text",
+            "text": " When one card is left in your hand, press \"Last card!\" within three seconds. If you forget, another player can press \"Caught!\" and you draw two cards."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Win."
+          },
+          {
+            "type": "text",
+            "text": " The first player to empty their hand wins, and the screen shows \"Zerod!\". If a whole round passes with no card played, the player with fewer cards wins."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "After each match, the screen shows a ranking. The winner comes first, and the other players follow by the number of cards they still hold. The host can play again with the same players, go back to the room or leave."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Controls on phone and computer"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod works with touch and with a mouse or keyboard."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Play by dragging."
+          },
+          {
+            "type": "text",
+            "text": " Drag a card to the discard pile."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Play by tapping."
+          },
+          {
+            "type": "text",
+            "text": " Tap a card to select it, then press \"Play\". To play several cards, select them and press \"Play N cards\"."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Draw."
+          },
+          {
+            "type": "text",
+            "text": " Tap the draw pile. It is labeled \"Click to draw\"."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Keyboard."
+          },
+          {
+            "type": "text",
+            "text": " The draw pile is a button, so Enter and Space work on it. You can reach the menus and the play with Tab, Enter, Space and Esc."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Languages"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod has English and Brazilian Portuguese. English is the default. The game first uses the language you saved, then the language of your browser. Any browser set to Portuguese opens the Brazilian Portuguese text. Other browsers open in English."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Privacy"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "You join with a nickname only. There is no account and no login."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Each player sees only their own hand. The other players see only how many cards you hold."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The full details are on the "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "privacy page"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Fair play"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The server decides every rule. Your browser sends the moves you want to make, and the server checks each one before the table changes. Read more on the "
+        },
+        {
+          "type": "page",
+          "pageId": "fair-server",
+          "text": "fair server page"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Want to learn the cards in detail? Read the "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod-guide",
+          "text": "Zerod guide"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "external",
+          "href": "https://zerod.guilherr.me",
+          "text": "Play Zerod now"
+        }
+      ]
+    }
+  ]
+}

@@ -13,12 +13,14 @@ The page tells Google Analytics what visitors do with the cards, so the owner ca
 
 ## Markup
 
-| Attribute                                                                                            | Where                                                                        |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `data-track-hover="game_card_hover"`                                                                 | The card of a game (`section` or `article`).                                 |
-| `data-track-param-game-id="<game id>"` and `data-track-param-status` (live/soon)                     | The same card. A parameter set on a container reaches every event inside it. |
-| `data-track-event="game_card_click"` and `data-track-param-placement` (`banner` or `button`)         | The link that covers a live card, and its button.                            |
-| `data-track-event="footer_link_click"` and `data-track-param-link` (`feedback`, `issue` or `github`) | A link of the footer.                                                        |
+| Attribute                                                                                                                    | Where                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `data-track-hover="game_card_hover"`                                                                                         | The card of a game (`section` or `article`).                                      |
+| `data-track-param-game-id="<game id>"` and `data-track-param-status` (live/soon)                                             | The same card. A parameter set on a container reaches every event inside it.      |
+| `data-track-event="game_card_click"` and `data-track-param-placement` (`banner` or `button`)                                 | The link that covers a live card, and its button.                                 |
+| `data-track-event="footer_link_click"` and `data-track-param-link` (`github`, or `feedback` and `issue` on the contact page) | The GitHub link of the footer; on the contact page, the feedback and issue links. |
+
+The "How to play" link of a game of uno goes to the page of the game on the same site, so it has no event: a link to a page of this site is not tracked, only the play buttons are.
 
 `data-track-param-game-id` becomes the parameter `game_id` (hyphens become underscores).
 
@@ -48,11 +50,11 @@ Less than 500 ms is not sent (the pointer only passed by). Each card sends at mo
 
 ### `footer_link_click`
 
-A click, or a middle click, on a link of the footer.
+A click, or a middle click, on the GitHub link of the footer, on every page, and on the feedback and issue links of the contact page. The event keeps its name from the footer; the contact page links are its only other source.
 
-| Parameter | Value                            |
-| --------- | -------------------------------- |
-| `link`    | `feedback`, `issue` or `github`. |
+| Parameter | Value                                                        |
+| --------- | ------------------------------------------------------------ |
+| `link`    | `github` (every page), `feedback` or `issue` (contact page). |
 
 ## In GA4 (not in this repository)
 
@@ -60,6 +62,6 @@ Register `game_id`, `placement` and `link` as custom dimensions, and `duration_m
 
 ## Tests
 
-- `tests/tracking.test.mjs`: the markup has the attributes, the page has no tracking script of its own, and the events it marks are the ones of this catalog.
+- `tests/tracking.test.mjs`: the markup has the attributes, the page has no tracking script of its own, and the events it marks are the ones of this catalog. The contact pages mark the feedback and issue links with `footer_link_click` and no card event.
 - `e2e/tracking.spec.mjs`: a point on a card resolves to the element, the event and the placement that `gbkel.js` reads.
 - The behavior of clicks, hovers and their limits (500 ms, 30 s, five per card) is tested in `gbkel-redirects`, `scripts/gbkel.test.mjs`.

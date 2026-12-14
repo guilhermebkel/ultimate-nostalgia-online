@@ -2,13 +2,30 @@
   "htmlLang": "pt-BR",
   "ogLocale": "pt_BR",
   "path": "/pt-br/",
-  "title": "uno - Ultimate Nostalgia Online",
-  "description": "uno (Ultimate Nostalgia Online): jogos famosos remasterizados com multiplayer e novas mecânicas, grátis no navegador. Zerod e Pebo no ar; Ogro Party em breve.",
-  "ogImageAlt": "Logo do uno e a frase Ultimate Nostalgia Online. Jogos famosos remasterizados com multiplayer e novas mecânicas. Grátis no navegador.",
+  "title": "uno: jogos que você conhece, reimaginados",
+  "description": "uno (Ultimate Nostalgia Online): jogos que você conhece, reimaginados com multiplayer e mecânicas novas. De graça, para jogar com os amigos no navegador.",
+  "ogImageAlt": "Logo do uno e a frase Ultimate Nostalgia Online. Jogos que você conhece, reimaginados com multiplayer e mecânicas novas. De graça, para jogar com os amigos no navegador.",
   "skip": "Ir para os jogos",
-  "intro": "Jogos famosos remasterizados com multiplayer e novas mecânicas, grátis para jogar com os amigos no navegador.",
+  "skipContent": "Ir para o conteúdo",
+  "updated": "Atualizado em",
+  "related": "Leia também",
+  "readingTime": "{minutes} min de leitura",
+  "intro": "Jogos que você conhece, reimaginados com multiplayer e mecânicas novas. De graça, para jogar com os amigos no navegador.",
+  "nav": {
+    "label": "Menu principal",
+    "menu": "Menu",
+    "games": "Jogos",
+    "articles": "Artigos",
+    "about": "Sobre",
+    "contact": "Contato"
+  },
+  "footer": {
+    "label": "Links do rodapé",
+    "tagline": "uno é grátis, sem conta, só apelido. 2026",
+    "privacy": "Privacidade",
+    "terms": "Termos"
+  },
   "expansion": ["Ultimate", "Nostalgia", "Online"],
-  "moreGames": "Mais jogos a caminho.",
   "githubLink": "GitHub",
   "feedbackLink": "Enviar feedback",
   "issueLink": "Reportar um problema",
@@ -17,7 +34,12 @@
     "soon": "Em breve"
   },
   "cta": {
-    "live": "Jogar agora"
+    "live": "Jogar agora",
+    "other": "Jogar no site deles",
+    "howTo": "Como jogar"
+  },
+  "groups": {
+    "other": "Jogos de outros desenvolvedores"
   },
   "widget": {
     "open": "Abrir o uno",
@@ -34,28 +56,23 @@
   "games": {
     "zerod": {
       "name": "Zerod",
-      "text": "Um jogo de cartas grátis para até 12 amigos. Abra uma sala, envie o código e jogue no navegador.",
+      "text": "Um jogo de cartas grátis para até 12 amigos.",
       "short": "Um jogo de cartas grátis para até 12 amigos."
     },
     "bestiadle": {
       "name": "Bestiadle",
-      "text": "Um jogo diário e grátis de adivinhação sobre animais. Adivinhe os atributos do animal de hoje no navegador, sem criar conta.",
+      "text": "Um jogo diário e grátis de adivinhação sobre animais.",
       "short": "Um jogo diário e grátis de adivinhação sobre animais."
     },
     "heros-play": {
       "name": "Hero's Play",
-      "text": "Um jogo de ritmo de rock no navegador. Toque as músicas, suba nos líderes e enfrente os amigos no multiplayer.",
+      "text": "Um jogo de ritmo de rock no navegador.",
       "short": "Um jogo de ritmo de rock no navegador."
     },
     "pebo": {
       "name": "Pebo",
-      "text": "Pebolim 3D online. Times de 1, 2 ou 4 jogadores. Abra uma sala, envie o código e jogue no navegador.",
-      "short": "Pebolim 3D online. Times de 1, 2 ou 4 jogadores."
-    },
-    "ogro-party": {
-      "name": "Ogro Party",
-      "text": "Nove minijogos na lama. Até 8 jogadores, online, no navegador.",
-      "short": "Nove minijogos na lama. Até 8 jogadores, online."
+      "text": "Pebolim 3D online. Até 8 amigos.",
+      "short": "Pebolim 3D online. Até 8 amigos."
     }
   },
   "notFound": {

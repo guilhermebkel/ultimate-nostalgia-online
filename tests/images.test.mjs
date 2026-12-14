@@ -83,9 +83,19 @@ describe("the images of the game cards", () => {
     );
   });
 
-  it("gives the widget the same images and sizes as the cards", () => {
+  // Why: the widget lists the games of uno only, so its images are the images of the uno cards.
+  it("gives the widget the same images and sizes as the cards of the games of uno", () => {
+    const unoIds = new Set(
+      JSON.parse(readFileSync(new URL("../src/data/games.json", import.meta.url), "utf8"))
+        .filter((game) => game.maker === "uno")
+        .map((game) => game.id),
+    );
+    const unoCardImages = Object.entries(GAME_ID_TO_CARD_THEME)
+      .filter(([id]) => unoIds.has(id))
+      .map(([, theme]) => theme.art)
+      .filter((art) => art.kind === "image");
     const sizes = widgetImages.map((art) => ({ src: art.src, ...art.size }));
 
-    expect(sizes).toStrictEqual(cardImages.map((art) => ({ src: art.src, width: art.width, height: art.height })));
+    expect(sizes).toStrictEqual(unoCardImages.map((art) => ({ src: art.src, width: art.width, height: art.height })));
   });
 });

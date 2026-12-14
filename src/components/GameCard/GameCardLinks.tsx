@@ -1,9 +1,9 @@
 import { ArrowIcon } from "@/components/Icons/ArrowIcon";
-import { BUTTON_LIVE } from "./GameCardClasses";
+import { BUTTON_LIVE, LINK_TEXT_LIVE } from "./GameCardClasses";
 
-type GameCardLinksProps = { url: string; cta: string };
+type GameCardLinksProps = { url: string; cta: string; howTo?: { href: string; label: string } };
 
-export const GameCardLinks = ({ url, cta }: GameCardLinksProps) => (
+export const GameCardLinks = ({ url, cta, howTo }: GameCardLinksProps) => (
   // Why: the banner link makes the whole card clickable for the pointer, and the button is the one a keyboard and a screen reader reach.
   <>
     <a
@@ -16,7 +16,7 @@ export const GameCardLinks = ({ url, cta }: GameCardLinksProps) => (
       aria-hidden="true"
       tabIndex={-1}
     />
-    <div className="pointer-events-none relative z-[10] mt-[22px]">
+    <div className="pointer-events-none relative z-[10] mt-[22px] flex flex-wrap items-center gap-x-5 gap-y-3">
       <a
         className={`pointer-events-auto ${BUTTON_LIVE}`}
         href={url}
@@ -28,6 +28,11 @@ export const GameCardLinks = ({ url, cta }: GameCardLinksProps) => (
         <span>{cta}</span>
         <ArrowIcon />
       </a>
+      {howTo !== undefined && (
+        <a className={`pointer-events-auto ${LINK_TEXT_LIVE}`} href={howTo.href}>
+          {howTo.label}
+        </a>
+      )}
     </div>
   </>
 );

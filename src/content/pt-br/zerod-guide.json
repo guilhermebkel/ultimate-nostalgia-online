@@ -1,0 +1,689 @@
+{
+  "title": "Guia do Zerod: regras, cartas e dicas",
+  "description": "O que faz cada carta do Zerod, com um exemplo curto, como começa o primeiro turno e os erros mais comuns de quem está começando.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod é um jogo de cartas para até 12 jogadores. Uma partida é curta, mas os primeiros turnos definem o que você consegue fazer depois."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Todos os exemplos deste guia são inventados para mostrar como uma regra funciona. Nenhum deles é o registro de uma partida real. Para as regras em resumo, leia a "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod",
+          "text": "página do Zerod"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Do primeiro turno à vitória"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Cada jogador começa com sete cartas. A primeira carta da pilha de descarte precisa ser um número. Se a carta do topo não for um número, as cartas colocadas antes dela voltam para a pilha de compra, que é embaralhada de novo. Depois disso, a partida começa a partir de uma carta numerada."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Na sua vez, você faz uma de duas coisas. Pode jogar uma ou mais cartas que a mesa permite, ou pode comprar uma carta. Não dá para comprar duas vezes no mesmo turno. Se você já tem uma carta jogável na mão, o servidor não deixa comprar nem passar. Você tem de jogar."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Cada turno tem um tempo. O padrão é de 30 segundos em sala com até 8 jogadores, e de 20 segundos em sala com mais de 8. O anfitrião pode mudar o tempo entre 10 e 120 segundos. Quando o tempo acaba, o servidor joga por você. Se você não tem carta jogável e não há o que comprar, o turno passa sozinho, e a mesa mostra um aviso."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Você vence quando esvazia a mão. A regra de empate cuida do caso em que ninguém consegue jogar. Se uma rodada inteira passar sem nenhuma carta jogada, vence quem tem menos cartas. Se a quantidade for igual, a soma de pontos das cartas na mão desempata. Depois, vence quem jogou por último. O último critério é a ordem de turno a partir de quem está na vez."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Última!"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Quando uma jogada deixa você com uma carta, abre-se uma janela de três segundos. Aperte \"Última!\" dentro dessa janela. Apertar não compra carta e não muda o turno. Se você não apertar, nada acontece. Outro jogador que apertar \"Pegou!\" dentro da janela faz você comprar duas cartas."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A regra de cada carta"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Cartas numeradas"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "As cartas numeradas vão de 0 a 9, em quatro cores. Você joga uma carta numerada sobre outra da mesma cor ou do mesmo número. Exemplo inventado: a carta do topo é um 7 vermelho. Você pode jogar qualquer carta vermelha ou qualquer carta com o número 7, de qualquer cor."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Bloquear e Inverter"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Bloquear pula o próximo jogador. Você joga sobre a mesma cor ou sobre outro Bloquear. Exemplo inventado: numa mesa de quatro, você joga um Bloquear azul. O próximo jogador perde a vez, e a jogada passa para o jogador seguinte a ele."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Inverter muda o sentido da jogada. Ele só muda o sentido quando a jogada tem um número ímpar de cartas. Exemplo inventado: você joga dois Inverter juntos. A jogada tem um número par de cartas, então o sentido continua o mesmo. Se você jogar um Inverter sozinho, o sentido muda."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "+2 e empilhar"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Um +2 faz o próximo jogador comprar duas cartas, a não ser que ele empilhe outro +2. Empilhar segue três regras. Você pode empilhar um +2 sobre um +2 de qualquer cor. Pode empilhar um +2 sobre um +4 só se escolher a mesma cor. E pode empilhar um +4 sobre qualquer compra. O total cresce a cada carta empilhada. Exemplo inventado: um jogador joga um +2. O próximo tem um +2 azul e empilha. Agora o jogador seguinte tem de comprar quatro cartas, a não ser que consiga empilhar também."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Coringa e Coringa +4"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O Coringa joga sobre qualquer carta, e quem joga escolhe a nova cor. O Coringa +4 faz o próximo jogador comprar quatro cartas, e quem joga também escolhe a cor. Exemplo inventado: a carta do topo é um 3 verde, e você joga um Coringa e escolhe amarelo. O próximo jogador precisa jogar uma carta amarela ou outro Coringa."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Espiar e Trocar mãos"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Espiar exige um alvo. Por oito segundos, só você vê a mão do alvo. Os outros jogadores veem apenas um selo dizendo que você olhou a mão dele. A carta mantém a cor do topo. Exemplo inventado: você espia um jogador com poucas cartas. Durante os oito segundos, você lê a mão dele, e a mesa vê só o selo."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Trocar mãos também exige um alvo. A sua mão inteira e a mão do alvo trocam de lugar. Só vocês dois veem as cartas novas. Se Trocar mãos for a sua última carta, você vence, e nada é trocado. Exemplo inventado: você tem três cartas e o alvo tem nove. Depois da troca, você fica com nove e ele com três."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Batata quente, +4 Inverter, Coringa +10 e Bloquear tudo"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A Batata quente começa um temporizador de 20 segundos para a mesa inteira. Quando ele acaba, quem está na vez compra quatro cartas, seja quem for o autor da carta. Só uma Batata quente roda por vez. Exemplo inventado: um jogador joga uma Batata quente. O temporizador de 20 segundos começa para a mesa toda. Quando ele termina, quem estiver na vez compra quatro cartas."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O +4 Inverter pode ser jogado a qualquer momento, e inverte a ordem da jogada. Sem compra pendente, o jogador atrás de quem jogou compra quatro cartas. Com compra pendente, a compra volta para esse jogador. A carta mantém a cor do topo."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O Coringa +10 faz o próximo jogador comprar dez cartas, a não ser que ele responda com outro +10 ou com um +4 Inverter. Cada carta da jogada soma dez ao total. A carta mantém a cor do topo."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Bloquear tudo pula todos os outros jogadores, e quem jogou joga de novo. Ele não pode ser jogado com compra pendente. Com dois jogadores, funciona como um Bloquear. Cada baralho tem quatro Bloquear tudo, uma para cada cor."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A Carta de Regra"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A Carta de Regra tem uma seção própria, mais abaixo."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Como pensar a mão"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Sua mão fica mais fácil de ler quando você olha algumas coisas primeiro."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Comece pela carta do topo."
+          },
+          {
+            "type": "text",
+            "text": " Ela define o que você pode jogar: a cor, o número ou um Coringa."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Guarde os Coringas."
+          },
+          {
+            "type": "text",
+            "text": " Um Coringa joga sobre qualquer carta, então é uma saída segura quando você está preso. Ele também custa caro no fim. Numa rodada de empate, um Coringa vale 50 pontos, enquanto um Bloquear ou um +2 vale 20 e uma carta numerada vale o próprio número."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Acompanhe a contagem de cartas."
+          },
+          {
+            "type": "text",
+            "text": " A mesa mostra quantas cartas cada jogador tem, mas não quais são. Quem está com uma ou duas cartas está perto de vencer, então um Bloquear ou um +2 pode pesar mais nessa hora."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Não espere a última carta."
+          },
+          {
+            "type": "text",
+            "text": " Quando a sua mão chegar a uma carta, aperte \"Última!\" antes de os três segundos acabarem."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Saiba o que acontece com a pilha vazia."
+          },
+          {
+            "type": "text",
+            "text": " Embaralhar a pilha de descarte é uma regra que o anfitrião pode ligar. Ela vem desligada por padrão. Sem ela, quem não tem o que comprar passa o turno."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Mesa grande, com até 12 jogadores"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Uma sala comporta até 12 jogadores, e o jogo foi feito para esse tamanho. Alguns detalhes mudam quando a mesa é grande."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Com 11 ou mais jogadores, o jogo usa dois baralhos. Há mais cartas em jogo, e a pilha de compra dura mais. O tempo padrão de turno cai para 20 segundos quando a mesa tem mais de 8 jogadores, então vale planejar a jogada antes de chegar a sua vez."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Um Bloquear pula um dos doze jogadores. Um Bloquear tudo pula os outros onze. Uma pilha longa de +2 e +4 pode deixar a compra pendente muito grande, então leia o total antes de empilhar."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A mesa mostra as quatro cartas do topo da pilha de descarte, e todos veem o selo de Espiar. Uma jogada de espiar aparece para a mesa inteira, mesmo que só você veja a mão."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Se um jogador sai no meio da partida, a vaga continua reservada. O servidor joga por essa vaga um segundo depois do início do turno dela. A conexão se recupera por até dois minutos. Depois disso, o navegador entra de novo com o segredo da sessão. Durante a partida, a vaga fica até o fim."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O que muda com a Carta de Regra"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A Carta de Regra é a única carta em que você escreve o efeito. Ela pode ser jogada sobre qualquer carta."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Ao jogá-la, você escreve uma regra com palavras simples, de 1 a 280 caracteres. Um modelo transforma a regra em código, e esse código roda num ambiente isolado. Antes de a regra valer, você vê uma prévia dela. Você pode confirmar ou cancelar. Se cancelar, ou se a regra for recusada, a carta não é gasta."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Depois de ativa, a regra dura cinco turnos e então termina. Só uma regra pode estar ativa por vez. Cada jogador pode propor até três regras por partida, e cada sala pode receber até 10 propostas por hora. O prazo para enviar uma regra é de 60 segundos."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Exemplo inventado: um jogador escreve \"Quando alguém jogar um 7, o próximo jogador compra uma carta.\" Ele lê a prévia, confirma, e a regra vale por cinco turnos. Passados os cinco turnos, a mesa volta às regras normais."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Duas dicas práticas ajudam. Primeiro, leia a prévia antes de confirmar, porque ela mostra o que a regra faz na mesa. Segundo, a descrição da regra aparece em inglês e em português do Brasil, então todos na mesa conseguem ler. Para o lado do servidor, leia a "
+        },
+        {
+          "type": "page",
+          "pageId": "fair-server",
+          "text": "página do servidor justo"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Erros comuns de quem está começando"
+        }
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Comprar duas vezes."
+          },
+          {
+            "type": "text",
+            "text": " Você compra uma carta por turno. Uma segunda compra é recusada."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Comprar ou passar com uma carta jogável."
+          },
+          {
+            "type": "text",
+            "text": " O servidor recusa as duas coisas. Procure uma carta que combine antes de tocar na pilha de compra."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Esperar que \"Última!\" aconteça sozinho."
+          },
+          {
+            "type": "text",
+            "text": " Nada acontece se você não apertar. Aperte na janela de três segundos, ou outro jogador pode apertar \"Pegou!\" e você compra duas cartas."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Esperar que um Inverter mude a mesa."
+          },
+          {
+            "type": "text",
+            "text": " Dois Inverter jogados juntos não mudam o sentido, porque a jogada tem um número par de cartas."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Jogar Bloquear tudo com compra pendente."
+          },
+          {
+            "type": "text",
+            "text": " O servidor não permite. Resolva a compra primeiro."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Esperar uma troca com a última carta."
+          },
+          {
+            "type": "text",
+            "text": " Se Trocar mãos for a sua última carta, você vence, e nada é trocado."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Achar que o tempo é longo."
+          },
+          {
+            "type": "text",
+            "text": " Quando o tempo acaba, o servidor joga por você, e a jogada pode não ser a que você queria."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Digitar o código da sala com a letra errada."
+          },
+          {
+            "type": "text",
+            "text": " O código nunca usa 0, 1, I, L ou O. Se você ler um zero como um O, o código não vai bater."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Esquecer que o total de empilhar cresce."
+          },
+          {
+            "type": "text",
+            "text": " Um +2 parece pouco, mas cada carta empilhada soma ao total da compra."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Organizar uma sala com amigos"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Comece criando a sala. Escolha um apelido de até 16 caracteres. Depois, envie aos amigos o código de seis caracteres, ou copie o link da sala e mande para eles."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Enquanto a sala espera, os jogadores podem conversar no chat da sala. O chat é só texto, com até 140 caracteres por mensagem. A sala guarda as últimas 50 mensagens só na memória, então elas somem quando a sala acaba."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Só o anfitrião muda as regras da casa, e só antes de a partida começar. Também é ele quem inicia a partida, quando há pelo menos dois jogadores na sala. Se o anfitrião sair, o próximo jogador que restar vira o anfitrião."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Enquanto a sala espera, quem perde a conexão mantém a vaga por 60 segundos. Ao fim de uma partida, o anfitrião escolhe entre \"Jogar novamente\", \"Voltar à sala\" e \"Sair da sala\". Jogar novamente começa outra partida com os mesmos jogadores."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Se você divide o computador com outra pessoa, lembre que \"Sair\", na tela inicial, só apaga o apelido e o segredo da sessão salvos naquele navegador."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Antes de jogar"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Leia as cartas uma vez, guarde os Coringas para os momentos em que precisar deles e aperte \"Última!\" a tempo. Jogue algumas partidas com os amigos para sentir como o tempo e as pilhas de empilhar funcionam na sua mesa."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Para conhecer mais jogos, visite a "
+        },
+        {
+          "type": "page",
+          "pageId": "games",
+          "text": "página de jogos do uno"
+        },
+        {
+          "type": "text",
+          "text": ". As regras do servidor estão na "
+        },
+        {
+          "type": "page",
+          "pageId": "fair-server",
+          "text": "página do servidor justo"
+        },
+        {
+          "type": "text",
+          "text": ", e os detalhes de privacidade estão na "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "página de privacidade"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "external",
+          "href": "https://zerod.guilherr.me",
+          "text": "Jogar agora no Zerod"
+        }
+      ]
+    }
+  ]
+}

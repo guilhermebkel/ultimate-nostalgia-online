@@ -16,7 +16,6 @@ describe("tracking markup", () => {
       ["pebo", "live"],
       ["bestiadle", "live"],
       ["heros-play", "live"],
-      ["ogro-party", "soon"],
     ]);
   });
 
@@ -27,18 +26,18 @@ describe("tracking markup", () => {
     expect(clicks).toEqual(["banner", "button", "banner", "button", "banner", "button", "banner", "button"]);
   });
 
-  it.each(pages)("%s marks the three footer links", (file) => {
+  it.each(pages)("%s marks the GitHub footer link", (file) => {
     const links = [...read(file).matchAll(/data-track-event="footer_link_click" data-track-param-link="([^"]+)"/g)].map(
       (match) => match[1],
     );
-    expect(links).toEqual(["feedback", "issue", "github"]);
+    expect(links).toEqual(["github"]);
   });
 
   it.each(pages)("%s names the GitHub footer link by its text, so a reader and the event agree", (file) => {
     expect(read(file)).toMatch(/data-track-param-link="github">GitHub<\/a>/);
   });
 
-  it.each(pages)("%s gives each live card a banner and a button, and the soon card no link", (file) => {
+  it.each(pages)("%s gives each live card a banner and a button", (file) => {
     const html = read(file);
     const getPlacements = (gameId) =>
       [...getCard(html, gameId).matchAll(/<a [^>]*data-track-param-placement="([a-z]+)"/g)].map((match) => match[1]);
@@ -46,7 +45,6 @@ describe("tracking markup", () => {
     expect(getPlacements("pebo")).toEqual(["banner", "button"]);
     expect(getPlacements("bestiadle")).toEqual(["banner", "button"]);
     expect(getPlacements("heros-play")).toEqual(["banner", "button"]);
-    expect(getCard(html, "ogro-party").match(/<a /g)).toBeNull();
   });
 
   it.each(pages)("%s hides the banner from screen readers and leaves the button for them", (file) => {
@@ -71,6 +69,25 @@ const getCard = (html, gameId) => {
   const close = html.slice(open).search(/<\/(?:section|article)>/);
   return html.slice(open, open + close);
 };
+
+describe("contact page links", () => {
+  const contactPages = ["dist/contact/index.html", "dist/pt-br/contato/index.html"];
+
+  it.each(contactPages)("%s marks the feedback and issue links with the footer event, and the GitHub link", (file) => {
+    const links = [...read(file).matchAll(/data-track-event="footer_link_click" data-track-param-link="([^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    expect(links.sort()).toEqual(["feedback", "github", "issue"]);
+  });
+
+  it.each(contactPages)("%s sends no card event", (file) => {
+    expect(read(file)).not.toMatch(/game_card_(click|hover)/);
+  });
+
+  it.each(contactPages)("%s has no tracking script of its own: gbkel.js reads the attributes", (file) => {
+    expect(read(file)).not.toContain("tracking.js");
+  });
+});
 
 describe("tracking catalog", () => {
   it.each(pages)("documents exactly the events that %s marks", (file) => {

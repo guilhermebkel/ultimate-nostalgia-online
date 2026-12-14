@@ -1,0 +1,607 @@
+{
+  "title": "Política de privacidade do uno",
+  "description": "Como o uno trata seus dados: sem conta, só apelido, o que os servidores guardam, medição de uso, anúncios, cookies e seus direitos.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Quem somos e como falar com a gente"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O uno (Ultimate Nostalgia Online) é um site de jogos grátis que você joga no navegador. A página inicial dele leva aos jogos: o jogo de cartas "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod",
+          "text": "Zerod"
+        },
+        {
+          "type": "text",
+          "text": " e o Pebolim 3D "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "Pebo"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Quem mantém o uno é responsável pelos dados descritos nesta política. Para qualquer dúvida, ou para exercer seus direitos, escreva para help@ultimatenostalgiaonline.com. Você também pode ler os "
+        },
+        {
+          "type": "page",
+          "pageId": "terms",
+          "text": "termos de uso"
+        },
+        {
+          "type": "text",
+          "text": " e a "
+        },
+        {
+          "type": "page",
+          "pageId": "contact",
+          "text": "página de contato"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O que coletamos e o que não coletamos"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O uno não tem conta. Você não faz login, não cria senha e não informa e-mail. A única coisa que você digita para jogar é um apelido. Não pedimos seu nome."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Você escolhe o apelido, dentro de um limite de tamanho. No Zerod, o apelido pode ter até 16 caracteres. No Pebo, até 14. Escolha um apelido que não revele dados pessoais, como seu nome completo ou seu endereço."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Dados que o servidor do Zerod guarda"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O servidor do Zerod guarda só o que está listado aqui."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "As salas, os jogadores, as mãos, a pilha de compra e o chat ficam apenas na memória do servidor. O Zerod não usa banco de dados. Quando o servidor reinicia, esses dados se perdem."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "O chat de cada sala guarda as últimas 50 mensagens. As mensagens somem junto com a sala. Cada mensagem pode ter até 140 caracteres."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Para a sua sessão, o servidor guarda só um hash (uma forma embaralhada) do segredo de sessão. O segredo em si fica no seu navegador."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Uma sala expira quando ninguém está online nela."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Quando você escreve uma regra para a Carta de Regra, o texto da regra é enviado a um modelo de IA. A seção sobre voz e Carta de Regra, mais abaixo, explica como isso funciona."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Dados que o servidor do Pebo guarda"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "A sala (seus membros, configurações, anfitrião e fase) e o hash do segredo de sessão ficam guardados no armazenamento da sala, na Cloudflare, até a sala esvaziar."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Uma partida em andamento fica só na memória. Se o armazenamento da sala for removido no meio de uma partida, a sala volta para o lobby com um aviso."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "O servidor também mantém, em memória, um registro dos passos de cada partida."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Dados guardados no seu navegador"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O navegador guarda algumas informações para você não precisar digitá-las de novo."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "No Zerod, seu apelido, seu segredo de sessão e seu idioma ficam guardados com os nomes zerod.nickname, zerod.sessionSecret e zerod.locale. Eles continuam no navegador depois que você fecha a página, até você tocar em Sair ou apagar os dados do site no navegador. Ao tocar em Sair, o Zerod apaga do navegador o apelido e o segredo de sessão."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "No Pebo, o apelido fica no navegador até você apagar os dados do site. O segredo de sessão fica no armazenamento da aba e some quando você fecha a aba. As configurações do aparelho (som, idioma e lista de controles) ficam no navegador e não são enviadas para a sala."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O que os jogos não gravam"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Os jogos não gravam cookies próprios. Se o uno exibir anúncios, a seção sobre anúncios, mais abaixo, explica os cookies que o Google e os parceiros dele definem."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Medição de uso"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A medição de uso conta como os jogos são usados. Os eventos descritos abaixo nunca incluem seu apelido, o texto do chat, códigos de sala ou segredos de sessão."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O código do Zerod envia quatro eventos de medição de uso."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "room_enter:"
+          },
+          {
+            "type": "text",
+            "text": " você entrou numa sala, e como: criando a sala, digitando o código ou abrindo um link."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "match_start:"
+          },
+          {
+            "type": "text",
+            "text": " uma partida começou, com o número de jogadores."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "match_end:"
+          },
+          {
+            "type": "text",
+            "text": " uma partida terminou, com o número de jogadores e se ela acabou ou se você saiu."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "language_change:"
+          },
+          {
+            "type": "text",
+            "text": " você trocou o idioma, para inglês ou para português do Brasil."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Todos os eventos também informam o idioma da página. Nenhum evento traz apelido, texto de chat, código de sala, segredo de sessão, carta ou identificador de jogador. O Zerod não envia esses eventos só porque você abriu uma página."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Página inicial e links do rodapé"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A página inicial do uno registra um evento quando você clica num link do rodapé. Esses links levam à página de feedback, à página para reportar um problema e à página do projeto no GitHub. A página inicial não tem conta."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Nosso carregador e o Google Analytics"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A página inicial e as páginas dos jogos carregam um script chamado gbkel.js, servido de static.guilherr.me. É o carregador deste site, e ele envia eventos de medição de uso ao Google Analytics 4 (GA4), um serviço de medição do Google. Os eventos do Zerod e os da página inicial passam por esse carregador. A página do Pebo carrega o mesmo carregador, mas o código do Pebo não envia eventos de uso próprios."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A voz e a Carta de Regra do Zerod"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "No Zerod, a Carta de Regra permite escrever uma regra de até 280 caracteres ou ditá-la pela voz."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Texto da regra."
+          },
+          {
+            "type": "text",
+            "text": " O texto vai, pelo serviço OpenRouter, a um modelo de IA, que o transforma em código. Esse código roda num sandbox no servidor, com limites de memória e de tempo. A requisição não leva apelido, chat, mão nem código de sala."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Voz."
+          },
+          {
+            "type": "text",
+            "text": " A gravação vai ao servidor como arquivo WAV e, do servidor, ao OpenRouter para transcrição. O servidor devolve ao jogo só o texto transcrito. A requisição não leva apelido, chat, mão nem código de sala."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Retenção."
+          },
+          {
+            "type": "text",
+            "text": " As requisições de regra e de voz são enviadas ao OpenRouter com opções que negam a coleta de dados e pedem retenção zero de dados (zero data retention)."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Logs"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Apelidos, textos de chat e segredos de sessão nunca são gravados em logs. Os dois jogos retiram esses valores antes de escrever qualquer linha de log."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Hospedagem"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "As páginas do Zerod são servidas pela Cloudflare Pages. O servidor do Zerod roda na CapRover, a partir de uma imagem de contêiner publicada no GHCR (GitHub Container Registry). O Pebo roda na Cloudflare, com Workers e Pages. A página inicial é publicada no GitHub Pages. Esses serviços recebem as conexões necessárias para entregar as páginas e para jogar."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Anúncios"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O uno pode exibir anúncios do Google AdSense. Quando isso acontecer, vale o seguinte."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "O Google e os parceiros de publicidade dele usam cookies para exibir anúncios com base nas suas visitas anteriores a este site e a outros sites. São os anúncios personalizados."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Você pode desativar os anúncios personalizados nas configurações de anúncios do Google, em https://www.google.com/settings/ads. Também pode recusar a publicidade personalizada de várias redes de anúncios em https://www.aboutads.info."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Os terceiros que podem definir cookies no seu aparelho quando os anúncios aparecem são o Google e os parceiros de publicidade dele."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Os anúncios aparecem só em páginas de texto. Nunca aparecem no meio de uma partida."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Consentimento e cookies"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O uno mostra um aviso de cookies. Você pode recusar os cookies que não são essenciais. Usuários da União Europeia, do Reino Unido e da Suíça veem um aviso de consentimento certificado."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Seus direitos"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A Lei Geral de Proteção de Dados (LGPD), do Brasil, e o GDPR, da União Europeia e do Reino Unido, dão a você direitos sobre seus dados pessoais. Você pode pedir para:"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "ter acesso aos dados pessoais que temos sobre você;"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "corrigir dados que estão errados;"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "excluir seus dados;"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "se opor ao uso dos seus dados."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Para pedir, escreva para help@ultimatenostalgiaonline.com e diga qual direito quer exercer. Podemos pedir uma confirmação da sua identidade antes de responder. Boa parte dos dados fica no seu próprio navegador, e você mesmo pode removê-los. Toque em Sair no Zerod ou apague os dados do site do uno nas configurações do navegador."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Crianças"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Não coletamos de propósito dados pessoais de crianças. A única coisa que pedimos é um apelido. O chat do Zerod aceita só texto, de até 140 caracteres por mensagem, e o apelido é texto livre. Qualquer pessoa pode digitar dados pessoais em qualquer um desses campos. Se você é pai, mãe ou responsável, converse com a criança sobre não informar nome, escola ou endereço no chat ou no apelido. Se achar que uma criança nos enviou dados pessoais, escreva para o endereço acima, e vamos analisar o caso."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Mudanças nesta política"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Podemos alterar esta política. Quando isso acontecer, atualizamos a data no topo desta página. Vale a versão publicada nesta página no dia da sua visita."
+        }
+      ]
+    }
+  ]
+}

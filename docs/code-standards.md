@@ -45,6 +45,6 @@ Before the commit run `pnpm check:changed`; CI runs the full `pnpm check` (forma
 Every card lifts a little (`SLAB`). The art inside tells the state of the game:
 
 - **Out now:** the art follows the pointer (`data-tilt-card` and `data-tilt-target`, set by `fan-tilt.js`), and the arrow of the button slides forward.
-- **Coming soon:** the art floats (`bob`), follows the pointer less strictly and grows by 5% ("peeks"). There is no button to move.
+- **Coming soon:** the art follows the pointer less strictly and grows by 5% ("peeks"). There is no button to move.
 
 All of it respects `prefers-reduced-motion` and is skipped on devices that cannot hover.

@@ -1,0 +1,337 @@
+{
+  "title": "Sobre o uno e o Ultimate Nostalgia Online",
+  "description": "Quem faz o uno, por que o site existe, seus princípios, como os jogos são feitos e testados, e como relatar um problema ou ajudar.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Quem faz o uno"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O uno é feito por guilhermebkel, um desenvolvedor independente. Você encontra esse trabalho no "
+        },
+        {
+          "type": "external",
+          "href": "https://github.com/guilhermebkel",
+          "text": "GitHub"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Por que o site existe"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O uno traz multiplayer e novas mecânicas para jogos que as pessoas já conhecem, grátis para jogar no navegador. Dois dos jogos, o "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod",
+          "text": "Zerod"
+        },
+        {
+          "type": "text",
+          "text": " e o "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "Pebo"
+        },
+        {
+          "type": "text",
+          "text": ", são feitos por guilhermebkel. Outros dois, o "
+        },
+        {
+          "type": "external",
+          "href": "https://bestiadle.com/",
+          "text": "Bestiadle"
+        },
+        {
+          "type": "text",
+          "text": " e o "
+        },
+        {
+          "type": "external",
+          "href": "https://herosplay.online/",
+          "text": "Hero's Play"
+        },
+        {
+          "type": "text",
+          "text": ", são de outros desenvolvedores e abrem nos sites próprios."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Princípios"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Grátis."
+          },
+          {
+            "type": "text",
+            "text": " Os jogos feitos por guilhermebkel são grátis para jogar."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Sem conta."
+          },
+          {
+            "type": "text",
+            "text": " Não há login, senha nem e-mail. Um apelido basta para jogar."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "O servidor decide."
+          },
+          {
+            "type": "text",
+            "text": " O navegador envia só as jogadas que o jogador quer fazer. O servidor confere cada jogada com as regras, então um navegador alterado não muda o resultado."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Privacidade."
+          },
+          {
+            "type": "text",
+            "text": " Apelidos, mensagens do chat e segredos de sessão nunca são gravados em logs. A página de "
+          },
+          {
+            "type": "page",
+            "pageId": "privacy",
+            "text": "privacidade"
+          },
+          {
+            "type": "text",
+            "text": " descreve os dados com mais detalhes."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Como os jogos são feitos e testados"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "O servidor tem a palavra final. Cada jogador recebe só a própria mão. As regras são funções puras, sem relógio, sem sorteio próprio e sem entrada e saída. O servidor passa o tempo e o embaralhamento."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Um teste reprova a tela quando a mão de outro jogador aparece nela."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Os padrões de interface incluem uma verificação de uma mesa com 12 jogadores, em 390 pixels de largura."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Os testes de ponta a ponta ficam limitados a 5% de todos os casos de teste."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "As regras ficam no motor do jogo. Por isso, as partidas simuladas rodam com o mesmo código que o servidor usa nas partidas reais."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Pebo"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "A física roda a 60 passos por segundo, com 8 subpassos em cada passo."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "O navegador prevê só as suas barras e o contato delas com a bola. As outras barras são interpoladas no tempo do servidor."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "O servidor rebobina até 16 passos, cerca de 267 milissegundos, para aplicar um chute no momento em que você o viu."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Partidas de teste (playtests) orientaram vários ajustes, entre eles o tamanho das figuras, o comprimento da mesa 1 contra 1 e a velocidade da bola."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O que quer dizer o nome"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O nome completo é Ultimate Nostalgia Online."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Código e problemas"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O código do site está no "
+        },
+        {
+          "type": "external",
+          "href": "https://github.com/guilhermebkel/ultimate-nostalgia-online",
+          "text": "repositório ultimate-nostalgia-online"
+        },
+        {
+          "type": "text",
+          "text": ". Para relatar um bug ou sugerir uma ideia, "
+        },
+        {
+          "type": "external",
+          "href": "https://github.com/guilhermebkel/ultimate-nostalgia-online/issues/new/choose",
+          "text": "abra uma issue no GitHub"
+        },
+        {
+          "type": "text",
+          "text": ". Veja na página de "
+        },
+        {
+          "type": "page",
+          "pageId": "contact",
+          "text": "contato"
+        },
+        {
+          "type": "text",
+          "text": " o que incluir."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Como ajudar"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Jogue e conte o que atrapalhou ou quebrou, dizendo o jogo e o aparelho que você usou."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Sugira ideias de novas regras, telas ou funções, como issue no GitHub."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Chame amigos para uma sala e conte o que você achou."
+          }
+        ]
+      ]
+    }
+  ]
+}

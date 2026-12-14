@@ -1,0 +1,299 @@
+{
+  "title": "Pebo: pebolim 3D online, grátis no navegador",
+  "description": "Pebo é pebolim 3D online para 1 contra 1, 2 contra 2 e 4 contra 4. Abra uma sala, envie o link aos amigos e jogue no navegador, no celular ou no computador.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Pebo é um pebolim 3D que você joga online, direto no navegador. Dois times ficam frente a frente na mesma mesa. Cada jogador move as barras do seu time para levar a bola ao gol adversário. Não é preciso criar conta, e o jogo é grátis."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Times de 1, 2 ou 4 jogadores"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Os times têm sempre o mesmo tamanho: 1 contra 1, 2 contra 2 ou 4 contra 4. Cada time tem quatro barras: goleiro, defesa, meio-campo e ataque. Em partidas de 2 contra 2 ou 4 contra 4, a mesa tem 8 barras em jogo. Na partida de 1 contra 1, a mesa é mais curta, tem 4 barras e não tem goleiro."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Nenhum jogador controla mais de duas barras. Com um jogador por time, ele controla duas. Com dois jogadores, cada um controla duas. Com quatro, cada um controla uma. A divisão é definida no início da partida e não muda até o fim."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Como abrir uma sala e convidar"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Abra uma sala. O jogo cria a sala e mostra um código de 6 caracteres."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Na sala de espera, copie o link e envie aos amigos. Quem abrir o link entra direto na sala."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Os dois times aparecem na sala de espera. Você pode trocar de time enquanto espera, desde que o outro time tenha vaga."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Só o anfitrião altera as configurações. Você escolhe 3, 5 ou 7 gols para vencer, e um tempo de 3 minutos, 5 minutos ou sem limite. O padrão é 2 jogadores por time, 5 gols e 5 minutos."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Só o anfitrião inicia a partida. Se ele sair, o próximo jogador da fila assume como anfitrião."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Ao terminar uma partida, o anfitrião pode escolher \"Jogar de novo\". Assim, começa outra partida com os mesmos jogadores e a mesma divisão de barras."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Como mover, girar e chutar"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "No computador"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Mexa o mouse para mover as barras selecionadas. Se você selecionar as suas duas barras, elas andam juntas."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Segure a tecla 1 ou a tecla 2 para selecionar uma das suas barras. A tecla 1 é a barra mais perto do gol."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "As setas do teclado não movem as barras sozinhas."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Segure o botão esquerdo do mouse para carregar o chute. Solte para chutar."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Depois de um chute carregado no máximo, aperte o botão direito do mouse. A barra gira cinco voltas completas."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "No celular"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Jogue na horizontal. Se o aparelho estiver em pé, o jogo pede para girá-lo e não envia movimentos até que você gire."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Arraste a barra para cima ou para baixo para movê-la."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Segure o botão de chute para carregar. Solte para chutar."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Depois de um chute carregado no máximo, toque em \"Kick again\" para girar a barra."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Gols, placar e fim da partida"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Um gol conta quando a bola inteira entra na boca do gol. O servidor conta o gol e atualiza o placar. Depois de cada gol, as barras voltam ao centro."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A partida termina quando um time chega ao número de gols definido para ela. Se a partida tiver limite de tempo e o tempo acabar, vence o time que estiver na frente. Se o placar estiver empatado nesse momento, começa um gol de ouro de 60 segundos. O próximo gol vence. Se continuar empatado até o fim do gol de ouro, a partida termina em empate."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Idiomas"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O Pebo está em inglês e em português do Brasil. O idioma, o som e a lista de controles são configurações do aparelho. Elas ficam salvas no seu navegador e não são enviadas à sala."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Privacidade"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O Pebo não tem conta, e-mail nem ranking entre partidas. Seu apelido fica no seu navegador, e a sala guarda só o necessário para a partida. A sala é apagada quando todos saem, e a partida em andamento existe só na memória do servidor."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Leia também"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "page",
+            "pageId": "3d-foosball",
+            "text": "Pebolim 3D: como funciona a mesa"
+          }
+        ],
+        [
+          {
+            "type": "page",
+            "pageId": "fair-server",
+            "text": "Por que o servidor decide o jogo"
+          }
+        ],
+        [
+          {
+            "type": "page",
+            "pageId": "privacy",
+            "text": "Privacidade"
+          }
+        ],
+        [
+          {
+            "type": "page",
+            "pageId": "games",
+            "text": "Todos os jogos do uno"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "external",
+          "href": "https://pebo.guilherr.me",
+          "text": "Jogar agora no Pebo"
+        }
+      ]
+    }
+  ]
+}

@@ -44,6 +44,6 @@ const buildImage = ({ art, origin }) =>
     "aria-hidden": "true",
   });
 
-const ART_KIND_TO_BUILDER = { fan: () => buildFan(), image: buildImage, none: () => null };
+const ART_KIND_TO_BUILDER = { fan: () => buildFan(), image: buildImage };
 
 export const buildArt = ({ art, origin }) => ART_KIND_TO_BUILDER[art.kind]({ art, origin });

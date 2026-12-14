@@ -4,9 +4,9 @@ import { chromium } from "@playwright/test";
 import * as chromeLauncher from "chrome-launcher";
 import lighthouse from "lighthouse";
 import desktopConfig from "lighthouse/core/config/desktop-config.js";
+import { findUncoveredKinds, getPageRoutes, readPageRegistry } from "./page-routes.mjs";
 
 export const PERF_PORT = 3102;
-export const PERF_ROUTES = ["/", "/pt-br/"];
 // Why: the scores are Lighthouse's 0 to 1 category scores; accessibility is 1 because a lower score is a finding, not a budget.
 export const SCORE_BUDGETS = { performance: 0.9, accessibility: 1, "best-practices": 0.95, seo: 0.95 };
 // Why: the timings are read on the phone profile only, where the page is slowest; they are in the units Lighthouse reports (ms, unitless CLS).
@@ -124,6 +124,13 @@ const isMain = () => {
 };
 
 if (isMain()) {
+  const pages = readPageRegistry();
+  const routes = getPageRoutes(pages);
+  const uncovered = findUncoveredKinds(pages, routes);
+  if (uncovered.length > 0) {
+    process.stderr.write(`perf: no route measures the ready kinds ${uncovered.join(", ")}.\n`);
+    process.exit(1);
+  }
   // Why: the site is served as the static export it is in production, so the timings are of the files GitHub Pages serves.
   const server = spawn("pnpm", ["exec", "serve", "dist", "-l", String(PERF_PORT)], { stdio: "ignore" });
   const failures = [];
@@ -131,8 +138,8 @@ if (isMain()) {
   try {
     chrome = await startChrome();
     await waitForServer(`http://localhost:${PERF_PORT}/`);
-    for (const route of PERF_ROUTES) {
-      failures.push(...(await runProfiles({ chrome, route })));
+    for (const route of routes) {
+      failures.push(...(await runProfiles({ chrome, route: route.path })));
     }
   } finally {
     await chrome?.kill();

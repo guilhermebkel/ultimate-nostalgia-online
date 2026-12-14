@@ -6,7 +6,7 @@ The site must be easy for search engines and AI assistants to read, because that
 
 A page is ready when its entry in `src/data/pages.json` says `"status": "ready"`; `tests/seo.test.mjs` checks every ready page in every language.
 
-- A text page has one `h1`: its title from `src/content`, which is also its `<title>` and its description (`tests/seo.test.mjs`, "the text page").
+- A page of long text has one `h1`: its title from `src/content`, which is also its `<title>` and its description (`tests/seo.test.mjs`, "the text page"). On a game page the `h1` sits in the band of the game. An article is described with a `WebPage` in the structured data, the nearest type that `JsonLdUtil` has; an `Article` type is not written yet.
 - One `h1` (the intro line of the home, a plain sentence that says what the site is), a unique `title` of 10 to 65 characters, and a `description` of 70 to 175 characters that says what the hub is.
 - A canonical, absolute, `https`, with the host `uno.guilherr.me`, equal to `og:url`.
 - `hreflang` alternates for every locale and `x-default` pointing at `/`, on every page (the alternates are reciprocal).

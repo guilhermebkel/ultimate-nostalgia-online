@@ -10,7 +10,7 @@ One pnpm package. Next.js with a static export: Server Components only, the HTML
 - `src/locales/`: one typed JSON per language (`en.json`, `pt-br.json`), same keys in both (tested).
 - `src/content/<locale>/<page id>.json`: the long text of the text pages (about, contact, privacy, terms) as typed blocks (headings, paragraphs, lists, segments), one file per page and language, read by `ContentUtil` (ADR 0016); both languages have the same blocks (tested).
 - `src/app/`: routes. One root layout per language (`(en)`, `(pt-br)`), the pages, `global-not-found.tsx` (the 404), and the static route handlers `sitemap.xml/` and `llms.txt/`. `globals.css` is the Tailwind theme (`@theme` tokens, fonts, animations) and the few pieces that utilities cannot say (the card fan, the status label).
-- `src/components/`: `HubPage`, `HubLayout`, `SiteHeader`, `SiteFooter`, `Icons/` (our own SVGs), `GameCard/` (a root that picks `LiveGameCard` or `SoonGameCard` from `GameCardTheme.ts`, plus one file per part), `PageLayout/` (the frame of a text page: title, date of the update, the blocks) and `ContentBlocks/` (renders the blocks of `src/content` as Server Components).
+- `src/components/`: `HubPage`, `HubLayout`, `SiteHeader`, `SiteFooter`, `Icons/` (our own SVGs), `GameCard/` (a root that picks `LiveGameCard` or `SoonGameCard` from `GameCardTheme.ts`, plus one file per part), `PageLayout/` (the frame of every page of long text: the heading or the game band, the blocks, and the lists that its kind needs), `ContentBlocks/` (renders the blocks of `src/content` as Server Components), and `GameBand/`, `GamesList/`, `ArticlesList/` and `RelatedList/` (the parts of a game page, the games page, the articles index and the related pages).
 - `src/Protocols/`, `src/Utils/`, `src/Adapters/`, `src/Builders/`: types, pure helpers (metadata, JSON-LD, sitemap, `llms.txt`, `ContentUtil` for the text of the pages), the one `git` call, and test data. A layer imports only the ones before it in that list; `Builders` are imported by tests only (architecture test).
 - `src/scripts/`: the browser script of the site, `fan-tilt.js` (a pointer tilt for the art of the cards). No bundler; `scripts/prepare.mjs` copies it to `public/`.
 - `src/embeds/`: one folder per script that other sites embed. `widget/` is the widget of `docs/widget.md`; `scripts/prepare.mjs` bundles it with esbuild into `public/widget.js` (ADR 0009).
@@ -42,24 +42,24 @@ One pnpm package. Next.js with a static export: Server Components only, the HTML
 
 ## How to act on a task
 
-| When                                                                                    | Read                                                                    | Run                                        |
-| --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------ |
-| Starting a session                                                                      | `README.md`, `GLOSSARY.md`                                              | `nvm use`, `pnpm ensure-deps`              |
-| Given a GitHub issue number                                                             | `docs/agents/issue-tracker.md`                                          | `gh issue view <n> --comments`             |
-| Triage labels on an issue                                                               | `docs/agents/triage-labels.md`                                          | none                                       |
-| Domain terms or an ADR                                                                  | `docs/agents/domain.md`, `GLOSSARY.md`, `docs/adr/`                     | none                                       |
-| Writing or changing code or markup                                                      | `docs/code-standards.md`                                                | `pnpm check`                               |
-| Writing or changing tests                                                               | `docs/test-standards.md`                                                | `pnpm test`                                |
-| Text the visitor reads                                                                  | `docs/copy-standards.md`                                                | none                                       |
-| Anything that search engines or AI assistants read (head, JSON-LD, sitemap, `llms.txt`) | `docs/seo-standards.md`                                                 | `pnpm test`                                |
-| Adding a game                                                                           | `docs/adding-a-game.md`                                                 | `pnpm check`                               |
-| Text of a text page (about, contact, privacy, terms)                                    | `docs/copy-standards.md`, `docs/adr/0016-long-text-in-typed-content.md` | `pnpm test`                                |
-| Embedding the widget in a game, or changing it                                          | `docs/widget.md`                                                        | `pnpm check`                               |
-| Brand, logo or icons                                                                    | `design/README.md`                                                      | none                                       |
-| Events sent to Google Analytics                                                         | `docs/tracking-standards.md`                                            | `pnpm test`                                |
-| Deploying or changing the domain                                                        | `docs/deploying.md`                                                     | Actions, Release, Run workflow (on `main`) |
-| Writing or moving docs under `docs/`                                                    | `docs/docs-standards.md`                                                | none                                       |
-| Changing the harness (lint rules, scripts, `AGENTS.md`)                                 | `docs/harness-standards.md`                                             | `pnpm check:changed`                       |
+| When                                                                                       | Read                                                                    | Run                                        |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------ |
+| Starting a session                                                                         | `README.md`, `GLOSSARY.md`                                              | `nvm use`, `pnpm ensure-deps`              |
+| Given a GitHub issue number                                                                | `docs/agents/issue-tracker.md`                                          | `gh issue view <n> --comments`             |
+| Triage labels on an issue                                                                  | `docs/agents/triage-labels.md`                                          | none                                       |
+| Domain terms or an ADR                                                                     | `docs/agents/domain.md`, `GLOSSARY.md`, `docs/adr/`                     | none                                       |
+| Writing or changing code or markup                                                         | `docs/code-standards.md`                                                | `pnpm check`                               |
+| Writing or changing tests                                                                  | `docs/test-standards.md`                                                | `pnpm test`                                |
+| Text the visitor reads                                                                     | `docs/copy-standards.md`                                                | none                                       |
+| Anything that search engines or AI assistants read (head, JSON-LD, sitemap, `llms.txt`)    | `docs/seo-standards.md`                                                 | `pnpm test`                                |
+| Adding a game                                                                              | `docs/adding-a-game.md`                                                 | `pnpm check`                               |
+| Text of a page of long text (about, contact, privacy, terms, games, Zerod, Pebo, articles) | `docs/copy-standards.md`, `docs/adr/0016-long-text-in-typed-content.md` | `pnpm test`                                |
+| Embedding the widget in a game, or changing it                                             | `docs/widget.md`                                                        | `pnpm check`                               |
+| Brand, logo or icons                                                                       | `design/README.md`                                                      | none                                       |
+| Events sent to Google Analytics                                                            | `docs/tracking-standards.md`                                            | `pnpm test`                                |
+| Deploying or changing the domain                                                           | `docs/deploying.md`                                                     | Actions, Release, Run workflow (on `main`) |
+| Writing or moving docs under `docs/`                                                       | `docs/docs-standards.md`                                                | none                                       |
+| Changing the harness (lint rules, scripts, `AGENTS.md`)                                    | `docs/harness-standards.md`                                             | `pnpm check:changed`                       |
 
 ## Rules
 

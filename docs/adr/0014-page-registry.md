@@ -10,7 +10,7 @@ The site has more than the home page: about, contact, privacy and terms, the lis
 
 `src/data/pages.json` is the registry of the pages, the same way `games.json` is the registry of the games (0004). Each entry has an `id`, a `kind` (`home`, `games`, `game`, `article`, `articles`, `legal` or `text`), a `status` and the path of the page in each language. A page is `planned` until its routes and texts exist, and `ready` after that.
 
-- Sitemap, alternates, canonical, JSON-LD and `llms.txt` read only the `ready` pages.
+- Sitemap, alternates, canonical, JSON-LD and `llms.txt` read only the `ready` pages. `llms.txt` lists every ready page but the home, with its English title, description and address (the home is the root of the file).
 - `x-default` is the English version of the same page.
 - A `ready` page has a route in each language: `src/app/(en)/<path>/page.tsx` and `src/app/(pt-br)/pt-br/<path>/page.tsx`.
 - `tests/seo.test.mjs` checks every `ready` page in every language.

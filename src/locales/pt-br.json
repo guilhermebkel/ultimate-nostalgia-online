@@ -17,7 +17,11 @@
     "soon": "Em breve"
   },
   "cta": {
-    "live": "Jogar agora"
+    "live": "Jogar agora",
+    "other": "Jogar no site deles"
+  },
+  "groups": {
+    "other": "Jogos de outros desenvolvedores"
   },
   "widget": {
     "open": "Abrir o uno",

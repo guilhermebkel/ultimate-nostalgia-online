@@ -8,9 +8,12 @@ export type GameId = "zerod" | "pebo" | "bestiadle" | "heros-play";
 
 export type LocaleKey = "en" | "pt-br";
 
+export type GameMaker = "uno" | "other";
+
 export type Game = {
   id: GameId;
   status: GameStatus;
+  maker: GameMaker;
   url?: string;
 };
 

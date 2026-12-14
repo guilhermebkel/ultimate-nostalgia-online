@@ -32,6 +32,10 @@ describe("games.json", () => {
     }
   });
 
+  it("says who made every game: uno or another developer", () => {
+    expect(games.filter((game) => !["uno", "other"].includes(game.maker)).map((game) => game.id)).toEqual([]);
+  });
+
   it("puts the live games first, so the featured card leads the page", () => {
     const statuses = games.map((game) => game.status);
     const liveFirst = [
@@ -56,6 +60,13 @@ describe("locales", () => {
     const [first, ...others] = Object.values(locales).map((locale) => listKeys(locale).sort());
     for (const keys of others) {
       expect(keys).toEqual(first);
+    }
+  });
+
+  it("have the title of the group and the button of the games of other developers", () => {
+    for (const locale of Object.values(locales)) {
+      expect(locale.groups.other).toBeTruthy();
+      expect(locale.cta.other).toBeTruthy();
     }
   });
 

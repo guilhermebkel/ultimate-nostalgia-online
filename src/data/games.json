@@ -1,6 +1,6 @@
 [
-  { "id": "zerod", "status": "live", "url": "https://zerod.guilherr.me" },
-  { "id": "pebo", "status": "live", "url": "https://pebo.guilherr.me" },
-  { "id": "bestiadle", "status": "live", "url": "https://bestiadle.com/" },
-  { "id": "heros-play", "status": "live", "url": "https://herosplay.online/" }
+  { "id": "zerod", "status": "live", "maker": "uno", "url": "https://zerod.guilherr.me" },
+  { "id": "pebo", "status": "live", "maker": "uno", "url": "https://pebo.guilherr.me" },
+  { "id": "bestiadle", "status": "live", "maker": "other", "url": "https://bestiadle.com/" },
+  { "id": "heros-play", "status": "live", "maker": "other", "url": "https://herosplay.online/" }
 ]

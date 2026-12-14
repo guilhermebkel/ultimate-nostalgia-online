@@ -41,6 +41,7 @@ export const PageLayout = ({ id, localeKey, children }: PageLayoutProps) => {
   const page = PageDataUtil.getPage(id);
   const content = ContentUtil.getContent(localeKey, id);
   const readingMinutes = PageDataUtil.isArticle(page) ? ArticleUtil.getReadingMinutes(localeKey, id) : undefined;
+  // Why: an e-mail address or a long word has no break point, so at 320 px it would widen the page; the text of the page may break anywhere when it does not fit (the class on the text wrapper below).
   return (
     <>
       <a
@@ -62,7 +63,7 @@ export const PageLayout = ({ id, localeKey, children }: PageLayoutProps) => {
             readingMinutes={readingMinutes}
           />
         )}
-        <div className="text-[1.1875rem] leading-[1.65]">
+        <div className="text-[1.1875rem] leading-[1.65] [overflow-wrap:anywhere]">
           <ContentBlocks blocks={content.blocks} localeKey={localeKey} />
           {children}
           {renderKindLists(page, id, localeKey)}

@@ -47,7 +47,7 @@
   {
     "id": "games",
     "kind": "games",
-    "status": "planned",
+    "status": "ready",
     "paths": {
       "en": "/games/",
       "pt-br": "/pt-br/jogos/"
@@ -56,7 +56,7 @@
   {
     "id": "zerod",
     "kind": "game",
-    "status": "planned",
+    "status": "ready",
     "paths": {
       "en": "/zerod/",
       "pt-br": "/pt-br/zerod/"
@@ -65,7 +65,7 @@
   {
     "id": "pebo",
     "kind": "game",
-    "status": "planned",
+    "status": "ready",
     "paths": {
       "en": "/pebo/",
       "pt-br": "/pt-br/pebo/"
@@ -74,7 +74,7 @@
   {
     "id": "articles",
     "kind": "articles",
-    "status": "planned",
+    "status": "ready",
     "paths": {
       "en": "/articles/",
       "pt-br": "/pt-br/artigos/"
@@ -83,7 +83,7 @@
   {
     "id": "zerod-guide",
     "kind": "article",
-    "status": "planned",
+    "status": "ready",
     "paths": {
       "en": "/articles/zerod-guide/",
       "pt-br": "/pt-br/artigos/guia-zerod/"
@@ -92,7 +92,7 @@
   {
     "id": "3d-foosball",
     "kind": "article",
-    "status": "planned",
+    "status": "ready",
     "paths": {
       "en": "/articles/3d-foosball/",
       "pt-br": "/pt-br/artigos/pebolim-3d/"
@@ -101,7 +101,7 @@
   {
     "id": "fair-server",
     "kind": "article",
-    "status": "planned",
+    "status": "ready",
     "paths": {
       "en": "/articles/fair-server/",
       "pt-br": "/pt-br/artigos/servidor-justo/"

@@ -83,7 +83,7 @@ describe.each(pageLocales)("the page $name", ({ page, locale }) => {
 
 const unescapeHtml = (text) => text.replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
 
-const TEXT_KINDS = new Set(["text", "legal"]);
+const TEXT_KINDS = new Set(["text", "legal", "games", "game", "article", "articles"]);
 
 describe.each(pageLocales.filter(({ page }) => TEXT_KINDS.has(page.kind)))(
   "the text page $name",
@@ -161,6 +161,14 @@ describe("the site files", () => {
   it("serves the custom domain and tells search engines to skip the 404 page", () => {
     expect(read("dist/CNAME").trim()).toBe(new URL(site.url).hostname);
     expect(read("dist/404.html")).toContain('<meta name="robots" content="noindex">');
+  });
+
+  it("lists every ready page but the home in llms.txt, with its English title and address", () => {
+    const llms = read("dist/llms.txt");
+    expect(llms).toContain("## Pages");
+    for (const page of readyPages.filter((entry) => entry.kind !== "home")) {
+      expect(llms).toContain(`(${getPageUrl(page, "en")})`);
+    }
   });
 
   it("lists the live games in llms.txt, and the soon games only when there are some", () => {

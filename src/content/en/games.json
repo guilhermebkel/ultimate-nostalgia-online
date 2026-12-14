@@ -1,0 +1,314 @@
+{
+  "title": "Games on uno, free to play in the browser",
+  "description": "The games on uno: Zerod and Pebo, how many play, how long a match lasts, the devices they run on, and how to play with friends.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "What it is."
+        },
+        {
+          "type": "text",
+          "text": " Zerod is a free card game for up to 12 players in a room. Besides the number and colour cards, it has special cards such as Spy, Swap hands, Hot potato and Block all. The host decides which special cards and house rules are on before a match starts."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "There is also the Rule card. The player who plays it writes a rule in plain text, up to 280 characters. A model turns that rule into code that runs in a sandbox. The player who proposed it sees a preview and confirms or cancels. A confirmed rule stays active for five turns. The rule text is sent to a model provider for that translation, and a voice recording goes to a transcription service."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "How many play."
+        },
+        {
+          "type": "text",
+          "text": " From 2 to 12 players in a room. Rooms with 11 or more players use two decks of cards."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "How long it lasts."
+        },
+        {
+          "type": "text",
+          "text": " Each turn has a time limit, which the host sets from 10 to 120 seconds. The default is 30 seconds with up to 8 players, and 20 seconds above that. The game does not set a fixed length for a match. A match ends when a player empties their hand."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Who it is for."
+        },
+        {
+          "type": "text",
+          "text": " Groups of friends who want a card game where the rules can change from room to room."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Controls."
+        },
+        {
+          "type": "text",
+          "text": " On a phone or a computer, drag a card onto the discard pile, or tap a card and press Play. To draw, tap the draw pile. The draw pile is a button, so Enter and Space also draw."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Last card."
+        },
+        {
+          "type": "text",
+          "text": " When a move leaves you with one card, a three-second window opens. Press Last card! to call it. Another player can press the catch button inside that window, and then you draw two cards. If nobody catches you, nothing happens."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Pebo"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "What it is."
+        },
+        {
+          "type": "text",
+          "text": " Pebo is online 3D foosball, played in the browser. Teams have 1, 2 or 4 players, and both teams always have the same size. Each team controls four rods: goalkeeper, defence, midfield and attack. Each player has a meter that fills with kicks and blocks. When it is full, the next strong kick becomes a super kick."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "How many play."
+        },
+        {
+          "type": "text",
+          "text": " Two players in a 1v1, four in a 2v2, or eight in a 4v4."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "How long it lasts."
+        },
+        {
+          "type": "text",
+          "text": " The host chooses the match time: 3 minutes, 5 minutes or no limit. The host also chooses how many goals win: 3, 5 or 7. The default is 5 goals and 5 minutes. If the time runs out with the score tied, a 60-second golden goal decides the match. If it is still tied after that, the match is a draw."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Who it is for."
+        },
+        {
+          "type": "text",
+          "text": " People who like foosball and want to play it in 3D with friends, on a computer or on a phone held sideways."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Controls on a computer."
+        },
+        {
+          "type": "text",
+          "text": " The mouse moves the selected rods. Hold the left button to charge a kick, then release it to shoot. After a full-power kick, the right button spins the rod five times. Keys 1 and 2 select rods, and Q, W and R use power-ups."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Controls on a phone."
+        },
+        {
+          "type": "text",
+          "text": " The game runs only in landscape. Drag a rod up or down. Hold the Kick button to charge, then tap Kick again to spin the rod after a full kick. Tap a power-up slot to use it."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Games by other developers"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Two games on the list were made by other developers. They open on their own websites: "
+        },
+        {
+          "type": "external",
+          "href": "https://bestiadle.com/",
+          "text": "Bestiadle"
+        },
+        {
+          "type": "text",
+          "text": ", a daily guessing game about animals, and "
+        },
+        {
+          "type": "external",
+          "href": "https://herosplay.online/",
+          "text": "Hero's Play"
+        },
+        {
+          "type": "text",
+          "text": ", a rock rhythm game. Their rules are not described here."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Playing with friends"
+        }
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Pick a nickname."
+          },
+          {
+            "type": "text",
+            "text": " Zerod nicknames have up to 16 characters. Pebo nicknames have up to 14."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Create a room."
+          },
+          {
+            "type": "text",
+            "text": " You become the host. On Zerod, the host starts the match and sets the house rules. On Pebo, the host changes the settings."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Send the code or the link."
+          },
+          {
+            "type": "text",
+            "text": " The Zerod and Pebo codes have six characters. The link opens the room directly."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Friends join."
+          },
+          {
+            "type": "text",
+            "text": " On Zerod, they enter the code on the home screen or open the link. On Pebo, they open the link. Then they set a nickname."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Devices"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Computer."
+          },
+          {
+            "type": "text",
+            "text": " Both games work with a mouse and a keyboard. On Zerod, Tab, Enter, Space and Esc move through the menus. On Pebo, the mouse moves the rods and the keys handle selection and power-ups."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Phone."
+          },
+          {
+            "type": "text",
+            "text": " Zerod works with touch: drag a card, or tap a card and press Play. Its buttons are at least 44 by 44 pixels on phones. Pebo runs only in landscape. Held upright, it asks you to rotate the phone and sends no moves."
+          }
+        ]
+      ]
+    }
+  ]
+}

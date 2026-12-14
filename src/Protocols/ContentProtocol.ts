@@ -1,6 +1,6 @@
 import type { PageId } from "@/Protocols/PageProtocol";
 
-export type ContentId = "about" | "contact" | "privacy" | "terms";
+export type ContentId = Exclude<PageId, "home">;
 
 export type ContentTextSegment = { type: "text"; text: string };
 
@@ -21,6 +21,6 @@ export type ContentBlock = ContentTextBlock | ContentListBlock;
 export type PageContent = {
   title: string;
   description: string;
-  updated: string;
+  updated?: string;
   blocks: ContentBlock[];
 };

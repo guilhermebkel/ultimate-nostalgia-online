@@ -8,6 +8,8 @@
   "skip": "Skip to the games",
   "skipContent": "Skip to the content",
   "updated": "Last updated",
+  "related": "Related",
+  "readingTime": "{minutes} min read",
   "intro": "Games you grew up with, reimagined with multiplayer and new mechanics. Free to play with your friends in the browser.",
   "nav": {
     "label": "Main menu",

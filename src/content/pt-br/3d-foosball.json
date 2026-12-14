@@ -1,0 +1,436 @@
+{
+  "title": "Como funciona a mesa de pebolim 3D do Pebo",
+  "description": "Como funcionam as barras, os movimentos e os chutes do Pebo para até 8 amigos, e por que o servidor decide cada gol.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O pebolim parece simples até você tentar controlar uma fileira de bonecos com uma barra. Um movimento pequeno muda para onde a bola vai, e um chute forte cruza a mesa em um instante. O Pebo põe essa mesa em 3D dentro do navegador, para que os amigos joguem juntos de lugares diferentes. Se você quer ver as regras primeiro, leia a "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "página do Pebo"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A mesa e as barras"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Cada time tem quatro barras. Contando do próprio gol até o gol adversário, elas são a barra do goleiro, a da defesa, a do meio-campo e a do ataque. A barra do goleiro tem um boneco, a da defesa tem dois, a do meio-campo tem três e a do ataque tem três. Quando os dois times têm dois ou quatro jogadores, a mesa tem oito barras em jogo."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Uma partida de 1 contra 1 usa uma mesa mais curta. Ela tem quatro barras no total, sem goleiro, e essas barras têm três, dois, dois e três bonecos. Antes da primeira partida, conheça essa disposição. Boa parte da habilidade no Pebo está em saber onde cada barra está e até onde ela alcança."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Times de 1, 2 ou 4 jogadores"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Os times têm sempre o mesmo tamanho. Você pode jogar 1 contra 1, 2 contra 2 ou 4 contra 4, e o anfitrião define o tamanho na sala de espera. As barras são divididas entre os jogadores de cada time de um jeito fixo:"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Com um jogador por time, ele controla duas barras."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Com dois jogadores por time, cada um controla duas barras."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Com quatro jogadores por time, cada um controla uma barra."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Nenhum jogador controla mais de duas barras. A divisão é definida quando a partida começa e continua a mesma até o fim, então você sempre sabe quais barras são suas."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "As vagas são preenchidas do ataque em direção ao gol, e os dois times usam a mesma ordem. Assim, as vagas de ataque são as primeiras a ser ocupadas, nos dois lados. Antes de a partida começar, você pode trocar de time pela sala de espera, mas só se o outro time tiver vaga."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Mover e girar as barras"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O movimento depende do aparelho. No computador, o mouse move as barras que você selecionou, e todas as barras selecionadas andam juntas. Segure a tecla 1 ou a tecla 2 para selecionar uma das suas barras. A tecla 1 é a barra mais perto do gol. As setas do teclado não movem as barras sozinhas."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "No celular, jogue na horizontal. Com o aparelho em pé, o jogo pede para girá-lo e não envia movimentos. Na horizontal, arraste a barra para cima ou para baixo."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Uma barra não atravessa a mesa de uma vez. O servidor limita a velocidade de cada barra, que vai até 24 unidades por segundo, e confere o curso de cada barra antes de aceitar um movimento. Nenhum comando teleporta uma barra."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O giro completo acontece depois de um chute carregado no máximo. No computador, aperte o botão direito do mouse. No celular, toque em \"Kick again\". A barra gira cinco voltas completas. Como o giro depende de um chute carregado no máximo, pense no chute antes de começar a girar."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Chutar, marcar gol e terminar a partida"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "No computador, segure o botão esquerdo do mouse para carregar o chute e solte para chutar. No celular, segure o botão de chute e solte. O chute fica mais forte à medida que a carga aumenta, e um chute cheio manda a bola a 12 unidades por segundo."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Cada jogador também tem um medidor de Super Charge, que vai de 0 a 1. Chutes e bloqueios enchem esse medidor. Quando ele está cheio, o próximo chute forte vira um super chute, com força mínima de 0,85. O super chute sai a 19 unidades por segundo, mais rápido do que a velocidade máxima normal da bola, que é de 14 unidades por segundo."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Um gol conta quando a bola inteira entra na boca do gol. O servidor conta o gol, atualiza o placar e envia o evento a todos os jogadores. Depois de cada gol, as barras voltam ao centro."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Uma partida termina quando um time chega ao número de gols definido, que pode ser 3, 5 ou 7. Se a partida tiver limite de 3 ou 5 minutos, quando o tempo acabar vence o time que estiver na frente. Se o placar estiver empatado nesse momento, começa um gol de ouro de 60 segundos, e o próximo gol vence. Se ainda houver empate ao fim do gol de ouro, a partida termina em empate. Uma partida também pode não ter limite de tempo, e, nesse caso, só a quantidade de gols decide o vencedor."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Física a 60 passos por segundo"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A simulação roda 60 passos por segundo, e cada passo é dividido em oito subpassos. Cada passo é calculado em pedaços pequenos, o que deixa os contatos rápidos mais precisos. O código da física não lê o relógio. É o servidor que conta os passos, e são esses mesmos passos que movem toda a mesa."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O servidor envia um snapshot a cada dois passos, ou seja, o código manda 30 snapshots por segundo. Os limites de velocidade definem como a mesa se comporta:"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Uma barra anda até 24 unidades por segundo."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Um chute cheio manda a bola a 12 unidades por segundo."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "A velocidade máxima da bola é de 14 unidades por segundo."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Um super chute chega a 19 unidades por segundo."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Esses números vêm do mesmo código que roda a partida. Assim, a velocidade que você vê na mesa é a que o servidor permite."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Por que o servidor decide o jogo"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O servidor decide a física, os gols, o placar, os eventos da partida, o limite de velocidade e o curso de cada barra. Ele também confere quem é o dono de cada barra. O navegador envia o que você quer fazer, e o servidor responde com o que realmente aconteceu."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O navegador faz uma coisa a mais, e só para as suas barras. Ele prevê as suas barras e o contato delas com a bola, no mesmo tempo da bola que aparece na sua tela. As outras barras são interpoladas no tempo do servidor, então se movem de forma suave, mesmo que as atualizações cheguem em intervalos."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O atraso é o motivo da compensação de atraso. O servidor pode voltar até 16 passos, cerca de 267 milissegundos, para aplicar a sua ação no passo que você viu na tela. Um chute que acertou a bola na sua tela é julgado no momento em que você viu, e não em um momento posterior."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Como só o servidor conta gols e placar, um navegador não consegue alterá-los. O navegador prevê, e o servidor decide."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Posicionamento, defesa e jogo em time"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Posicione-se cedo. Uma barra leva um tempo para atravessar a mesa a 24 unidades por segundo. Comece a se mexer antes de a bola chegar ao seu lado, e não depois que ela já estiver na frente do seu gol."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Use as barras de defesa para bloquear chutes perto do seu gol. Bloqueios também enchem o medidor de Super Charge, então uma defesa sólida ajuda o seu ataque. Guarde o super chute para um momento que faça diferença. Ele exige o medidor cheio, e sai mais rápido do que a velocidade máxima normal da bola."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Depois de um gol, as barras voltam ao centro. Use essa pausa para ajustar as suas barras para a próxima jogada, porque a bola recomeça do meio."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Jogar em time exige um pouco de planejamento:"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Combinem quem fica com cada barra antes de a partida começar. A divisão fica fixa quando a partida começa, então não há troca no meio do jogo."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Com quatro jogadores, cada pessoa tem uma barra. Mantenha a atenção na sua barra e acompanhe a bola que se aproxima das barras dos colegas."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "O Pebo não tem chat, então combinem a estratégia antes da partida, e não durante."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Use a sala de espera para equilibrar os times. Um jogador pode trocar de time antes da partida, desde que o outro time tenha vaga."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Escolha \"Jogar de novo\" depois de uma boa partida. Os mesmos jogadores e a mesma divisão de barras continuam, então um time que se deu bem pode repetir a formação."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Para onde ir"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Oito barras entram em jogo nas partidas de 2 contra 2 e 4 contra 4, cada jogador controla uma divisão fixa de barras, e a partida termina por gols ou por tempo, com uma regra clara de gol de ouro. O servidor decide cada gol, então a diferença entre os times está na habilidade de cada jogador. Para experimentar a mesa, abra a "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "página do Pebo"
+        },
+        {
+          "type": "text",
+          "text": ". Para entender os motivos das regras do servidor, leia "
+        },
+        {
+          "type": "page",
+          "pageId": "fair-server",
+          "text": "por que o servidor decide o jogo"
+        },
+        {
+          "type": "text",
+          "text": ". Sobre o que o jogo guarda e o que não guarda, veja a "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "página de privacidade"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    }
+  ]
+}

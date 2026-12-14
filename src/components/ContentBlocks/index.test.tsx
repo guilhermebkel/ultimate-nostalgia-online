@@ -33,11 +33,10 @@ describe("ContentBlocks", () => {
     expect(html).toMatch(/<ul class="[^"]*"><li class="[^"]*">/);
   });
 
-  it("links a ready page to its path and writes a planned page as plain text", () => {
+  it("links a ready page to its path, in the language of the page", () => {
     const html = render("pt-br");
     expect(html).toContain('href="/pt-br/"');
-    expect(html).not.toContain('href="/pt-br/zerod/"');
-    expect(html).toContain(" and Zerod.");
+    expect(html).toContain('href="/pt-br/zerod/">Zerod</a>.');
   });
 
   it("opens an external link in a new tab, with noopener", () => {

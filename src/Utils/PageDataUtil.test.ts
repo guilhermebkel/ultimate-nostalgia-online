@@ -5,14 +5,8 @@ import { SiteDataUtil } from "./SiteDataUtil";
 const site = SiteDataUtil.SITE;
 
 describe("PageDataUtil.getReadyPages()", () => {
-  it("lists the home page and the text pages, and no page that is still planned", () => {
-    expect(PageDataUtil.getReadyPages().map((page) => page.id)).toEqual([
-      "home",
-      "about",
-      "contact",
-      "privacy",
-      "terms",
-    ]);
+  it("lists every page of the registry, since all of them are ready", () => {
+    expect(PageDataUtil.getReadyPages().map((page) => page.id)).toEqual(PageDataUtil.PAGES.map((page) => page.id));
   });
 
   it("gives every page of the registry a unique id and a unique path in every language", () => {
@@ -35,10 +29,11 @@ describe("PageDataUtil.getReadyPages()", () => {
 });
 
 describe("PageDataUtil.getReadyPath()", () => {
-  it("gives the path of a ready page in a language, and nothing for a planned page", () => {
+  it("gives the path of a ready page in a language, and nothing for an unknown one", () => {
     expect(PageDataUtil.getReadyPath("home", "pt-br")).toBe("/pt-br/");
     expect(PageDataUtil.getReadyPath("about", "en")).toBe("/about/");
-    expect(PageDataUtil.getReadyPath("zerod", "en")).toBeUndefined();
+    expect(PageDataUtil.getReadyPath("zerod", "en")).toBe("/zerod/");
+    expect(PageDataUtil.getReadyPath("missing", "en")).toBeUndefined();
   });
 });
 

@@ -1,7 +1,11 @@
 import pagesJson from "@/data/pages.json";
-import type { Page, PageId } from "@/Protocols/PageProtocol";
+import type { Page, PageId, PageKind } from "@/Protocols/PageProtocol";
 import type { LocaleKey, Site } from "@/Protocols/SiteProtocol";
 import { SiteDataUtil } from "@/Utils/SiteDataUtil";
+
+const GAME_KINDS: ReadonlySet<PageKind> = new Set(["game"]);
+
+const ARTICLE_KINDS: ReadonlySet<PageKind> = new Set(["article"]);
 
 export class PageDataUtil {
   static readonly PAGES: Page[] = pagesJson as Page[];
@@ -23,6 +27,33 @@ export class PageDataUtil {
       throw new Error(`pages.json has no page "${id}".`);
     }
     return page;
+  }
+
+  static isGame(page: Page): boolean {
+    return GAME_KINDS.has(page.kind);
+  }
+
+  static isArticle(page: Page): boolean {
+    return ARTICLE_KINDS.has(page.kind);
+  }
+
+  static isGamesIndex(page: Page): boolean {
+    return page.kind === "games";
+  }
+
+  static isArticlesIndex(page: Page): boolean {
+    return page.kind === "articles";
+  }
+
+  static getNavPageId(page: Page): PageId {
+    // Why: a game and an article belong to the games and the articles of the navigation, so their links show as the current page.
+    if (PageDataUtil.isArticle(page)) {
+      return "articles";
+    }
+    if (PageDataUtil.isGame(page)) {
+      return "games";
+    }
+    return page.id;
   }
 
   static getHomePage(): Page {

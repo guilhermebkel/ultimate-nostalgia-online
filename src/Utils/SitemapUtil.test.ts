@@ -10,11 +10,11 @@ describe("SitemapUtil.build()", () => {
     expect(xml).toContain("<loc>https://uno.guilherr.me/pt-br/</loc>");
     expect(xml).toContain("<loc>https://uno.guilherr.me/about/</loc>");
     expect(xml).toContain("<loc>https://uno.guilherr.me/pt-br/sobre/</loc>");
-    expect(xml).not.toContain("<loc>https://uno.guilherr.me/zerod/</loc>");
-    expect(xml.match(/<lastmod>2026-11-20<\/lastmod>/g)).toHaveLength(10);
+    expect(xml).toContain("<loc>https://uno.guilherr.me/zerod/</loc>");
+    expect(xml.match(/<lastmod>2026-11-20<\/lastmod>/g)).toHaveLength(24);
   });
 
   it("points every url at every language of its page", () => {
-    expect(xml.match(/hreflang="pt-BR"/g)).toHaveLength(10);
+    expect(xml.match(/hreflang="pt-BR"/g)).toHaveLength(24);
   });
 });

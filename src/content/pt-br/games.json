@@ -1,0 +1,314 @@
+{
+  "title": "Jogos do uno, grátis para jogar no navegador",
+  "description": "Os jogos do uno: Zerod e Pebo, quantas pessoas jogam, quanto dura uma partida, em quais aparelhos funcionam e como jogar com amigos.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "O que é."
+        },
+        {
+          "type": "text",
+          "text": " O Zerod é um jogo de cartas grátis para até 12 jogadores por sala. Além das cartas de número e de cor, ele tem cartas especiais, como Espiar, Trocar mãos, Batata quente e Bloquear tudo. O anfitrião decide quais cartas especiais e regras da casa ficam ligadas antes de a partida começar."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Há também a Carta de Regra. Quem a joga escreve uma regra em texto, de até 280 caracteres. Um modelo transforma essa regra em código, que roda isolado. Quem propôs a regra vê uma prévia e confirma ou cancela. Uma regra confirmada fica ativa por cinco turnos. O texto da regra é enviado a um provedor de modelo para essa tradução, e uma gravação de voz vai para um serviço de transcrição."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Quantos jogam."
+        },
+        {
+          "type": "text",
+          "text": " De 2 a 12 jogadores por sala. Salas com 11 ou mais jogadores usam dois baralhos."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Quanto dura."
+        },
+        {
+          "type": "text",
+          "text": " Cada turno tem um tempo limite, que o anfitrião define entre 10 e 120 segundos. O padrão é 30 segundos com até 8 jogadores, e 20 segundos acima disso. O jogo não define um tempo fixo para a partida. A partida termina quando um jogador esvazia a mão."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Para quem é."
+        },
+        {
+          "type": "text",
+          "text": " Para grupos de amigos que querem um jogo de cartas em que as regras podem mudar de uma sala para outra."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Controles."
+        },
+        {
+          "type": "text",
+          "text": " No celular ou no computador, arraste a carta até a pilha de descarte, ou toque numa carta e use o botão Jogar. Para comprar, toque na pilha de compra. Como a pilha de compra é um botão, Enter e Espaço também compram."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Última carta."
+        },
+        {
+          "type": "text",
+          "text": " Quando uma jogada deixa você com uma carta, abre-se uma janela de três segundos. Aperte \"Última!\" para avisar. Outro jogador pode apertar o botão de pegar dentro dessa janela, e aí você compra duas cartas. Se ninguém pegar, nada acontece."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Pebo"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "O que é."
+        },
+        {
+          "type": "text",
+          "text": " O Pebo é pebolim 3D online, jogado no navegador. Os times têm 1, 2 ou 4 jogadores, e os dois times sempre têm o mesmo tamanho. Cada time controla quatro barras: goleiro, defesa, meio-campo e ataque. Cada jogador tem um medidor que enche com chutes e bloqueios. Quando ele está cheio, o próximo chute forte vira um super chute."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Quantos jogam."
+        },
+        {
+          "type": "text",
+          "text": " Dois jogadores no 1 contra 1, quatro no 2 contra 2, ou oito no 4 contra 4."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Quanto dura."
+        },
+        {
+          "type": "text",
+          "text": " O anfitrião escolhe o tempo da partida: 3 minutos, 5 minutos ou sem limite. Ele também escolhe quantos gols ganham: 3, 5 ou 7. O padrão é 5 gols e 5 minutos. Se o tempo acaba empatado, um gol de ouro de 60 segundos decide a partida. Se o empate continuar, a partida termina empatada."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Para quem é."
+        },
+        {
+          "type": "text",
+          "text": " Para quem gosta de pebolim e quer jogar em 3D com amigos, no computador ou no celular virado de lado."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Controles no computador."
+        },
+        {
+          "type": "text",
+          "text": " O mouse move as barras selecionadas. Segure o botão esquerdo para carregar o chute e solte para chutar. Depois de um chute com força máxima, o botão direito gira a barra cinco voltas. As teclas 1 e 2 selecionam barras, e Q, W e R usam os power-ups."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "strong",
+          "text": "Controles no celular."
+        },
+        {
+          "type": "text",
+          "text": " O jogo roda só na horizontal. Arraste uma barra para cima ou para baixo. Segure o botão de chute para carregar e toque em \"Kick again\" para girar a barra depois de um chute forte. Toque no espaço do power-up para usá-lo."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Jogos de outros desenvolvedores"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Dois jogos da lista foram feitos por outros desenvolvedores. Eles abrem nos sites próprios: "
+        },
+        {
+          "type": "external",
+          "href": "https://bestiadle.com/",
+          "text": "Bestiadle"
+        },
+        {
+          "type": "text",
+          "text": ", um jogo diário de adivinhação sobre animais, e "
+        },
+        {
+          "type": "external",
+          "href": "https://herosplay.online/",
+          "text": "Hero's Play"
+        },
+        {
+          "type": "text",
+          "text": ", um jogo de ritmo de rock. As regras deles não são descritas aqui."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Como jogar com amigos"
+        }
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Escolha um apelido."
+          },
+          {
+            "type": "text",
+            "text": " No Zerod, o apelido tem até 16 caracteres. No Pebo, até 14."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Crie a sala."
+          },
+          {
+            "type": "text",
+            "text": " Você vira o anfitrião. No Zerod, o anfitrião inicia a partida e define as regras da casa. No Pebo, ele altera as configurações."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Envie o código ou o link."
+          },
+          {
+            "type": "text",
+            "text": " Os códigos do Zerod e do Pebo têm seis caracteres. O link abre a sala direto."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Os amigos entram."
+          },
+          {
+            "type": "text",
+            "text": " No Zerod, eles digitam o código na tela inicial ou abrem o link. No Pebo, abrem o link. Depois, escolhem um apelido."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Aparelhos"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Computador."
+          },
+          {
+            "type": "text",
+            "text": " Os dois jogos funcionam com mouse e teclado. No Zerod, Tab, Enter, Espaço e Esc navegam pelos menus. No Pebo, o mouse move as barras e as teclas cuidam da seleção e dos power-ups."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Celular."
+          },
+          {
+            "type": "text",
+            "text": " O Zerod funciona com toque: arraste uma carta, ou toque numa carta e use o botão Jogar. Os botões têm pelo menos 44 por 44 pixels no celular. O Pebo roda só na horizontal. Em pé, ele pede para girar o aparelho e não envia movimentos."
+          }
+        ]
+      ]
+    }
+  ]
+}

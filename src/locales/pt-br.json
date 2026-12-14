@@ -8,6 +8,8 @@
   "skip": "Ir para os jogos",
   "skipContent": "Ir para o conteúdo",
   "updated": "Atualizado em",
+  "related": "Leia também",
+  "readingTime": "{minutes} min de leitura",
   "intro": "Jogos que você conhece, reimaginados com multiplayer e mecânicas novas. De graça, para jogar com os amigos no navegador.",
   "nav": {
     "label": "Menu principal",

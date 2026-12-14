@@ -1,3 +1,4 @@
+import type { ContentId } from "@/Protocols/ContentProtocol";
 import { describe, expect, it } from "vitest";
 import { ContentUtil } from "./ContentUtil";
 
@@ -23,10 +24,10 @@ describe("ContentUtil.getText()", () => {
 });
 
 describe("ContentUtil.resolvePageHref()", () => {
-  it("gives the path of a ready page in the language, and nothing for a planned page", () => {
+  it("gives the path of a ready page in the language", () => {
     expect(ContentUtil.resolvePageHref("en", "home")).toBe("/");
     expect(ContentUtil.resolvePageHref("pt-br", "home")).toBe("/pt-br/");
-    expect(ContentUtil.resolvePageHref("en", "zerod")).toBeUndefined();
+    expect(ContentUtil.resolvePageHref("en", "zerod")).toBe("/zerod/");
   });
 });
 
@@ -34,5 +35,17 @@ describe("ContentUtil.formatUpdated()", () => {
   it("writes the date in words in the language of the page", () => {
     expect(ContentUtil.formatUpdated("en", "2026-12-13")).toBe("December 13, 2026");
     expect(ContentUtil.formatUpdated("pt-br", "2026-12-13")).toBe("13 de dezembro de 2026");
+  });
+});
+
+const ARTICLE_IDS: ContentId[] = ["zerod-guide", "3d-foosball", "fair-server"];
+
+describe("ContentUtil.getRelatedPageIds()", () => {
+  it("lists the articles that a game links to, and the other articles after them for an article", () => {
+    expect(ContentUtil.getRelatedPageIds("zerod").every((id) => ARTICLE_IDS.includes(id as ContentId))).toBe(true);
+    const related = ContentUtil.getRelatedPageIds("zerod-guide");
+    expect(related).not.toContain("zerod-guide");
+    expect(new Set(related).size).toBe(related.length);
+    expect(related.filter((id) => ARTICLE_IDS.includes(id as ContentId)).length).toBe(2);
   });
 });

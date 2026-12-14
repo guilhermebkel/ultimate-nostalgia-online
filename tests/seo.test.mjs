@@ -231,6 +231,20 @@ describe.each(homeLocales)("the navigation and the footer of $name", ({ locale }
       /<a [^>]*href="https:\/\/github\.com\/guilhermebkel\/ultimate-nostalgia-online"[^>]*>GitHub<\/a>/,
     );
   });
+
+  it("splits the five footer links into a row of three and a row of two, so no cell is empty", () => {
+    const footer = /<footer[\s\S]*?<\/footer>/.exec(html)[0];
+    // Why: below 600 px the links are two rows, both centred; the rows are the two divs of the navigation that show as one row from 600 px.
+    const rows = [...footer.matchAll(/<div class="[^"]*justify-center[^"]*">([\s\S]*?)<\/div>/g)].map(
+      (match) => (match[1].match(/<a /g) ?? []).length,
+    );
+    expect(rows).toEqual([3, 2]);
+  });
+
+  it("keeps each footer link at least 44 px tall below 600 px, the touch target", () => {
+    const footer = /<footer[\s\S]*?<\/footer>/.exec(html)[0];
+    expect(footer).toContain("max-[600px]:min-h-11");
+  });
 });
 
 describe("links that leave the page", () => {

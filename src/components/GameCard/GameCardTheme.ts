@@ -29,6 +29,9 @@ export type ArtOfKind<Kind extends ArtKind> = Extract<CardArt, { kind: Kind }>;
 
 // Why: the titles of the cards of other developers and of Pebo share one size and line height, as in the prototype.
 const CARD_TITLE_LARGE = "mt-[14px] text-[clamp(2.6rem,1rem+4.4vw,5.2rem)] leading-[.95]";
+// Why: the title of a card of another developer is smaller from the hub breakpoint, as in the prototype (.cartao-outro .cartao-titulo); below it the large size applies.
+const CARD_TITLE_OTHER =
+  "mt-[14px] text-[clamp(2.6rem,1rem+4.4vw,5.2rem)] leading-[.95] hub:text-[clamp(2rem,1rem+2vw,3.25rem)]";
 
 // Why: keyed by GameId, so a game added to the union does not compile until it has a card; games.json is checked against the union by a test.
 export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
@@ -49,7 +52,7 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
     // Why: the art is anchored under the text (its padding is reserved), also in the half-width cards of the hub, so the text never sits under it. The hub widths are the prototype's (150 px and 200 px), so the reserve under the text is no taller than the prototype's.
     className:
       "min-h-[420px] overflow-visible bg-bestiadle p-(--pad) pb-[calc(var(--pad)+var(--bw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--bw:min(39vw,150px)] hub:[--bw:150px] hub:min-h-[340px] motion-safe:animate-pop-2",
-    titleClassName: CARD_TITLE_LARGE,
+    titleClassName: CARD_TITLE_OTHER,
     textClassName: "mt-4",
     art: {
       kind: "image",
@@ -65,7 +68,7 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
     tilt: 8,
     className:
       "min-h-[420px] overflow-visible bg-heros p-(--pad) pb-[calc(var(--pad)+var(--pw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--pw:min(62vw,300px)] hub:[--pw:200px] hub:min-h-[340px] motion-safe:animate-pop-2",
-    titleClassName: CARD_TITLE_LARGE,
+    titleClassName: CARD_TITLE_OTHER,
     textClassName: "mt-4",
     art: {
       kind: "image",

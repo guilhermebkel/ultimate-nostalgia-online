@@ -130,6 +130,15 @@ describe("the site files", () => {
     expect(robots).not.toMatch(/^Disallow: \/$/m);
   });
 
+  it("says the 404 page in both languages and tells search engines to skip it", () => {
+    const notFound = read("dist/404.html");
+    for (const locale of locales) {
+      expect(notFound).toContain(locale.notFound.text);
+      expect(notFound).toContain(locale.notFound.home);
+    }
+    expect(notFound).toContain('<meta name="robots" content="noindex">');
+  });
+
   it("serves the custom domain and tells search engines to skip the 404 page", () => {
     expect(read("dist/CNAME").trim()).toBe(new URL(site.url).hostname);
     expect(read("dist/404.html")).toContain('<meta name="robots" content="noindex">');

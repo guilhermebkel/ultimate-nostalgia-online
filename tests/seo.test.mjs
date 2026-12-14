@@ -81,6 +81,25 @@ describe.each(pageLocales)("the page $name", ({ page, locale }) => {
   });
 });
 
+const unescapeHtml = (text) => text.replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
+
+const TEXT_KINDS = new Set(["text", "legal"]);
+
+describe.each(pageLocales.filter(({ page }) => TEXT_KINDS.has(page.kind)))(
+  "the text page $name",
+  ({ page, locale }) => {
+    const html = read(getPageFile(page, locale.key));
+    const content = JSON.parse(read(`src/content/${locale.key}/${page.id}.json`));
+
+    it("takes its title, its description and its one h1 from its content file", () => {
+      // Why: React escapes the quotes and ampersands of a title or a description, and the tests compare the text as written.
+      expect(unescapeHtml(/<title>(.*?)<\/title>/.exec(html)[1])).toBe(content.title);
+      expect(unescapeHtml(findMeta(html, "name", "description"))).toBe(content.description);
+      expect(unescapeHtml(/<h1[^>]*>([^<]*)<\/h1>/.exec(html)[1])).toBe(content.title);
+    });
+  },
+);
+
 describe.each(homeLocales)("the home page $name", ({ locale }) => {
   const html = read(
     getPageFile(

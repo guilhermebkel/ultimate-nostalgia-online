@@ -20,11 +20,11 @@
 
 ## What you get
 
-|                         |                                                                                                            |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
-| One page, two languages | `/` in English and `/pt-br/` in Portuguese, plain static HTML                                              |
-| SEO and GEO built in    | canonical, `hreflang`, Open Graph, JSON-LD, sitemap, `robots.txt`, `llms.txt`, tested over the built files |
-| Next.js, static export  | responsive from 320 px to 1920 px, the text is in the HTML and never built by a script                     |
+|                                   |                                                                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Hub and text pages, two languages | the hub (`/`, `/pt-br/`) and about, contact, privacy and terms (`/about/`, `/pt-br/sobre/`, and so on), plain static HTML |
+| SEO and GEO built in              | canonical, `hreflang`, Open Graph, JSON-LD, sitemap, `robots.txt`, `llms.txt`, tested over the built files                |
+| Next.js, static export            | responsive from 320 px to 1920 px, the text is in the HTML and never built by a script                                    |
 
 ## Development
 

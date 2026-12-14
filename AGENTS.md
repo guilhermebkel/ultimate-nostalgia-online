@@ -6,7 +6,7 @@ The hub of games at https://uno.guilherr.me: famous games remastered with multip
 
 One pnpm package. Next.js with a static export: Server Components only, the HTML is built once and served as it is (ADR 0007).
 
-- `src/data/`: `site.json` (url, repository, locales, the GTM script) and `games.json` (the registry: id, `live` or `soon`, url of a live game). The single source of truth for which games exist.
+- `src/data/`: `site.json` (url, repository, locales, the GTM script), `games.json` (the registry: id, `live` or `soon`, url of a live game) and `pages.json` (the registry of pages: id, kind, `ready` or `planned`, path per language). The single source of truth for which games and which pages exist; only `ready` pages go to the sitemap, the alternates and `llms.txt`.
 - `src/locales/`: one typed JSON per language (`en.json`, `pt-br.json`), same keys in both (tested).
 - `src/app/`: routes. One root layout per language (`(en)`, `(pt-br)`), the pages, `global-not-found.tsx` (the 404), and the static route handlers `sitemap.xml/` and `llms.txt/`. `globals.css` is the Tailwind theme (`@theme` tokens, fonts, animations) and the few pieces that utilities cannot say (the card fan, the status label).
 - `src/components/`: `HubPage`, `HubLayout`, `SiteHeader`, `SiteFooter`, `Icons/` (our own SVGs) and `GameCard/` (a root that picks `LiveGameCard` or `SoonGameCard` from `GameCardTheme.ts`, plus one file per part).

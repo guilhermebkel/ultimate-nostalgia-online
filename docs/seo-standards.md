@@ -2,7 +2,9 @@
 
 The site must be easy for search engines and AI assistants to read, because that is how people find a hub of games. Most of this is enforced by `tests/seo.test.mjs`; the rest is care.
 
-## Every page has
+## Every ready page has
+
+A page is ready when its entry in `src/data/pages.json` says `"status": "ready"`; `tests/seo.test.mjs` checks every ready page in every language.
 
 - One `h1` (today the name of the featured game), a unique `title` of 10 to 65 characters, and a `description` of 70 to 175 characters that says what the hub is and which game is live.
 - A canonical, absolute, `https`, with the host `uno.guilherr.me`, equal to `og:url`.

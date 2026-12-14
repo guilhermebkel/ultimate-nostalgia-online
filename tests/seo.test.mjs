@@ -6,16 +6,25 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root));
 const site = JSON.parse(read("src/data/site.json"));
 const games = JSON.parse(read("src/data/games.json"));
-const locales = site.locales.map((key) => JSON.parse(read(`src/locales/${key}.json`)));
+const pages = JSON.parse(read("src/data/pages.json"));
+const locales = site.locales.map((key) => ({ key, ...JSON.parse(read(`src/locales/${key}.json`)) }));
+const homeLocales = locales.map((locale) => ({ name: locale.htmlLang, locale }));
 
-const getPageFile = (locale) => `dist${locale.path}index.html`;
+// Why: every ready page is checked in every language; a planned page has no file yet, so it is not checked.
+const readyPages = pages.filter((page) => page.status === "ready");
+const pageLocales = readyPages.flatMap((page) =>
+  locales.map((locale) => ({ name: `${page.id} ${locale.htmlLang}`, page, locale })),
+);
+
+const getPageFile = (page, key) => `dist${page.paths[key]}index.html`;
+const getPageUrl = (page, key) => `${site.url}${page.paths[key]}`;
 const findMeta = (html, attribute, name) =>
   new RegExp(`<meta ${attribute}="${name}" content="([^"]*)"`).exec(html)?.[1];
 const link = (html, rel) => new RegExp(`<link rel="${rel}" href="([^"]*)"`).exec(html)?.[1];
 
-describe.each(locales)("the page $htmlLang", (locale) => {
-  const html = read(getPageFile(locale));
-  const url = `${site.url}${locale.path}`;
+describe.each(pageLocales)("the page $name", ({ page, locale }) => {
+  const html = read(getPageFile(page, locale.key));
+  const url = getPageUrl(page, locale.key);
 
   it("has one h1 and a title and a description of a useful length", () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
@@ -32,11 +41,15 @@ describe.each(locales)("the page $htmlLang", (locale) => {
     expect(findMeta(html, "property", "og:url")).toBe(url);
   });
 
-  it("lists every language and x-default as alternates", () => {
+  it("lists the page in every language, and x-default at its English version", () => {
     for (const other of locales) {
-      expect(html).toContain(`<link rel="alternate" hreflang="${other.htmlLang}" href="${site.url}${other.path}">`);
+      expect(html).toContain(
+        `<link rel="alternate" hreflang="${other.htmlLang}" href="${getPageUrl(page, other.key)}">`,
+      );
     }
-    expect(html).toContain(`<link rel="alternate" hreflang="x-default" href="${site.url}/">`);
+    expect(html).toContain(
+      `<link rel="alternate" hreflang="x-default" href="${getPageUrl(page, site.defaultLocale)}">`,
+    );
   });
 
   it("sets the html lang and never blocks indexing", () => {
@@ -66,8 +79,17 @@ describe.each(locales)("the page $htmlLang", (locale) => {
     expect(text.split(/\s+/).filter(Boolean).length).toBeGreaterThan(60);
     expect(html).not.toContain("data-i18n");
   });
+});
 
-  it("links only the live games, and each game is named", () => {
+describe.each(homeLocales)("the home page $name", ({ locale }) => {
+  const html = read(
+    getPageFile(
+      pages.find((page) => page.kind === "home"),
+      locale.key,
+    ),
+  );
+
+  it("names every game, and links only the live games", () => {
     for (const game of games) {
       expect(html).toContain(locale.games[game.id].name.replace(/&/g, "&amp;"));
     }
@@ -93,10 +115,12 @@ describe.each(locales)("the page $htmlLang", (locale) => {
 });
 
 describe("the site files", () => {
-  it("lists every language in the sitemap with the same host as the canonical", () => {
+  it("lists every ready page in every language in the sitemap", () => {
     const sitemap = read("dist/sitemap.xml");
-    for (const locale of locales) {
-      expect(sitemap).toContain(`<loc>${site.url}${locale.path}</loc>`);
+    for (const page of readyPages) {
+      for (const locale of locales) {
+        expect(sitemap).toContain(`<loc>${getPageUrl(page, locale.key)}</loc>`);
+      }
     }
   });
 
@@ -111,10 +135,11 @@ describe("the site files", () => {
     expect(read("dist/404.html")).toContain('<meta name="robots" content="noindex">');
   });
 
-  it("lists the live games and the soon games in llms.txt", () => {
+  it("lists the live games in llms.txt, and the soon games only when there are some", () => {
     const llms = read("dist/llms.txt");
     expect(llms).toContain("## Games");
-    expect(llms).toContain("## Coming soon");
+    const hasSoon = games.some((game) => game.status === "soon");
+    expect(llms.includes("## Coming soon")).toBe(hasSoon);
   });
 });
 
@@ -179,14 +204,16 @@ describe("titles use a plain hyphen", () => {
     expect(read(file)).not.toContain("—");
   });
 
-  it.each(["dist/index.html", "dist/pt-br/index.html"])(
-    "%s uses the same title in title, og:title and twitter:title",
-    (file) => {
-      const html = read(file);
-      const title = html.match(/<title>([^<]*)<\/title>/)[1];
-      expect(title).toBe("uno - Ultimate Nostalgia Online");
-      expect(html).toContain(`<meta property="og:title" content="${title}">`);
-      expect(html).toContain(`<meta name="twitter:title" content="${title}">`);
-    },
-  );
+  it.each(homeLocales)("$name uses the same title in title, og:title and twitter:title", ({ locale }) => {
+    const html = read(
+      getPageFile(
+        pages.find((page) => page.kind === "home"),
+        locale.key,
+      ),
+    );
+    const title = html.match(/<title>([^<]*)<\/title>/)[1];
+    expect(title).toBe(locale.title);
+    expect(html).toContain(`<meta property="og:title" content="${title}">`);
+    expect(html).toContain(`<meta name="twitter:title" content="${title}">`);
+  });
 });

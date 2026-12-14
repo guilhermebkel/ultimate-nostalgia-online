@@ -2,6 +2,7 @@ import gamesJson from "@/data/games.json";
 import siteJson from "@/data/site.json";
 import en from "@/locales/en.json";
 import ptBr from "@/locales/pt-br.json";
+import type { Page } from "@/Protocols/PageProtocol";
 import type { Game, Locale, LocaleKey, Site } from "@/Protocols/SiteProtocol";
 
 export class SiteDataUtil {
@@ -16,7 +17,7 @@ export class SiteDataUtil {
     return SiteDataUtil.LOCALE_KEY_TO_LOCALE[key];
   }
 
-  static getUrl(locale: Locale): string {
-    return `${SiteDataUtil.SITE.url}${locale.path}`;
+  static getPageUrl(site: Site, page: Page, key: LocaleKey): string {
+    return `${site.url}${page.paths[key]}`;
   }
 }

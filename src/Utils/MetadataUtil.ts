@@ -1,33 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import type { Locale, Site } from "@/Protocols/SiteProtocol";
+import type { Page, PageText } from "@/Protocols/PageProtocol";
+import type { LocaleKey, Site } from "@/Protocols/SiteProtocol";
+import { PageDataUtil } from "@/Utils/PageDataUtil";
 import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 
 const THEME_COLOR = "#F5F3EE";
+
+type MetadataInput = { site: Site; page: Page; localeKey: LocaleKey; text: PageText };
 
 export class MetadataUtil {
   static buildViewport(): Viewport {
     return { width: "device-width", initialScale: 1, themeColor: THEME_COLOR };
   }
 
-  static buildLanguages(): Record<string, string> {
-    const { SITE: site } = SiteDataUtil;
-    return Object.fromEntries(
-      site.locales.map((key) => {
-        const locale = SiteDataUtil.getLocale(key);
-        return [locale.htmlLang, `${site.url}${locale.path}`];
-      }),
-    );
-  }
-
-  static buildPage(site: Site, locale: Locale): Metadata {
-    const languages = MetadataUtil.buildLanguages();
-    const url = `${site.url}${locale.path}`;
+  static buildPage({ site, page, localeKey, text }: MetadataInput): Metadata {
+    const { ogLocale } = SiteDataUtil.getLocale(localeKey);
+    const url = SiteDataUtil.getPageUrl(site, page, localeKey);
+    const englishUrl = SiteDataUtil.getPageUrl(site, page, site.defaultLocale);
     const image = `${site.url}/og.png`;
     return {
       metadataBase: new URL(site.url),
-      title: locale.title,
-      description: locale.description,
-      alternates: { canonical: url, languages: { ...languages, "x-default": `${site.url}/` } },
+      title: text.title,
+      description: text.description,
+      alternates: {
+        canonical: url,
+        languages: { ...PageDataUtil.getLanguages(site, page), "x-default": englishUrl },
+      },
       robots: { index: true, follow: true, "max-image-preview": "large" },
       icons: {
         icon: [
@@ -40,13 +38,13 @@ export class MetadataUtil {
       openGraph: {
         type: "website",
         siteName: site.name,
-        title: locale.title,
-        description: locale.description,
-        images: [{ url: image, ...SiteDataUtil.SHARE_IMAGE, alt: locale.ogImageAlt }],
-        locale: locale.ogLocale,
+        title: text.title,
+        description: text.description,
+        images: [{ url: image, ...SiteDataUtil.SHARE_IMAGE, alt: text.ogImageAlt }],
+        locale: ogLocale,
         url,
       },
-      twitter: { card: "summary_large_image", title: locale.title, description: locale.description, images: [image] },
+      twitter: { card: "summary_large_image", title: text.title, description: text.description, images: [image] },
     };
   }
 }

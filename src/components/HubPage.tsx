@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import type { LocaleKey } from "@/Protocols/SiteProtocol";
 import { JsonLdUtil } from "@/Utils/JsonLdUtil";
+import { PageDataUtil } from "@/Utils/PageDataUtil";
 import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 
 type HubPageProps = { localeKey: LocaleKey };
@@ -30,7 +31,11 @@ export const HubPage = ({ localeKey }: HubPageProps) => {
       <SiteFooter site={site} locale={locale} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(JsonLdUtil.buildGraph({ site, locale, games })) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            JsonLdUtil.buildGraph({ page: PageDataUtil.getHomePage(), localeKey, locale, games, site }),
+          ),
+        }}
       />
       <script src="/fan-tilt.js" defer />
     </>

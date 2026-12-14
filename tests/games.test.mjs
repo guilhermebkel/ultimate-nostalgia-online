@@ -70,6 +70,20 @@ describe("locales", () => {
     }
   });
 
+  // Why: the cards of the home show the texts of the approved prototype; a change to them is a change to the design, so the test names them.
+  it("show the approved card texts of Zerod and Pebo in both locales", () => {
+    const approved = {
+      en: { zerod: "A free card game for up to 12 friends.", pebo: "Online 3D foosball. Up to 8 friends." },
+      "pt-br": { zerod: "Um jogo de cartas grátis para até 12 amigos.", pebo: "Pebolim 3D online. Até 8 amigos." },
+    };
+    for (const [key, texts] of Object.entries(approved)) {
+      for (const [id, text] of Object.entries(texts)) {
+        expect(locales[key].games[id].text).toBe(text);
+        expect(locales[key].games[id].short).toBe(text);
+      }
+    }
+  });
+
   it("give every locale its own path and html lang", () => {
     const paths = Object.values(locales).map((locale) => locale.path);
     expect(new Set(paths).size).toBe(paths.length);

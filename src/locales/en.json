@@ -55,7 +55,7 @@
   "games": {
     "zerod": {
       "name": "Zerod",
-      "text": "A free card game for up to 12 friends. Open a room, send the code and play in the browser.",
+      "text": "A free card game for up to 12 friends.",
       "short": "A free card game for up to 12 friends."
     },
     "bestiadle": {
@@ -70,8 +70,8 @@
     },
     "pebo": {
       "name": "Pebo",
-      "text": "Online 3D foosball. Teams of 1, 2 or 4 players. Open a room, send the code and play in the browser.",
-      "short": "Online 3D foosball. Teams of 1, 2 or 4 players."
+      "text": "Online 3D foosball. Up to 8 friends.",
+      "short": "Online 3D foosball. Up to 8 friends."
     }
   },
   "notFound": {

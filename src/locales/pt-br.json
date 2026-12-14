@@ -55,7 +55,7 @@
   "games": {
     "zerod": {
       "name": "Zerod",
-      "text": "Um jogo de cartas grátis para até 12 amigos. Abra uma sala, envie o código e jogue no navegador.",
+      "text": "Um jogo de cartas grátis para até 12 amigos.",
       "short": "Um jogo de cartas grátis para até 12 amigos."
     },
     "bestiadle": {
@@ -70,8 +70,8 @@
     },
     "pebo": {
       "name": "Pebo",
-      "text": "Pebolim 3D online. Times de 1, 2 ou 4 jogadores. Abra uma sala, envie o código e jogue no navegador.",
-      "short": "Pebolim 3D online. Times de 1, 2 ou 4 jogadores."
+      "text": "Pebolim 3D online. Até 8 amigos.",
+      "short": "Pebolim 3D online. Até 8 amigos."
     }
   },
   "notFound": {

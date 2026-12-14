@@ -214,7 +214,7 @@
       "inline": [
         {
           "type": "text",
-          "text": "If you break these terms, we may remove messages, nicknames or rooms, and we may block the person behind them. To report a problem, write to contato@ultimatenostalgiaonline.com and describe what happened, including the room code if you know it."
+          "text": "If you break these terms, we may remove messages, nicknames or rooms, and we may block the person behind them. To report a problem, write to help@ultimatenostalgiaonline.com and describe what happened, including the room code if you know it."
         }
       ]
     },
@@ -268,7 +268,7 @@
       "inline": [
         {
           "type": "text",
-          "text": "For any question about these terms, write to contato@ultimatenostalgiaonline.com."
+          "text": "For any question about these terms, write to help@ultimatenostalgiaonline.com."
         }
       ]
     }

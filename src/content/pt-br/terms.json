@@ -214,7 +214,7 @@
       "inline": [
         {
           "type": "text",
-          "text": "Se você descumprir estes termos, podemos remover mensagens, apelidos ou salas, e podemos bloquear a pessoa por trás deles. Para relatar um problema, escreva para contato@ultimatenostalgiaonline.com e descreva o que aconteceu, incluindo o código da sala, se você souber."
+          "text": "Se você descumprir estes termos, podemos remover mensagens, apelidos ou salas, e podemos bloquear a pessoa por trás deles. Para relatar um problema, escreva para help@ultimatenostalgiaonline.com e descreva o que aconteceu, incluindo o código da sala, se você souber."
         }
       ]
     },
@@ -268,7 +268,7 @@
       "inline": [
         {
           "type": "text",
-          "text": "Para qualquer dúvida sobre estes termos, escreva para contato@ultimatenostalgiaonline.com."
+          "text": "Para qualquer dúvida sobre estes termos, escreva para help@ultimatenostalgiaonline.com."
         }
       ]
     }

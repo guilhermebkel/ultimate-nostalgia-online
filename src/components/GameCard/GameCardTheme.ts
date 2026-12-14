@@ -38,7 +38,7 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
     // Why: the numbers of the fan are the largest element on a phone (the LCP); a card that fades in hides them until the fade ends, so the Zerod card has no entrance.
     className:
       "col-span-full min-h-[600px] bg-zerod p-(--pad) pb-[calc(var(--pad)+var(--cw)*1.75+28px)] text-white [--cw:min(25vw,130px)] [--pad:clamp(24px,3.2vw,48px)] hub:min-h-0 hub:pb-(--pad) hub:[--cw:clamp(112px,min(10vw,18vh),160px)]",
-    titleClassName: "mt-[18px] text-[clamp(3.4rem,1rem+6vw,7rem)]",
+    titleClassName: "mt-[18px] text-[clamp(2.6rem,1rem+4.4vw,5.2rem)]",
     // Why: from the hub breakpoint the fan is on the right, so the text stops before the fan's cards (3 card widths from the right edge), whatever the width.
     textClassName: "mt-[18px] hub:max-w-[min(40ch,calc(100%-var(--cw)*3))]",
     art: { kind: "fan" },

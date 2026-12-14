@@ -1,4 +1,4 @@
-import { cp, mkdir, rm } from "node:fs/promises";
+import { cp, mkdir, readFile, rm } from "node:fs/promises";
 import { build } from "esbuild";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,6 +12,28 @@ const FONTS = [
 ];
 const SCRIPTS = ["fan-tilt.js"];
 
+// Why: the widget bundle keeps the games of uno only: the games of other developers are cut from games.json and from every locale file it reads, so their names, texts and links are not in widget.js.
+const widgetGamesPlugin = {
+  name: "widget-games",
+  setup(pluginBuild) {
+    const readUnoIds = async () => {
+      const games = JSON.parse(await readFile(join(root, "src/data/games.json"), "utf8"));
+      return new Set(games.filter((game) => game.maker === "uno").map((game) => game.id));
+    };
+    pluginBuild.onLoad({ filter: /src[\\/]data[\\/]games\.json$/ }, async () => {
+      const games = JSON.parse(await readFile(join(root, "src/data/games.json"), "utf8"));
+      const unoGames = games.filter((game) => game.maker === "uno");
+      return { contents: JSON.stringify(unoGames), loader: "json" };
+    });
+    pluginBuild.onLoad({ filter: /src[\\/]locales[\\/][^\\/]+\.json$/ }, async ({ path }) => {
+      const locale = JSON.parse(await readFile(path, "utf8"));
+      const unoIds = await readUnoIds();
+      locale.games = Object.fromEntries(Object.entries(locale.games).filter(([id]) => unoIds.has(id)));
+      return { contents: JSON.stringify(locale), loader: "json" };
+    });
+  },
+};
+
 const buildWidget = () =>
   build({
     // Why: the widget is one file that other sites embed, so its modules, games.json and the brand SVGs are bundled into it.
@@ -22,6 +44,7 @@ const buildWidget = () =>
     minify: true,
     target: "es2019",
     loader: { ".svg": "text" },
+    plugins: [widgetGamesPlugin],
     logLevel: "warning",
   });
 

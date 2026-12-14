@@ -7,7 +7,9 @@ import { prepareSvg, wrapTiles } from "../src/embeds/widget/svg.js";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const games = readJson("src/data/games.json");
-const live = games.filter((game) => game.status === "live");
+// Why: the widget lists the games of uno that are live; the games of other developers are never in it.
+const live = games.filter((game) => game.status === "live" && game.maker === "uno");
+const others = games.filter((game) => game.maker !== "uno");
 const readWidgetBundle = () => readFileSync(new URL("../dist/widget.js", import.meta.url), "utf8");
 
 describe("the options of the script tag", () => {
@@ -57,8 +59,9 @@ describe("the model of the widget", () => {
     expect(getCurrentGameId({ game: "", hostname: "example.com" })).toBe("");
   });
 
-  it("has art for every game, so a new game cannot ship a broken card", () => {
+  it("has art for every game of uno that the widget lists, and none for another maker", () => {
     expect(live.map((game) => game.id).filter((id) => !(id in GAME_ID_TO_ART))).toEqual([]);
+    expect(Object.keys(GAME_ID_TO_ART).filter((id) => !live.some((game) => game.id === id))).toEqual([]);
   });
 });
 
@@ -77,14 +80,17 @@ describe("the brand svg", () => {
 });
 
 describe("dist/widget.js", () => {
-  it("links every live game and none that is coming soon", () => {
+  it("links every live game of uno and none of the other makers, not even their name", () => {
     const bundle = readWidgetBundle();
     for (const game of live) {
       expect(bundle).toContain(game.url);
     }
-    for (const game of games.filter((entry) => entry.status === "soon")) {
-      expect(bundle).not.toContain(`"id":"${game.id}","status":"live"`);
+    for (const game of others) {
+      expect(bundle).not.toContain(game.url);
+      expect(bundle).not.toContain(`"id":"${game.id}"`);
     }
+    expect(bundle).not.toMatch(/bestiadle/i);
+    expect(bundle).not.toMatch(/herosplay|hero's play/i);
   });
 
   it("is a single file: no import, no require and no placeholder left", () => {

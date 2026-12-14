@@ -21,23 +21,9 @@ export const FONTS = [
   { family: "uno-figtree", file: "figtree.woff2" },
 ];
 
-// Why: the card colors and art of each game. A test fails when a game of games.json has no entry here (or the reverse).
+// Why: the card colors and art of each game of uno that the widget lists. A test fails when a game of uno that is live has no entry here, or when an entry is for a game of another maker.
 export const GAME_ID_TO_ART = {
   zerod: { color: "#2f6fdd", kind: "fan" },
-  bestiadle: {
-    color: "#143b3e",
-    kind: "image",
-    src: "/img/bestiadle.webp",
-    size: { width: 192, height: 192 },
-    className: "art-bestiadle",
-  },
-  "heros-play": {
-    color: "#3a1f1b",
-    kind: "image",
-    src: "/img/heros-play.webp",
-    size: { width: 544, height: 534 },
-    className: "art-heros",
-  },
   pebo: {
     color: "#0f5d60",
     kind: "image",

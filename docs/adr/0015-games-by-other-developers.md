@@ -15,3 +15,5 @@ The home groups the games of `other` under their own title ("Games by other deve
 ## Consequences
 
 A new game needs a `maker`, and the tests fail without one. The group and its button are chosen from `maker`; the layout that shows the group is a separate change. The hub does not sell those games, and the copy does not say that it does.
+
+The widget (`widget.js`) lists the live games of uno only. The build keeps the games of other makers out of the bundle, so their names, texts and links are not in it. The public script tag and its `data-*` attributes do not change.

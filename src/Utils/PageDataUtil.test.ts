@@ -5,8 +5,14 @@ import { SiteDataUtil } from "./SiteDataUtil";
 const site = SiteDataUtil.SITE;
 
 describe("PageDataUtil.getReadyPages()", () => {
-  it("lists only the home page until the other routes exist", () => {
-    expect(PageDataUtil.getReadyPages().map((page) => page.id)).toEqual(["home"]);
+  it("lists the home page and the text pages, and no page that is still planned", () => {
+    expect(PageDataUtil.getReadyPages().map((page) => page.id)).toEqual([
+      "home",
+      "about",
+      "contact",
+      "privacy",
+      "terms",
+    ]);
   });
 
   it("gives every page of the registry a unique id and a unique path in every language", () => {
@@ -31,7 +37,8 @@ describe("PageDataUtil.getReadyPages()", () => {
 describe("PageDataUtil.getReadyPath()", () => {
   it("gives the path of a ready page in a language, and nothing for a planned page", () => {
     expect(PageDataUtil.getReadyPath("home", "pt-br")).toBe("/pt-br/");
-    expect(PageDataUtil.getReadyPath("about", "en")).toBeUndefined();
+    expect(PageDataUtil.getReadyPath("about", "en")).toBe("/about/");
+    expect(PageDataUtil.getReadyPath("zerod", "en")).toBeUndefined();
   });
 });
 

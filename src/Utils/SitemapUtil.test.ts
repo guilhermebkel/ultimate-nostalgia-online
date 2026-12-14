@@ -5,13 +5,16 @@ import { SiteDataUtil } from "./SiteDataUtil";
 describe("SitemapUtil.build()", () => {
   const xml = SitemapUtil.build(SiteDataUtil.SITE, "2026-11-20");
 
-  it("lists one url per language with its last modified date", () => {
+  it("lists one url per language of every ready page, with its last modified date", () => {
     expect(xml).toContain("<loc>https://uno.guilherr.me/</loc>");
     expect(xml).toContain("<loc>https://uno.guilherr.me/pt-br/</loc>");
-    expect(xml.match(/<lastmod>2026-11-20<\/lastmod>/g)).toHaveLength(2);
+    expect(xml).toContain("<loc>https://uno.guilherr.me/about/</loc>");
+    expect(xml).toContain("<loc>https://uno.guilherr.me/pt-br/sobre/</loc>");
+    expect(xml).not.toContain("<loc>https://uno.guilherr.me/zerod/</loc>");
+    expect(xml.match(/<lastmod>2026-11-20<\/lastmod>/g)).toHaveLength(10);
   });
 
-  it("points every url at every language", () => {
-    expect(xml.match(/hreflang="pt-BR"/g)).toHaveLength(2);
+  it("points every url at every language of its page", () => {
+    expect(xml.match(/hreflang="pt-BR"/g)).toHaveLength(10);
   });
 });

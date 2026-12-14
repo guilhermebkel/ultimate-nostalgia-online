@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { Page, PageText } from "@/Protocols/PageProtocol";
 import type { LocaleKey, Site } from "@/Protocols/SiteProtocol";
+import type { ContentId } from "@/Protocols/ContentProtocol";
+import { ContentUtil } from "@/Utils/ContentUtil";
 import { PageDataUtil } from "@/Utils/PageDataUtil";
 import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 
@@ -11,6 +13,15 @@ type MetadataInput = { site: Site; page: Page; localeKey: LocaleKey; text: PageT
 export class MetadataUtil {
   static buildViewport(): Viewport {
     return { width: "device-width", initialScale: 1, themeColor: THEME_COLOR };
+  }
+
+  static buildContentPage(id: ContentId, localeKey: LocaleKey): Metadata {
+    return MetadataUtil.buildPage({
+      page: PageDataUtil.getPage(id),
+      text: ContentUtil.getText(localeKey, id),
+      site: SiteDataUtil.SITE,
+      localeKey,
+    });
   }
 
   static buildPage({ site, page, localeKey, text }: MetadataInput): Metadata {

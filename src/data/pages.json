@@ -1,39 +1,110 @@
 [
-  { "id": "home", "kind": "home", "status": "ready", "paths": { "en": "/", "pt-br": "/pt-br/" } },
-  { "id": "about", "kind": "text", "status": "planned", "paths": { "en": "/about/", "pt-br": "/pt-br/sobre/" } },
-  { "id": "contact", "kind": "text", "status": "planned", "paths": { "en": "/contact/", "pt-br": "/pt-br/contato/" } },
+  {
+    "id": "home",
+    "kind": "home",
+    "status": "ready",
+    "paths": {
+      "en": "/",
+      "pt-br": "/pt-br/"
+    }
+  },
+  {
+    "id": "about",
+    "kind": "text",
+    "status": "ready",
+    "paths": {
+      "en": "/about/",
+      "pt-br": "/pt-br/sobre/"
+    }
+  },
+  {
+    "id": "contact",
+    "kind": "text",
+    "status": "ready",
+    "paths": {
+      "en": "/contact/",
+      "pt-br": "/pt-br/contato/"
+    }
+  },
   {
     "id": "privacy",
     "kind": "legal",
-    "status": "planned",
-    "paths": { "en": "/privacy/", "pt-br": "/pt-br/privacidade/" }
+    "status": "ready",
+    "paths": {
+      "en": "/privacy/",
+      "pt-br": "/pt-br/privacidade/"
+    }
   },
-  { "id": "terms", "kind": "legal", "status": "planned", "paths": { "en": "/terms/", "pt-br": "/pt-br/termos/" } },
-  { "id": "games", "kind": "games", "status": "planned", "paths": { "en": "/games/", "pt-br": "/pt-br/jogos/" } },
-  { "id": "zerod", "kind": "game", "status": "planned", "paths": { "en": "/zerod/", "pt-br": "/pt-br/zerod/" } },
-  { "id": "pebo", "kind": "game", "status": "planned", "paths": { "en": "/pebo/", "pt-br": "/pt-br/pebo/" } },
+  {
+    "id": "terms",
+    "kind": "legal",
+    "status": "ready",
+    "paths": {
+      "en": "/terms/",
+      "pt-br": "/pt-br/termos/"
+    }
+  },
+  {
+    "id": "games",
+    "kind": "games",
+    "status": "planned",
+    "paths": {
+      "en": "/games/",
+      "pt-br": "/pt-br/jogos/"
+    }
+  },
+  {
+    "id": "zerod",
+    "kind": "game",
+    "status": "planned",
+    "paths": {
+      "en": "/zerod/",
+      "pt-br": "/pt-br/zerod/"
+    }
+  },
+  {
+    "id": "pebo",
+    "kind": "game",
+    "status": "planned",
+    "paths": {
+      "en": "/pebo/",
+      "pt-br": "/pt-br/pebo/"
+    }
+  },
   {
     "id": "articles",
     "kind": "articles",
     "status": "planned",
-    "paths": { "en": "/articles/", "pt-br": "/pt-br/artigos/" }
+    "paths": {
+      "en": "/articles/",
+      "pt-br": "/pt-br/artigos/"
+    }
   },
   {
     "id": "zerod-guide",
     "kind": "article",
     "status": "planned",
-    "paths": { "en": "/articles/zerod-guide/", "pt-br": "/pt-br/artigos/guia-zerod/" }
+    "paths": {
+      "en": "/articles/zerod-guide/",
+      "pt-br": "/pt-br/artigos/guia-zerod/"
+    }
   },
   {
     "id": "3d-foosball",
     "kind": "article",
     "status": "planned",
-    "paths": { "en": "/articles/3d-foosball/", "pt-br": "/pt-br/artigos/pebolim-3d/" }
+    "paths": {
+      "en": "/articles/3d-foosball/",
+      "pt-br": "/pt-br/artigos/pebolim-3d/"
+    }
   },
   {
     "id": "fair-server",
     "kind": "article",
     "status": "planned",
-    "paths": { "en": "/articles/fair-server/", "pt-br": "/pt-br/artigos/servidor-justo/" }
+    "paths": {
+      "en": "/articles/fair-server/",
+      "pt-br": "/pt-br/artigos/servidor-justo/"
+    }
   }
 ]

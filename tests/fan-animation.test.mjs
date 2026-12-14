@@ -33,7 +33,7 @@ describe("the entrance of the headings", () => {
   // Why: the h1 of a page is the LCP element on a phone; a heading that starts at opacity 0 is not painted until its fade starts.
   it("moves the heading in without a fade: the rise keyframes have no opacity", () => {
     const start = css.indexOf("@keyframes rise");
-    const riseBlock = css.slice(start, css.indexOf("@keyframes bob"));
+    const riseBlock = css.slice(start, css.indexOf("\n}", start));
 
     expect(start).toBeGreaterThan(-1);
     expect(riseBlock).not.toMatch(/opacity/u);

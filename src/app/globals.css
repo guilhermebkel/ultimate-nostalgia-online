@@ -49,8 +49,6 @@
   --animate-pop-2: pop 800ms var(--ease-out) 320ms backwards;
   --animate-pop-3: pop 800ms var(--ease-out) 460ms backwards;
   --animate-rise: rise 600ms var(--ease-out) backwards;
-  --animate-bob-slow: bob 4.6s ease-in-out 1.2s infinite;
-  --animate-bob-fast: bob 3.8s ease-in-out 0.6s infinite;
 
   @keyframes pop {
     0% {
@@ -73,15 +71,6 @@
   @keyframes rise {
     from {
       translate: 0 14px;
-    }
-  }
-  @keyframes bob {
-    0%,
-    100% {
-      translate: 0 0;
-    }
-    50% {
-      translate: 0 -9px;
     }
   }
 }

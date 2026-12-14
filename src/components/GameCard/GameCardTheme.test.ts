@@ -19,4 +19,17 @@ describe("GAME_ID_TO_CARD_THEME", () => {
   it("gives the Zerod card no entrance animation", () => {
     expect(GAME_ID_TO_CARD_THEME.zerod.className).not.toContain("animate-pop");
   });
+
+  // Why: the cards of other developers are half a row from the hub breakpoint, so their art stays under the text (its padding is reserved) and no hub: class moves it beside the text.
+  it("keeps the art of an image card under the text at every width", () => {
+    for (const id of ["bestiadle", "heros-play"] as const) {
+      const theme = GAME_ID_TO_CARD_THEME[id];
+      if (theme.art.kind !== "image") {
+        throw new Error(`The card of ${id} has no image art.`);
+      }
+      expect(theme.art.className, id).toContain("bottom-[24px]");
+      expect(theme.art.className, id).not.toMatch(/hub:(top|right|left|bottom-auto|w-)/u);
+      expect(theme.className, id).toContain("hub:min-h-[340px]");
+    }
+  });
 });

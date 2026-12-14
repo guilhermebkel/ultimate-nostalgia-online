@@ -4,6 +4,20 @@ export type PageKind = "home" | "games" | "game" | "article" | "articles" | "leg
 
 export type PageStatus = "ready" | "planned";
 
+export type PageId =
+  | "home"
+  | "games"
+  | "zerod"
+  | "pebo"
+  | "articles"
+  | "zerod-guide"
+  | "3d-foosball"
+  | "fair-server"
+  | "about"
+  | "contact"
+  | "privacy"
+  | "terms";
+
 export type Page = {
   id: string;
   kind: PageKind;

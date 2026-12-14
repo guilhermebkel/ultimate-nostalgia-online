@@ -160,17 +160,40 @@ describe("files are linked from the site root", () => {
   });
 });
 
-describe("the footer feedback links", () => {
-  // Why: a visitor without a GitHub account must still have a way to send feedback.
-  it.each([
-    ["dist/index.html", "Send feedback", "Report an issue"],
-    ["dist/pt-br/index.html", "Enviar feedback", "Reportar um problema"],
-  ])("%s links the feedback page, the issue chooser and the repository", (file, feedback, issue) => {
-    const html = read(file);
-    const link = (href, text) => new RegExp(`href="${href}"[^>]*>${text}</a>`);
-    expect(html).toMatch(link("https://mail.guilherr.me/", feedback));
-    expect(html).toMatch(link("https://github.com/guilhermebkel/ultimate-nostalgia-online/issues/new/choose", issue));
-    expect(html).toMatch(link("https://github.com/guilhermebkel/ultimate-nostalgia-online", "GitHub"));
+describe.each(homeLocales)("the navigation and the footer of $name", ({ locale }) => {
+  const html = read(
+    getPageFile(
+      pages.find((page) => page.kind === "home"),
+      locale.key,
+    ),
+  );
+  // Why: the navigation lists the ready pages among these, in this order; a planned page is not a link yet.
+  const NAV_PAGE_IDS = ["games", "articles", "about", "contact"];
+  const readyNav = NAV_PAGE_IDS.filter((id) => pages.find((page) => page.id === id)?.status === "ready");
+
+  it("links exactly the ready pages of the navigation, and renders no menu when there are none", () => {
+    if (readyNav.length === 0) {
+      expect(html).not.toContain('class="menu-nav"');
+      return;
+    }
+    const nav = /<nav class="menu-nav"[^>]*>([\s\S]*?)<\/nav>/.exec(html)[1];
+    const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    expect(hrefs).toEqual(
+      readyNav
+        .map((id) =>
+          getPageUrl(
+            pages.find((page) => page.id === id),
+            locale.key,
+          ),
+        )
+        .map((url) => url.replace(site.url, "")),
+    );
+  });
+
+  it("links the GitHub repository from the footer, opened in a new tab", () => {
+    expect(html).toMatch(
+      /<a [^>]*href="https:\/\/github\.com\/guilhermebkel\/ultimate-nostalgia-online"[^>]*>GitHub<\/a>/,
+    );
   });
 });
 
@@ -181,8 +204,8 @@ describe("links that leave the page", () => {
     (file) => {
       const anchors = [...read(file).matchAll(/<a\s[^>]*>/g)].map((m) => m[0]);
       const external = anchors.filter((tag) => /href="https?:\/\//.test(tag));
-      // Why: each live card has two external links (the banner and the button), the footer has three; Bestiadle adds two to the six of the other live cards.
-      expect(external.length).toBe(11);
+      // Why: each live card has two external links (the banner and the button) and the footer has one (GitHub): four live cards make eight, plus the footer.
+      expect(external.length).toBe(9);
       for (const tag of external) {
         expect(tag, tag).toContain('target="_blank"');
         expect(tag, tag).toContain('rel="noopener"');

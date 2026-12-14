@@ -7,8 +7,21 @@
   "ogImageAlt": "Logo do uno e a frase Ultimate Nostalgia Online. Jogos que você conhece, reimaginados com multiplayer e mecânicas novas. De graça, para jogar com os amigos no navegador.",
   "skip": "Ir para os jogos",
   "intro": "Jogos que você conhece, reimaginados com multiplayer e mecânicas novas. De graça, para jogar com os amigos no navegador.",
+  "nav": {
+    "label": "Menu principal",
+    "menu": "Menu",
+    "games": "Jogos",
+    "articles": "Artigos",
+    "about": "Sobre",
+    "contact": "Contato"
+  },
+  "footer": {
+    "label": "Links do rodapé",
+    "tagline": "uno é grátis, sem conta, só apelido. 2026",
+    "privacy": "Privacidade",
+    "terms": "Termos"
+  },
   "expansion": ["Ultimate", "Nostalgia", "Online"],
-  "moreGames": "Mais jogos a caminho.",
   "githubLink": "GitHub",
   "feedbackLink": "Enviar feedback",
   "issueLink": "Reportar um problema",

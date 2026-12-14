@@ -7,8 +7,21 @@
   "ogImageAlt": "uno logo and the line Ultimate Nostalgia Online. Games you grew up with, reimagined with multiplayer and new mechanics. Free to play with your friends in the browser.",
   "skip": "Skip to the games",
   "intro": "Games you grew up with, reimagined with multiplayer and new mechanics. Free to play with your friends in the browser.",
+  "nav": {
+    "label": "Main menu",
+    "menu": "Menu",
+    "games": "Games",
+    "articles": "Articles",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "footer": {
+    "label": "Footer links",
+    "tagline": "uno is free, no account, nickname only. 2026",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
   "expansion": ["Ultimate", "Nostalgia", "Online"],
-  "moreGames": "More games on the way.",
   "githubLink": "GitHub",
   "feedbackLink": "Send feedback",
   "issueLink": "Report an issue",

@@ -1,6 +1,6 @@
 import pagesJson from "@/data/pages.json";
 import type { Page } from "@/Protocols/PageProtocol";
-import type { Site } from "@/Protocols/SiteProtocol";
+import type { LocaleKey, Site } from "@/Protocols/SiteProtocol";
 import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 
 export class PageDataUtil {
@@ -9,6 +9,12 @@ export class PageDataUtil {
   static getReadyPages(): Page[] {
     // Why: a "planned" page is written in the registry before its route exists, so sitemap, alternates and llms.txt leave it out.
     return PageDataUtil.PAGES.filter((page) => page.status === "ready");
+  }
+
+  static getReadyPath(id: string, key: LocaleKey): string | undefined {
+    // Why: a link to a page that is only planned would lead nowhere, so the navigation asks for the path only of a ready page.
+    const page = PageDataUtil.getReadyPages().find((entry) => entry.id === id);
+    return page?.paths[key];
   }
 
   static getHomePage(): Page {

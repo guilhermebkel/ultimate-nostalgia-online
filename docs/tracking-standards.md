@@ -13,12 +13,12 @@ The page tells Google Analytics what visitors do with the cards, so the owner ca
 
 ## Markup
 
-| Attribute                                                                                            | Where                                                                        |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `data-track-hover="game_card_hover"`                                                                 | The card of a game (`section` or `article`).                                 |
-| `data-track-param-game-id="<game id>"` and `data-track-param-status` (live/soon)                     | The same card. A parameter set on a container reaches every event inside it. |
-| `data-track-event="game_card_click"` and `data-track-param-placement` (`banner` or `button`)         | The link that covers a live card, and its button.                            |
-| `data-track-event="footer_link_click"` and `data-track-param-link` (`feedback`, `issue` or `github`) | A link of the footer.                                                        |
+| Attribute                                                                                    | Where                                                                        |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `data-track-hover="game_card_hover"`                                                         | The card of a game (`section` or `article`).                                 |
+| `data-track-param-game-id="<game id>"` and `data-track-param-status` (live/soon)             | The same card. A parameter set on a container reaches every event inside it. |
+| `data-track-event="game_card_click"` and `data-track-param-placement` (`banner` or `button`) | The link that covers a live card, and its button.                            |
+| `data-track-event="footer_link_click"` and `data-track-param-link` (`github`)                | The GitHub link of the footer.                                               |
 
 `data-track-param-game-id` becomes the parameter `game_id` (hyphens become underscores).
 
@@ -48,11 +48,11 @@ Less than 500 ms is not sent (the pointer only passed by). Each card sends at mo
 
 ### `footer_link_click`
 
-A click, or a middle click, on a link of the footer.
+A click, or a middle click, on the GitHub link of the footer. The feedback and issue links left the footer with the new layout; the contact page carries them in its own change.
 
-| Parameter | Value                            |
-| --------- | -------------------------------- |
-| `link`    | `feedback`, `issue` or `github`. |
+| Parameter | Value     |
+| --------- | --------- |
+| `link`    | `github`. |
 
 ## In GA4 (not in this repository)
 

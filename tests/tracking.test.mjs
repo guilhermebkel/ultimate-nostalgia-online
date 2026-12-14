@@ -26,11 +26,11 @@ describe("tracking markup", () => {
     expect(clicks).toEqual(["banner", "button", "banner", "button", "banner", "button", "banner", "button"]);
   });
 
-  it.each(pages)("%s marks the three footer links", (file) => {
+  it.each(pages)("%s marks the GitHub footer link", (file) => {
     const links = [...read(file).matchAll(/data-track-event="footer_link_click" data-track-param-link="([^"]+)"/g)].map(
       (match) => match[1],
     );
-    expect(links).toEqual(["feedback", "issue", "github"]);
+    expect(links).toEqual(["github"]);
   });
 
   it.each(pages)("%s names the GitHub footer link by its text, so a reader and the event agree", (file) => {

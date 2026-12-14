@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { waitForFiniteAnimations } from "./settle.mjs";
 import { expect, test } from "./fixtures.mjs";
 import { CRITICAL_FLOW, NEEDS_BROWSER } from "./tags.mjs";
@@ -103,20 +104,32 @@ for (const name of ["zerod", "pebo", "bestiadle", "heros-play"]) {
   });
 }
 
+// Why: the header is the logo on the left and the navigation on the right; the intro is the first thing under it, and the menu button shows below 600 px only when a page of the navigation is ready.
+const NAV_PAGE_IDS = ["games", "articles", "about", "contact"];
+const readyNavCount = JSON.parse(readFileSync(new URL("../src/data/pages.json", import.meta.url), "utf8")).filter(
+  (page) => page.status === "ready" && NAV_PAGE_IDS.includes(page.id),
+).length;
+
 for (const width of [390, 1440]) {
   test(
-    `the logo and the intro are centered under each other at ${width}px`,
+    `the logo is on the left and the intro comes under the header at ${width}px`,
     { tag: NEEDS_BROWSER },
     async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
       const logo = await page.locator("header a svg").first().boundingBox();
-      const intro = await page.locator("header p").boundingBox();
-      const getMiddle = (box) => box.x + box.width / 2;
-      // Why: the logo is an SVG and the intro a block of text, so their boxes can differ by a sub-pixel; the 2 px tolerance tests the layout, not that rounding.
-      expect(Math.abs(getMiddle(logo) - width / 2)).toBeLessThan(2);
-      expect(Math.abs(getMiddle(intro) - width / 2)).toBeLessThan(2);
+      const intro = await page.locator("main h1").boundingBox();
+      expect(logo.x).toBeLessThan(width / 2);
       expect(intro.y).toBeGreaterThan(logo.y + logo.height);
     },
   );
+
+  test(`the navigation shows the ready pages at ${width}px`, { tag: NEEDS_BROWSER }, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await expect(page.locator(".menu-nav a")).toHaveCount(readyNavCount);
+    if (readyNavCount > 0) {
+      await expect(page.locator(".menu-summary")).toBeVisible({ visible: width < 600 });
+    }
+  });
 }

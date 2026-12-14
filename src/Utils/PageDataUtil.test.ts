@@ -28,6 +28,13 @@ describe("PageDataUtil.getReadyPages()", () => {
   });
 });
 
+describe("PageDataUtil.getReadyPath()", () => {
+  it("gives the path of a ready page in a language, and nothing for a planned page", () => {
+    expect(PageDataUtil.getReadyPath("home", "pt-br")).toBe("/pt-br/");
+    expect(PageDataUtil.getReadyPath("about", "en")).toBeUndefined();
+  });
+});
+
 describe("PageDataUtil.getHomePage()", () => {
   // Why: the home path is also in each locale file, because the widget reads it there; this keeps the two from drifting.
   it("keeps the home page at the path of each locale", () => {

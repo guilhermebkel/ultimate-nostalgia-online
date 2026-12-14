@@ -55,7 +55,8 @@ test.describe("Zerod card", () => {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     await waitForFiniteAnimations(page);
-    const button = await page.locator("#zerod a:not([aria-hidden])").boundingBox();
+    // Why: the Zerod card has two links now (Play now and How to play), so the button is found by its name.
+    const button = await page.locator("#zerod").getByRole("link", { name: "Play now" }).boundingBox();
     const fan = await page.locator("#fan").boundingBox();
     expect(button).not.toBeNull();
     expect(fan).not.toBeNull();

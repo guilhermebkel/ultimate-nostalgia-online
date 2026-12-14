@@ -20,4 +20,4 @@ The 404 page is not in the registry: it has no address of its own and it is `noi
 
 ## Consequences
 
-A new page is an entry in `pages.json`, two routes and its texts in both languages; the tests and the structured data follow. The performance and budget scripts still measure only the home; they must read the registry before a page other than the home is `ready` (see `docs/adr/0013-performance-budgets.md`).
+A new page is an entry in `pages.json`, two routes and its texts in both languages; the tests and the structured data follow. The performance and budget scripts read the registry: they measure the home and one ready page of each kind (see `docs/adr/0013-performance-budgets.md` and `docs/adr/0017-performance-pages-by-kind.md`).

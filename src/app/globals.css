@@ -69,9 +69,9 @@
       scale: 1;
     }
   }
+  /* Why: rise moves only, no fade: a heading that starts at opacity 0 is not painted until the fade starts, which delays the LCP of the home and of every page. */
   @keyframes rise {
     from {
-      opacity: 0;
       translate: 0 14px;
     }
   }

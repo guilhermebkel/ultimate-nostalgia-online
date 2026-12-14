@@ -53,7 +53,7 @@ export const HubPage = ({ localeKey }: HubPageProps) => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            JsonLdUtil.buildGraph({ page: PageDataUtil.getHomePage(), localeKey, locale, games, site }),
+            JsonLdUtil.buildGraph({ page: PageDataUtil.getHomePage(), text: locale, localeKey, locale, games, site }),
           ),
         }}
       />

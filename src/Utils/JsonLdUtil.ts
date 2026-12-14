@@ -1,14 +1,14 @@
-import type { Page } from "@/Protocols/PageProtocol";
+import type { Page, PageText } from "@/Protocols/PageProtocol";
 import type { Game, Locale, LocaleKey, Site } from "@/Protocols/SiteProtocol";
 import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 
-type JsonLdInput = { site: Site; page: Page; localeKey: LocaleKey; locale: Locale; games: Game[] };
+type JsonLdInput = { site: Site; page: Page; localeKey: LocaleKey; locale: Locale; text: PageText; games: Game[] };
 
 // Why: only the pages that list the games name them in "about"; the other pages are about their own text.
 const PAGE_KINDS_ABOUT_GAMES = new Set(["home", "games"]);
 
 export class JsonLdUtil {
-  static buildGraph({ site, page, localeKey, locale, games }: JsonLdInput) {
+  static buildGraph({ site, page, localeKey, locale, text, games }: JsonLdInput) {
     const liveGames = games.filter((game) => game.status === "live");
     const pageUrl = SiteDataUtil.getPageUrl(site, page, localeKey);
     const about = PAGE_KINDS_ABOUT_GAMES.has(page.kind)
@@ -39,7 +39,8 @@ export class JsonLdUtil {
           "@type": "WebPage",
           "@id": `${pageUrl}#pagina`,
           url: pageUrl,
-          name: locale.title,
+          name: text.title,
+          description: text.description,
           inLanguage: locale.htmlLang,
           isPartOf: { "@id": `${site.url}/#website` },
           primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}/og.png`, ...SiteDataUtil.SHARE_IMAGE },

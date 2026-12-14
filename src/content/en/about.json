@@ -1,0 +1,337 @@
+{
+  "title": "About uno and Ultimate Nostalgia Online",
+  "description": "Who makes uno, why the site exists, its principles, how its games are built and tested, and how to report a problem or help.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Who makes uno"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "uno is made by guilhermebkel, an independent developer. You can find that work on "
+        },
+        {
+          "type": "external",
+          "href": "https://github.com/guilhermebkel",
+          "text": "GitHub"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Why the site exists"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "uno brings multiplayer and new mechanics to games people already know, free to play in the browser. Two of its games, "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod",
+          "text": "Zerod"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "Pebo"
+        },
+        {
+          "type": "text",
+          "text": ", are made by guilhermebkel. Two others, "
+        },
+        {
+          "type": "external",
+          "href": "https://bestiadle.com/",
+          "text": "Bestiadle"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "external",
+          "href": "https://herosplay.online/",
+          "text": "Hero's Play"
+        },
+        {
+          "type": "text",
+          "text": ", are made by other developers and open on their own sites."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Principles"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Free."
+          },
+          {
+            "type": "text",
+            "text": " The games made by guilhermebkel are free to play."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "No account."
+          },
+          {
+            "type": "text",
+            "text": " There is no login, password or e-mail. A nickname is enough to play."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "The server decides."
+          },
+          {
+            "type": "text",
+            "text": " The browser sends only the moves a player wants to make. The server checks each move against the rules, so a changed browser cannot change the result."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Privacy."
+          },
+          {
+            "type": "text",
+            "text": " Nicknames, chat messages and session secrets are never written to logs. The "
+          },
+          {
+            "type": "page",
+            "pageId": "privacy",
+            "text": "privacy page"
+          },
+          {
+            "type": "text",
+            "text": " describes the data in more detail."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "How the games are built and tested"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "The server has the final say. Each player receives only their own hand. The rules are pure functions, with no clock, no randomness and no input or output of their own. The server passes in the time and the shuffle."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "A test fails if one player's view shows another player's card."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The interface standards include a check of a 12-player table at 390 pixels wide."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "End-to-end tests are capped at 5% of all test cases."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The rules live in the engine, so the simulated matches run on the same code that the server uses for real matches."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Pebo"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "The physics runs at 60 steps per second, with 8 substeps in each step."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The browser predicts only your own rods and their contact with the ball. The other rods are interpolated to the server's time."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The server rewinds up to 16 steps, about 267 milliseconds, so that a kick is applied at the moment you saw it."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Playtests shaped several settings, among them the size of the figures, the length of the 1v1 table and the ball speed."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "What the name means"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The full name is Ultimate Nostalgia Online."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Source code and problems"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The site's code is in the "
+        },
+        {
+          "type": "external",
+          "href": "https://github.com/guilhermebkel/ultimate-nostalgia-online",
+          "text": "ultimate-nostalgia-online repository"
+        },
+        {
+          "type": "text",
+          "text": ". To report a bug or suggest an idea, "
+        },
+        {
+          "type": "external",
+          "href": "https://github.com/guilhermebkel/ultimate-nostalgia-online/issues/new/choose",
+          "text": "open an issue on GitHub"
+        },
+        {
+          "type": "text",
+          "text": ". See the "
+        },
+        {
+          "type": "page",
+          "pageId": "contact",
+          "text": "contact page"
+        },
+        {
+          "type": "text",
+          "text": " for what to include."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "How to help"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Play, and report what confused you or broke, with the game and the device you used."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Suggest ideas for new rules, screens or features as an issue on GitHub."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Invite friends to a room and tell them what you think of it."
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "title": "Contato do uno: bugs, ideias e dados",
+  "description": "Como falar com o uno por e-mail ou pelo GitHub, o que incluir num relato de bug e como pedir a remoção dos seus dados.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Para assuntos gerais, escreva para contato@ultimatenostalgiaonline.com."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Bugs e ideias"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Relate bugs e sugira ideias pelas issues do GitHub. "
+        },
+        {
+          "type": "external",
+          "href": "https://github.com/guilhermebkel/ultimate-nostalgia-online/issues/new/choose",
+          "text": "Abra uma nova issue"
+        },
+        {
+          "type": "text",
+          "text": " e escolha a opção que mais combina com a sua mensagem. Coloque um problema ou uma ideia em cada issue, para que cada uma possa ser acompanhada separadamente."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O que incluir num relato de bug"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "O jogo."
+          },
+          {
+            "type": "text",
+            "text": " Zerod, Pebo ou outro jogo do uno onde o problema aconteceu."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "O aparelho."
+          },
+          {
+            "type": "text",
+            "text": " Celular ou computador, e o modelo, se for celular."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "O navegador."
+          },
+          {
+            "type": "text",
+            "text": " Nome e versão, se você souber."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "O que aconteceu."
+          },
+          {
+            "type": "text",
+            "text": " O que você fez, o que esperava e o que aconteceu no lugar. Diga quando o problema apareceu, por exemplo no começo de uma partida ou depois de reconectar."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Não inclua dados pessoais de outras pessoas, como as mensagens delas no chat."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Ideias"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Ideias também são bem-vindas. Descreva o jogo que você imagina, a parte que gostaria de mudar e por que isso ajudaria quem joga na sala."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Remover seus dados"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Para pedir a remoção dos seus dados, leia a página de "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "privacidade"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    }
+  ]
+}

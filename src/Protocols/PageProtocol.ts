@@ -19,7 +19,7 @@ export type PageId =
   | "terms";
 
 export type Page = {
-  id: string;
+  id: PageId;
   kind: PageKind;
   status: PageStatus;
   paths: { [Key in LocaleKey]: string };

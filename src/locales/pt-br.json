@@ -6,6 +6,8 @@
   "description": "uno (Ultimate Nostalgia Online): jogos que você conhece, reimaginados com multiplayer e mecânicas novas. De graça, para jogar com os amigos no navegador.",
   "ogImageAlt": "Logo do uno e a frase Ultimate Nostalgia Online. Jogos que você conhece, reimaginados com multiplayer e mecânicas novas. De graça, para jogar com os amigos no navegador.",
   "skip": "Ir para os jogos",
+  "skipContent": "Ir para o conteúdo",
+  "updated": "Atualizado em",
   "intro": "Jogos que você conhece, reimaginados com multiplayer e mecânicas novas. De graça, para jogar com os amigos no navegador.",
   "nav": {
     "label": "Menu principal",

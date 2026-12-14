@@ -6,6 +6,8 @@
   "description": "uno (Ultimate Nostalgia Online): games you grew up with, reimagined with multiplayer and new mechanics. Free to play with your friends in the browser.",
   "ogImageAlt": "uno logo and the line Ultimate Nostalgia Online. Games you grew up with, reimagined with multiplayer and new mechanics. Free to play with your friends in the browser.",
   "skip": "Skip to the games",
+  "skipContent": "Skip to the content",
+  "updated": "Last updated",
   "intro": "Games you grew up with, reimagined with multiplayer and new mechanics. Free to play with your friends in the browser.",
   "nav": {
     "label": "Main menu",

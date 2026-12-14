@@ -19,6 +19,7 @@ describe("JsonLdUtil.buildGraph()", () => {
       page: home,
       localeKey: "en",
       games: [GameBuilder.buildLive(), GameBuilder.buildSoon()],
+      text: locale,
       locale,
       site,
     });
@@ -28,7 +29,14 @@ describe("JsonLdUtil.buildGraph()", () => {
 
   it("does not double the slash of a game url that ends with one", () => {
     const games = [GameBuilder.buildLive({ id: "heros-play", url: "https://herosplay.online/" })];
-    const { "@graph": graph } = JsonLdUtil.buildGraph({ page: home, localeKey: "en", locale, games, site });
+    const { "@graph": graph } = JsonLdUtil.buildGraph({
+      page: home,
+      localeKey: "en",
+      text: locale,
+      games,
+      locale,
+      site,
+    });
     const app = graph.find((node) => node["@type"] === "WebApplication");
     expect(app?.["@id"]).toBe("https://herosplay.online/#app");
   });
@@ -44,6 +52,7 @@ describe("JsonLdUtil.buildGraph()", () => {
     const { "@graph": aboutGraph } = JsonLdUtil.buildGraph({
       page: about,
       localeKey: "pt-br",
+      text: locale,
       locale,
       games,
       site,
@@ -52,7 +61,14 @@ describe("JsonLdUtil.buildGraph()", () => {
     expect(aboutPage.url).toBe("https://uno.guilherr.me/pt-br/sobre/");
     expect(aboutPage.about).toBeUndefined();
 
-    const { "@graph": homeGraph } = JsonLdUtil.buildGraph({ page: home, localeKey: "en", locale, games, site });
+    const { "@graph": homeGraph } = JsonLdUtil.buildGraph({
+      page: home,
+      localeKey: "en",
+      text: locale,
+      games,
+      locale,
+      site,
+    });
     expect(findWebPage(homeGraph).about).toEqual([{ "@id": "https://zerod.example/#app" }]);
   });
 });

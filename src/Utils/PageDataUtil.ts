@@ -1,5 +1,5 @@
 import pagesJson from "@/data/pages.json";
-import type { Page } from "@/Protocols/PageProtocol";
+import type { Page, PageId } from "@/Protocols/PageProtocol";
 import type { LocaleKey, Site } from "@/Protocols/SiteProtocol";
 import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 
@@ -15,6 +15,14 @@ export class PageDataUtil {
     // Why: a link to a page that is only planned would lead nowhere, so the navigation asks for the path only of a ready page.
     const page = PageDataUtil.getReadyPages().find((entry) => entry.id === id);
     return page?.paths[key];
+  }
+
+  static getPage(id: PageId): Page {
+    const page = PageDataUtil.PAGES.find((entry) => entry.id === id);
+    if (page === undefined) {
+      throw new Error(`pages.json has no page "${id}".`);
+    }
+    return page;
   }
 
   static getHomePage(): Page {

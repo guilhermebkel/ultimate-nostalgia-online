@@ -1,0 +1,151 @@
+{
+  "title": "Contact uno: bugs, ideas and data requests",
+  "description": "How to reach uno by e-mail or GitHub, what to include in a bug report, and how to ask for your data to be removed.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "For general questions, write to contato@ultimatenostalgiaonline.com."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Bugs and ideas"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Report bugs and suggest ideas through GitHub issues. "
+        },
+        {
+          "type": "external",
+          "href": "https://github.com/guilhermebkel/ultimate-nostalgia-online/issues/new/choose",
+          "text": "Open a new issue"
+        },
+        {
+          "type": "text",
+          "text": " and pick the option that fits your message. Keep one problem or one idea in each issue, so each one can be followed on its own."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "What to include in a bug report"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "The game."
+          },
+          {
+            "type": "text",
+            "text": " Zerod, Pebo, or the other game where the problem happened."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "The device."
+          },
+          {
+            "type": "text",
+            "text": " A phone or a computer, and the model if it is a phone."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "The browser."
+          },
+          {
+            "type": "text",
+            "text": " Its name and version, if you know them."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "What happened."
+          },
+          {
+            "type": "text",
+            "text": " What you did, what you expected, and what happened instead. Say when it happened, for example at the start of a match or after a reconnect."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Do not include personal details of other people, such as their chat messages."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Ideas"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Ideas are welcome too. Describe the game you have in mind, the part you would like to change, and why it would help the players in the room."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Removing your data"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "To ask for your data to be removed, read the "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "privacy page"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    }
+  ]
+}

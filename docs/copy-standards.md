@@ -1,6 +1,6 @@
 # Copy standards
 
-Text the visitor reads lives in `src/locales/<locale>.json`, in English and pt-BR, and is never written in the template.
+Text the visitor reads lives in `src/locales/<locale>.json`, in English and pt-BR, and is never written in the template. The one exception is the long text of a text page (about, contact, privacy, terms): it lives in `src/content/<locale>/<page id>.json` as typed blocks (ADR 0016), with the same rules of language and voice below, and both languages keep the same blocks.
 
 - Plain, friendly, short. One idea per sentence. No hype words ("amazing", "revolutionary").
 - Say what the game is and how to start: "A card game for up to 12 friends. Open a room, send the code and play in the browser."

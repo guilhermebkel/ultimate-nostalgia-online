@@ -1,0 +1,276 @@
+{
+  "title": "Termos de uso do uno",
+  "description": "Termos de uso dos jogos grátis do uno no navegador: jogo limpo, regras para salas e chat, decisões do servidor, responsabilidade e lei aplicável.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Usando o uno"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Estes termos valem para o uno, o site de jogos grátis que você joga no navegador. Isso inclui a página inicial, o "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod",
+          "text": "Zerod"
+        },
+        {
+          "type": "text",
+          "text": " e o "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "Pebo"
+        },
+        {
+          "type": "text",
+          "text": ". Ao jogar, você aceita estes termos. Se não aceitar, não use os jogos."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Você pode jogar no uno de graça e sem conta. Você joga com um apelido. Veja como tratamos seus dados na nossa "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "política de privacidade"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Você pode usar o uno para jogar, para compartilhar links das páginas e para citar trechos curtos dos textos. Não pode copiar os jogos, fazer engenharia reversa dos servidores nem vender acesso aos jogos."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Conduta nas salas"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "As salas e os chats são compartilhados com outras pessoas. Ao jogar, você concorda com o seguinte."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Escolha um apelido que não seja ofensivo e que não se passe por outra pessoa. No Zerod, o apelido pode ter até 16 caracteres. No Pebo, até 14."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Use o chat só para mensagens respeitosas. O chat do Zerod aceita só texto, e cada mensagem pode ter até 140 caracteres."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Não envie mensagens ofensivas, assédio, conteúdo ilegal ou conteúdo impróprio para um jogo público."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Não envie rajadas automáticas de comandos aos nossos servidores. O Zerod aceita até 10 comandos numa janela de um segundo, e devolve o erro \"Too many actions in a row\" quando esse limite é ultrapassado."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Não tente quebrar os jogos, atrapalhar outros jogadores nem contornar as regras. O texto da Carta de Regra precisa descrever uma regra do jogo, e não pode ser usado para enviar conteúdo ofensivo."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O servidor decide"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O servidor do jogo decide todas as regras da partida. Seu navegador envia os movimentos que você quer fazer, e o servidor verifica cada um e decide o que acontece. Um navegador alterado não muda o resultado de uma partida."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Disponibilidade"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O uno é oferecido sem garantia de que estará sempre disponível. O Zerod mantém as salas só na memória do servidor. Se o servidor reiniciar, as salas e as partidas em andamento se perdem. O Pebo também guarda as partidas em memória, e uma sala pode voltar ao lobby quando o armazenamento dela é removido no meio de uma partida. Podemos alterar, pausar ou retirar um jogo a qualquer momento."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Propriedade intelectual"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Os jogos, textos, desenhos, logotipo e código do uno pertencem ao uno ou ao seu desenvolvedor, e são protegidos por lei. O nome e o logotipo do uno não podem ser usados por terceiros para sugerir que apoiam ou que operam outras páginas."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Alguns jogos abrem a partir da página inicial do uno, mas rodam em outros endereços. Esses jogos pertencem aos seus próprios desenvolvedores, e os termos e as políticas de privacidade deles valem nesses sites."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Limitação de responsabilidade"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Na medida em que a lei permite, o uno é oferecido no estado em que está. Não respondemos por prejuízos causados por interrupções, por salas ou partidas perdidas, ou pelo comportamento de outros jogadores. Nada nestes termos retira direitos que a lei não nos permite retirar, incluindo os direitos que você tem como consumidor pelo Código de Defesa do Consumidor."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Remoção e bloqueio"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Se você descumprir estes termos, podemos remover mensagens, apelidos ou salas, e podemos bloquear a pessoa por trás deles. Para relatar um problema, escreva para contato@ultimatenostalgiaonline.com e descreva o que aconteceu, incluindo o código da sala, se você souber."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Mudanças nestes termos"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Podemos alterar estes termos. Quando isso acontecer, atualizamos a data no topo desta página. Se você continuar jogando depois de uma mudança, aceita os termos atualizados."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Lei aplicável"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Estes termos são regidos pelas leis do Brasil."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Contato"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Para qualquer dúvida sobre estes termos, escreva para contato@ultimatenostalgiaonline.com."
+        }
+      ]
+    }
+  ]
+}

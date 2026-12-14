@@ -24,7 +24,7 @@ export const HubPage = ({ localeKey }: HubPageProps) => {
       <div className="grain" aria-hidden="true" />
       <SiteHeader site={site} locale={locale} localeKey={localeKey} currentPageId="home" />
       <main id="games" className="relative z-[2] mx-auto w-full max-w-content flex-1 px-gutter pt-4 pb-6">
-        <h1 className="max-w-[34ch] font-display text-[clamp(1.3rem,.9rem+1.2vw,2.1rem)] leading-[1.12] font-semibold tracking-[-.02em] text-brand-navy motion-safe:animate-rise">
+        <h1 className="mx-auto max-w-[34ch] text-center font-display text-[clamp(1.3rem,.9rem+1.2vw,2.1rem)] leading-[1.12] font-semibold tracking-[-.02em] text-balance text-brand-navy motion-safe:animate-rise">
           {locale.intro}
         </h1>
         <div className="mt-9 grid grid-cols-1 gap-5 hub:grid-cols-2">

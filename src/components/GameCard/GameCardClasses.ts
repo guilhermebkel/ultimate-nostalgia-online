@@ -7,9 +7,9 @@ const BUTTON =
 // Why: the arrow slide on hover is the `.cta svg` rule in globals.css, so the class has to stay on the button.
 export const BUTTON_LIVE = `${BUTTON} h-14 bg-white px-[26px] text-[1.15rem] text-ink hover:-translate-y-0.5 hover:bg-[#ffe27a] active:translate-y-px max-[420px]:w-full max-[420px]:justify-center cta`;
 
-// Why: the how-to link is text, but its box is 44 px tall so a finger can reach it; it is underlined as in the prototype.
+// Why: the how-to link is text, but its box is 44 px tall so a finger can reach it; it keeps its width (shrink-0), so at 320 px it wraps to its own line below the full-width button and never squeezes.
 export const LINK_TEXT_LIVE =
-  "inline-flex min-h-11 items-center font-semibold text-white underline decoration-2 underline-offset-4";
+  "inline-flex min-h-11 shrink-0 items-center font-semibold text-white underline decoration-2 underline-offset-4";
 
 export const SOON_CARD =
   "group col-span-full flex min-h-[220px] flex-col justify-end pt-[50px] pr-[clamp(20px,2.2vw,32px)] pb-[clamp(16px,1.8vw,26px)] pl-[clamp(20px,2.2vw,32px)] text-white hub:min-h-[240px] [&>.status]:absolute [&>.status]:top-[clamp(16px,1.8vw,24px)] [&>.status]:left-[clamp(20px,2.2vw,32px)] overflow-visible";

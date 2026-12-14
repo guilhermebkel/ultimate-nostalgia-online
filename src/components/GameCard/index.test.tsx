@@ -54,6 +54,14 @@ describe("GameCard", () => {
     );
   });
 
+  // Why: the wrap at 320 px is a class rule, not a measurement: the row wraps, the button is full width under 420 px, the link keeps its width and its 44 px box.
+  it("wraps the how-to link on its own line at 320 px, with a 12 px gap and no squeeze", () => {
+    const html = render(GameBuilder.buildLive());
+    expect(html).toMatch(/class="[^"]*flex-wrap[^"]*gap-y-3[^"]*"/);
+    expect(html).toMatch(/class="[^"]*max-\[420px\]:w-full[^"]*cta"/);
+    expect(html).toMatch(/class="[^"]*min-h-11[^"]*shrink-0[^"]*"[^>]*>How to play/);
+  });
+
   it("gives a game of another developer no how-to link, since it has no page of uno", () => {
     expect(render(GameBuilder.buildLive({ id: "bestiadle", maker: "other" }))).not.toContain("How to play");
   });

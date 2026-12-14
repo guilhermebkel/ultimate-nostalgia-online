@@ -73,8 +73,18 @@ describe("locales", () => {
   // Why: the cards of the home show the texts of the approved prototype; a change to them is a change to the design, so the test names them.
   it("show the approved card texts of Zerod and Pebo in both locales", () => {
     const approved = {
-      en: { zerod: "A free card game for up to 12 friends.", pebo: "Online 3D foosball. Up to 8 friends." },
-      "pt-br": { zerod: "Um jogo de cartas grátis para até 12 amigos.", pebo: "Pebolim 3D online. Até 8 amigos." },
+      en: {
+        zerod: "A free card game for up to 12 friends.",
+        pebo: "Online 3D foosball. Up to 8 friends.",
+        bestiadle: "A free daily guessing game about animals.",
+        "heros-play": "A rock rhythm game in the browser.",
+      },
+      "pt-br": {
+        zerod: "Um jogo de cartas grátis para até 12 amigos.",
+        pebo: "Pebolim 3D online. Até 8 amigos.",
+        bestiadle: "Um jogo diário e grátis de adivinhação sobre animais.",
+        "heros-play": "Um jogo de ritmo de rock no navegador.",
+      },
     };
     for (const [key, texts] of Object.entries(approved)) {
       for (const [id, text] of Object.entries(texts)) {

@@ -14,6 +14,6 @@ export const SOON_COPY = "relative z-[4] text-white grayscale-[.9] brightness-[.
 
 export const SOON_BODY = "mt-1.5 max-w-[30ch] text-[.9rem] leading-[1.4] font-medium";
 
-export const LIVE_TITLE_BASE = "relative z-[2] font-display leading-[.92] font-bold tracking-[-.03em]";
+export const LIVE_TITLE_BASE = "relative z-[2] font-display leading-[.92] font-bold tracking-[-.03em] break-normal";
 
 export const LIVE_TEXT = "relative z-[2] max-w-[40ch] text-[clamp(1rem,.9rem+.4vw,1.1875rem)] font-medium";

@@ -41,6 +41,10 @@ describe("GameCard", () => {
     expect(render(GameBuilder.buildLive())).toMatch(/<h2 [^>]*>Zerod<\/h2>/);
   });
 
+  it("gives a game of another developer the button of its own site", () => {
+    expect(render(GameBuilder.buildLive({ id: "bestiadle", maker: "other" }))).toContain(english.cta.other);
+  });
+
   it("gives a soon game no link at all", () => {
     const html = renderSoon(english.games.pebo);
     expect(html).not.toContain("<a ");

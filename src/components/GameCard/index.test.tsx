@@ -5,10 +5,23 @@ import { describe, expect, it } from "vitest";
 import { GameBuilder } from "@/Builders/GameBuilder";
 import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 import { GameCard } from "./index";
+import type { SoonCardTheme } from "./GameCardTheme";
+import { SoonGameCard } from "./SoonGameCard";
 
 const english = SiteDataUtil.getLocale("en");
 const render = (game: Parameters<typeof GameCard>[0]["game"], locale = english) =>
   renderToStaticMarkup(<GameCard game={game} locale={locale} />);
+
+// Why: no game of games.json is soon now, so the soon card is rendered from its own theme and text.
+const SOON_THEME: SoonCardTheme = {
+  status: "soon",
+  tilt: 10,
+  className: "",
+  title: { className: "" },
+  art: { kind: "fan" },
+};
+const renderSoon = (text: { name: string; text: string }) =>
+  renderToStaticMarkup(<SoonGameCard game={GameBuilder.buildSoon()} theme={SOON_THEME} locale={english} text={text} />);
 
 describe("GameCard", () => {
   it("links a live game twice: the button and the banner that covers the card", () => {
@@ -24,18 +37,14 @@ describe("GameCard", () => {
   });
 
   it("gives a soon game no link at all", () => {
-    const html = render(GameBuilder.buildSoon());
+    const html = renderSoon(english.games.pebo);
     expect(html).not.toContain("<a ");
     expect(html).toContain('data-track-param-status="soon"');
     expect(html).toContain(english.status.soon);
   });
 
   it("escapes the texts that come from the locale files", () => {
-    const locale = {
-      ...english,
-      games: { ...english.games, "ogro-party": { name: "<b>x</b>", text: "a & b", short: "a & b" } },
-    };
-    const html = render(GameBuilder.buildSoon(), locale);
+    const html = renderSoon({ name: "<b>x</b>", text: "a & b" });
     expect(html).not.toContain("<b>x</b>");
     expect(html).toContain("&lt;b&gt;x&lt;/b&gt;");
     expect(html).toContain("a &amp; b");

@@ -6,6 +6,7 @@ export class GameBuilder {
   }
 
   static buildSoon(overrides: Partial<Game> = {}): Game {
-    return { id: "ogro-party", status: "soon", ...overrides };
+    // Why: no game is soon now; the test game takes a real id, since GameId lists only the games with a card, and the status rule stays tested.
+    return { id: "pebo", status: "soon", ...overrides };
   }
 }

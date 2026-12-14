@@ -1,9 +1,7 @@
 import type { GameId } from "@/Protocols/SiteProtocol";
 
 export type CardArt =
-  | { kind: "fan" }
-  | { kind: "image"; src: string; width: number; height: number; className: string }
-  | { kind: "ogre"; className: string };
+  { kind: "fan" } | { kind: "image"; src: string; width: number; height: number; className: string };
 
 type CardBase = {
   tilt: number;
@@ -92,17 +90,6 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
       height: 514,
       className:
         "absolute left-1/2 bottom-[4%] z-[3] h-(--ph) w-auto -translate-x-1/2 origin-bottom rotate-[calc(4deg+var(--tilt,0)*1deg)] [filter:drop-shadow(0_14px_16px_rgb(0_0_0/.3))] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[6%] hub:bottom-auto hub:left-auto hub:h-[84%] hub:translate-x-0 hub:-translate-y-1/2",
-    },
-  },
-  "ogro-party": {
-    status: "soon",
-    tilt: 10,
-    className: "bg-ogro motion-safe:animate-pop-3",
-    title: { className: "text-[clamp(2.2rem,.8rem+2.6vw,3.6rem)]" },
-    art: {
-      kind: "ogre",
-      className:
-        "absolute right-0 bottom-[5%] z-[3] w-[108px] rotate-[calc(6deg+var(--tilt,0)*1deg)] [filter:drop-shadow(0_14px_16px_rgb(0_0_0/.3))_grayscale(.9)_brightness(.97)] transition-[rotate,scale] duration-[400ms] ease-out group-hover:scale-[1.05] hub:right-[4%] hub:bottom-[3%] hub:w-[clamp(150px,15vw,230px)] motion-safe:animate-bob-fast",
     },
   },
 };

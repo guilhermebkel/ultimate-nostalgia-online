@@ -16,7 +16,6 @@ describe("tracking markup", () => {
       ["pebo", "live"],
       ["bestiadle", "live"],
       ["heros-play", "live"],
-      ["ogro-party", "soon"],
     ]);
   });
 
@@ -38,7 +37,7 @@ describe("tracking markup", () => {
     expect(read(file)).toMatch(/data-track-param-link="github">GitHub<\/a>/);
   });
 
-  it.each(pages)("%s gives each live card a banner and a button, and the soon card no link", (file) => {
+  it.each(pages)("%s gives each live card a banner and a button", (file) => {
     const html = read(file);
     const getPlacements = (gameId) =>
       [...getCard(html, gameId).matchAll(/<a [^>]*data-track-param-placement="([a-z]+)"/g)].map((match) => match[1]);
@@ -46,7 +45,6 @@ describe("tracking markup", () => {
     expect(getPlacements("pebo")).toEqual(["banner", "button"]);
     expect(getPlacements("bestiadle")).toEqual(["banner", "button"]);
     expect(getPlacements("heros-play")).toEqual(["banner", "button"]);
-    expect(getCard(html, "ogro-party").match(/<a /g)).toBeNull();
   });
 
   it.each(pages)("%s hides the banner from screen readers and leaves the button for them", (file) => {

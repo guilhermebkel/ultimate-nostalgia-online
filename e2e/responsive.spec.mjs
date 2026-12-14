@@ -86,7 +86,7 @@ test("the whole Zerod banner opens the game in a new tab", { tag: CRITICAL_FLOW 
   expect(popup.url()).toContain("zerod.guilherr.me");
 });
 
-for (const name of ["zerod", "pebo", "bestiadle", "heros-play", "ogro-party"]) {
+for (const name of ["zerod", "pebo", "bestiadle", "heros-play"]) {
   test(`the art of the ${name} card follows the pointer`, { tag: NEEDS_BROWSER }, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");

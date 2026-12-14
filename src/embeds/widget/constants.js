@@ -45,5 +45,4 @@ export const GAME_ID_TO_ART = {
     size: { width: 217, height: 514 },
     className: "art-pebo",
   },
-  "ogro-party": { color: "#6f7264", kind: "none" },
 };

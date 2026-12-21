@@ -20,3 +20,5 @@ The games live on their own hosts (zerod, pebo, and the next ones). The owner wa
 - The URL `/widget.js` is public API: a renamed `data-*` attribute breaks the games that use it, so a change keeps the old name working.
 - GitHub Pages serves the file with `access-control-allow-origin: *`, which the fonts need when the host game loads them. It also caches for ten minutes, so a fix reaches the games within that time.
 - `widget.js` is built, not committed (`.gitignore`), like the copied scripts.
+
+Amended by [0015](0015-games-by-other-developers.md): the panel lists the games of uno only, and a game of another maker is cut from the bundle.

@@ -1,0 +1,436 @@
+{
+  "title": "Pebo guide: how the 3D foosball table works",
+  "description": "How the rods, moves and kicks of Pebo work for up to 8 friends, and why the server decides each goal.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Foosball looks simple until you try to control a row of figures with a rod. A small move of the rod changes where the ball goes, and a fast shot can cross the table in a moment. Pebo puts this table in 3D inside your browser, so friends can play together from different places. If you want the rules first, read the "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "Pebo page"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The table and its rods"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Each team has four rods. Counting from its own goal toward the other goal, they are the goalkeeper rod, the defense rod, the midfield rod and the attack rod. The goalkeeper rod carries one figure, the defense rod carries two, the midfield rod carries three and the attack rod carries three. When both teams have two or four players, eight rods are in play on the table."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A 1 against 1 match uses a shorter table. It has four rods in total and no goalkeeper, and those rods carry three, two, two and three figures. Learn the layout before your first match. Most of the skill in Pebo comes from knowing where each rod is and what it can reach."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Teams of 1, 2 or 4 players"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Teams always have the same size. You can play 1 against 1, 2 against 2 or 4 against 4, and the host sets the size in the lobby. The rods are shared among the players of each team in a fixed way:"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "With one player per team, that player controls two rods."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "With two players per team, each player controls two rods."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "With four players per team, each player controls one rod."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "No player controls more than two rods. The split is set when the match starts and stays the same until the match ends, so you always know which rods are yours."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Seats fill from the attack toward the goal, and both teams use the same order. The attack seats are therefore filled first, on both sides. Before the match starts, you can switch to the other team from the lobby, but only if that team has room."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Moving, selecting and turning the rods"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "How you move depends on your device. On a computer, the mouse moves the rods you have selected, and all selected rods move together. Hold key 1 or key 2 to select one of your rods. Key 1 is the rod closest to the goal. The arrow keys do not move the rods on their own."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "On a phone, play in landscape. When the phone is held upright, the game asks you to turn it and sends no moves. In landscape, drag a rod up or down to move it."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A rod cannot jump across the table. The server limits how fast a rod can move, to 24 units per second, and it checks the course of every rod before it accepts a move. An input can never teleport a rod."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Turning is called the full roll. After a kick charged to its maximum, press the right mouse button, or tap \"Kick again\" on a phone, and the rod spins five full turns. The roll is only available after a kick charged to its maximum, so plan the kick before you start the spin."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Kicking, goals and the end of a match"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "To kick on a computer, hold the left mouse button to charge the kick, then let go. On a phone, hold the Kick button and let go. The kick gets stronger as the charge builds, and a full kick sends the ball at 12 units per second."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Each player also has a Super Charge meter, which goes from 0 to 1. Kicks and blocks fill it. When the meter is full, the next strong kick becomes a super kick, with a minimum strength of 0.85. A super kick travels at 19 units per second, which is faster than the ball's usual top speed of 14 units per second."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A goal counts when the whole ball is inside the mouth of the goal. The server counts the goal, updates the score and sends the event to every player. After each goal, the rods go back to the center."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A match ends when a team reaches the number of goals set for it, which can be 3, 5 or 7. If the match has a time limit of 3 or 5 minutes, the team in front wins when the time runs out. If the score is tied at that moment, a golden goal period of 60 seconds starts, and the next goal wins it. A tie that is still standing at the end of the golden goal is a draw. A match can also have no time limit, in which case only the goal target decides the winner."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Physics at 60 steps per second"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The simulation runs 60 steps per second, and each step is split into eight substeps. Each step is worked out in small pieces, which keeps fast contacts precise. The physics code does not read the clock. The server counts the steps itself, and the same steps drive the whole table."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The server sends a snapshot every two steps, which means the code sends 30 snapshots per second. The speed limits set how the table feels to play:"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "A rod moves at up to 24 units per second."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "A full kick sends the ball at 12 units per second."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The ball's top speed is 14 units per second."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "A super kick reaches 19 units per second."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "These numbers come from the same code that runs the match, so the speeds you see on the table are the speeds the server allows."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Why the server decides the play"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The server decides the physics, the goals, the score, the match events, the speed limit and the course of each rod. It also checks who owns each rod. Your browser sends what you want to do, and the server answers with what really happened."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Your browser does one extra thing, and only for your own rods. It predicts your own rods and their contact with the ball, at the same time as the ball you see on your screen. The other rods are interpolated at the server's time, so they move smoothly even though updates arrive in steps."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Delay is the reason for lag compensation. The server can rewind up to 16 steps, about 267 milliseconds, so it applies your input at the step you saw on your screen. A kick that hit the ball on your screen is judged against the moment you saw it, not against a later moment."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Because only the server counts goals and the score, a browser cannot change them. The browser predicts, and the server decides."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Positioning, defense and playing as a team"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Position early. A rod needs time to cross the table at 24 units per second, so start moving before the ball reaches your side, not after it is already in front of your goal."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Use your defense rods to block shots near your goal. Blocks fill your Super Charge meter, so a solid defense also helps your attack. Save the super kick for a moment that matters. It needs the meter full, and it travels faster than the ball's usual top speed."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "After a goal, the rods go back to the center. Use that pause to set your rods for the next play, because the ball starts from the middle again."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Playing as a team takes a little planning:"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Agree on who takes which rods before the match starts. The split is fixed once the match begins, so a change in the middle of the game is not possible."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "With four players, each person has one rod. Keep your focus on your own rod and watch how the ball moves toward your teammates' rods."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Pebo has no chat, so agree on your plan before the match, not during it."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Use the lobby to balance the teams. A player can switch teams before the match, as long as the other team has room."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Choose \"Play again\" after a good match. It keeps the same players and the same split of rods, so a team that works well together can play with the same arrangement."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Where to go next"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Eight rods are in play in a 2 against 2 or 4 against 4 match, each player controls a fixed split of rods, and a match ends by goals or by time with a clear golden goal rule. The server decides every goal, so your skill is what separates the teams. To try the table, open the "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "Pebo page"
+        },
+        {
+          "type": "text",
+          "text": ". To see the reasons behind the server rules, read "
+        },
+        {
+          "type": "page",
+          "pageId": "fair-server",
+          "text": "why the server decides the play"
+        },
+        {
+          "type": "text",
+          "text": ". For what the game stores and what it does not, see the "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "privacy page"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    }
+  ]
+}

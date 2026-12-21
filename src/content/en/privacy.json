@@ -1,0 +1,607 @@
+{
+  "title": "Privacy policy for uno",
+  "description": "How uno handles your data: no accounts, only a nickname, what the game servers keep, usage measurement, ads, cookies and your rights.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Who we are and how to contact us"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "uno (Ultimate Nostalgia Online) is a site of free games that you play in your browser. Its hub page links to the games: the card game "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod",
+          "text": "Zerod"
+        },
+        {
+          "type": "text",
+          "text": " and the 3D foosball game "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "Pebo"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The person who runs uno is responsible for the data described in this policy. For any question about it, or to use your rights, write to help@ultimatenostalgiaonline.com. You can also read our "
+        },
+        {
+          "type": "page",
+          "pageId": "terms",
+          "text": "terms of use"
+        },
+        {
+          "type": "text",
+          "text": " and the "
+        },
+        {
+          "type": "page",
+          "pageId": "contact",
+          "text": "contact page"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "What we collect, and what we do not collect"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "uno has no accounts. You do not log in, you do not create a password, and you do not give an e-mail address. The only thing you type to play is a nickname. We do not ask for your name."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "You choose the nickname yourself, within a size limit. In Zerod a nickname can have up to 16 characters. In Pebo it can have up to 14. Pick a nickname that does not reveal personal details, such as your full name or your address."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Data kept by the Zerod server"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The Zerod game server keeps only the items listed here."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Rooms, players, hands, the draw pile and the chat are kept only in the server's memory. Zerod does not use a database. When the server restarts, this data is lost."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The chat of each room keeps its last 50 messages. The messages go away with the room. Each message can have up to 140 characters."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "For your session, the server keeps only a hash (a scrambled form) of the session secret. The secret itself stays in your browser."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "A room expires when nobody is online in it."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "When you write a rule card, its rule text is sent to an AI model. The section on voice and rule cards below explains this."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Data kept by the Pebo server"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "The room (its members, its settings, its host and its phase) and a hash of its session secret are kept in the room's storage on Cloudflare, until the room is empty."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "A match in progress is kept only in memory. If the room's storage is removed in the middle of a match, the room goes back to the lobby with a notice."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The server also keeps a step-by-step record of each match in memory."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Data kept in your browser"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Your browser keeps some information, so that you do not have to enter it again every time."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "In Zerod, your nickname, your session secret and your language are kept under the names zerod.nickname, zerod.sessionSecret and zerod.locale. They stay in your browser after you close the page, until you press Sair (Sign out) or until you clear the site data in your browser. Pressing Sair erases the nickname and the session secret from your browser."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "In Pebo, your nickname stays in your browser until you clear the site data. The session secret is kept in session storage for that tab, so it goes away when you close the tab. Your device settings (sound, language and the list of controls) stay in your browser. They are not sent to the room."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "What the games do not store"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The games do not set cookies of their own. If ads are shown on uno, the section on ads below explains the cookies that Google and its partners set."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Usage measurement"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Usage measurement counts how the games are used. The events described below never include your nickname, your chat text, a room code or a session secret."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The Zerod code sends four usage events."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "room_enter:"
+          },
+          {
+            "type": "text",
+            "text": " you entered a room, and how: by creating it, by typing a room code, or by opening a link."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "match_start:"
+          },
+          {
+            "type": "text",
+            "text": " a match started, with the number of players."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "match_end:"
+          },
+          {
+            "type": "text",
+            "text": " a match ended, with the number of players, and whether it finished or you left."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "language_change:"
+          },
+          {
+            "type": "text",
+            "text": " you changed the language, to English or to Brazilian Portuguese."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Every event also says which language the page uses. No event contains your nickname, your chat text, a room code, your session secret, a card or a player identifier. Zerod sends none of these events just because you opened a page."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Hub and footer links"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The uno hub page records one event when you click a link in its footer. The footer links go to the feedback page, to the page for reporting an issue, and to the project's page on GitHub. The hub has no accounts."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Our loader and Google Analytics"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The hub and the game pages load a script called gbkel.js, served from static.guilherr.me. It is the loader of this site. It sends usage events to Google Analytics 4 (GA4), a measurement service from Google. The Zerod events and the hub events pass through this loader. The Pebo page loads the same loader, but the Pebo code does not send any usage events of its own."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Voice and rule cards in Zerod"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "In Zerod, a rule card lets you write a rule of up to 280 characters, or dictate it with your voice."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Rule text."
+          },
+          {
+            "type": "text",
+            "text": " The text goes to an AI model, through the service OpenRouter. The model turns the rule into code. That code runs in a sandbox on the server, with limits on memory and time. The request carries no nickname, no chat, no hand and no room code."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Voice."
+          },
+          {
+            "type": "text",
+            "text": " Your recording is sent to the server as a WAV file, and from the server to OpenRouter for transcription. The server returns only the text to the game. The request carries no nickname, no chat, no hand and no room code."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Data retention."
+          },
+          {
+            "type": "text",
+            "text": " Requests for rule cards and for voice are sent to OpenRouter with options that deny data collection and ask for zero data retention."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Logs"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Nicknames, chat text and session secrets are never written to logs. Both games remove these values before they write a log line."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Hosting"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The pages of Zerod are served by Cloudflare Pages. The Zerod server runs on CapRover, from a container image published to GHCR (GitHub Container Registry). Pebo runs on Cloudflare Workers and Cloudflare Pages. The hub is published on GitHub Pages. These services receive the connections needed to deliver the pages and to play."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Ads"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "uno may show ads from Google AdSense. When it does, the following applies."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Google and its advertising partners use cookies to show ads, based on your earlier visits to this site and to other sites. These are personalized ads."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "You can turn off personalized ads in your Google ad settings at https://www.google.com/settings/ads. You can also opt out of personalized advertising from many ad networks at https://www.aboutads.info."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The third parties that can set cookies on your device when ads are shown are Google and its advertising partners."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Ads appear only on text pages. They never appear in the middle of a match."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Consent and cookies"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "uno shows a cookie notice. You can refuse the cookies that are not essential. Visitors from the European Union, the United Kingdom and Switzerland see a certified consent notice."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Your rights"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Brazil's General Data Protection Law (LGPD, Lei Geral de Proteção de Dados) and the GDPR of the European Union and the United Kingdom give you rights over your personal data. You can ask us to:"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "give you access to the personal data we hold about you;"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "correct data that is wrong;"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "delete your data;"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "object to how we use your data."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "To make a request, write to help@ultimatenostalgiaonline.com and say which right you want to use. We may ask you to confirm your identity before we answer. Much of your data is in your own browser, and you can remove it yourself. Press Sair in Zerod, or clear the site data for uno in your browser settings."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Children"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "We do not knowingly collect personal data from children. The only thing we ask for is a nickname. Chat in Zerod is text only, up to 140 characters per message, and nicknames are free text. Anyone can type personal information into either one. If you are a parent or guardian, talk with your child about not sharing their name, school or address in chat or in a nickname. If you think a child has given us personal data, write to us at the address above, and we will look into it."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Changes to this policy"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "We may change this policy. When we do, we update the date at the top of this page. The version published on this page is the one that applies to your visit."
+        }
+      ]
+    }
+  ]
+}

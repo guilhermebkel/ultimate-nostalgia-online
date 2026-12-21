@@ -1,0 +1,351 @@
+{
+  "title": "Zerod: jogo de cartas grátis para até 12 jogadores",
+  "description": "Zerod é um jogo de cartas grátis para até 12 jogadores, no navegador. Abra uma sala, envie o código aos amigos e jogue. Só apelido, sem conta.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod é um jogo de cartas grátis para 2 a 12 jogadores. Ele roda no navegador, então seus amigos não precisam instalar nada. Você escolhe um apelido e começa. Não existe conta nem login. Zerod é um dos jogos grátis do "
+        },
+        {
+          "type": "page",
+          "pageId": "games",
+          "text": "uno"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O objetivo é esvaziar a mão antes de todo mundo. Cada carta que você joga precisa combinar com a carta do topo da pilha de descarte, pela cor ou pelo número, a não ser que seja uma carta especial. Zerod tem cartas numeradas, cartas de ação e algumas cartas especiais que mudam a mesa."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Como começar uma partida em três passos"
+        }
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Crie uma sala."
+          },
+          {
+            "type": "text",
+            "text": " Na tela inicial, toque em \"Criar sala\" e escolha um apelido. Você vira o anfitrião."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Convide seus amigos."
+          },
+          {
+            "type": "text",
+            "text": " Envie o código da sala, com seis letras ou números, ou copie o link da sala. Eles podem digitar o código na tela inicial ou abrir o link."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Inicie a partida."
+          },
+          {
+            "type": "text",
+            "text": " Quando houver pelo menos dois jogadores na sala, o anfitrião toca em \"Iniciar partida\". Uma sala comporta até 12 jogadores."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Regras em resumo"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Baralho."
+          },
+          {
+            "type": "text",
+            "text": " Cada uma das quatro cores tem um 0, duas cartas de cada número de 1 a 9, dois Bloquear, dois Inverter e dois +2. O baralho também tem quatro Coringa e quatro Coringa +4. Até 10 jogadores usam um baralho. A partir de 11, o jogo usa dois."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Mão."
+          },
+          {
+            "type": "text",
+            "text": " Cada jogador começa com sete cartas."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Turno."
+          },
+          {
+            "type": "text",
+            "text": " Na sua vez, você joga uma ou mais cartas permitidas, ou compra uma carta. Só dá para comprar uma vez por turno."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Cartas especiais."
+          },
+          {
+            "type": "text",
+            "text": " Além das cartas numeradas e de ação, Zerod tem Espiar, Trocar mãos, Batata quente, +4 Inverter, Coringa +10, Bloquear tudo e a Carta de Regra. O "
+          },
+          {
+            "type": "page",
+            "pageId": "zerod-guide",
+            "text": "guia do Zerod"
+          },
+          {
+            "type": "text",
+            "text": " explica cada uma com um exemplo."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Última!"
+          },
+          {
+            "type": "text",
+            "text": " Quando sobra uma carta na sua mão, aperte \"Última!\" em até três segundos. Se você esquecer, outro jogador pode apertar \"Pegou!\" e você compra duas cartas."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Vitória."
+          },
+          {
+            "type": "text",
+            "text": " Quem esvaziar a mão primeiro vence, e a tela mostra \"Zerou!\". Se uma rodada inteira passar sem nenhuma carta jogada, vence quem tem menos cartas."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Ao fim de cada partida, a tela mostra um ranking. O vencedor vem primeiro, e os outros seguem pela quantidade de cartas que ainda têm. O anfitrião pode jogar de novo com os mesmos jogadores, voltar à sala ou sair."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Controles no celular e no computador"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod funciona com toque, mouse e teclado."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Jogar arrastando."
+          },
+          {
+            "type": "text",
+            "text": " Arraste a carta até a pilha de descarte."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Jogar tocando."
+          },
+          {
+            "type": "text",
+            "text": " Toque numa carta para selecioná-la e depois em \"Jogar\". Para jogar várias cartas, selecione-as e toque em \"Jogar N cartas\"."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Comprar."
+          },
+          {
+            "type": "text",
+            "text": " Toque na pilha de compra. Ela tem o texto \"Clique para comprar\"."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Teclado."
+          },
+          {
+            "type": "text",
+            "text": " A pilha de compra é um botão, então Enter e Espaço funcionam nela. Você chega aos menus e à jogada com Tab, Enter, Espaço e Esc."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Idiomas"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod tem inglês e português do Brasil. O inglês é o padrão. O jogo usa primeiro o idioma que você salvou e depois o idioma do navegador. Qualquer navegador configurado em português abre o texto em português do Brasil. Os outros abrem em inglês."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Privacidade"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Você entra só com um apelido. Não existe conta nem login."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Cada jogador vê apenas a própria mão. Os outros jogadores veem só quantas cartas você tem."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Os detalhes completos estão na "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "página de privacidade"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Jogo justo"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "O servidor decide cada regra. Seu navegador envia as jogadas que você quer fazer, e o servidor confere cada uma antes de a mesa mudar. Leia mais na "
+        },
+        {
+          "type": "page",
+          "pageId": "fair-server",
+          "text": "página do servidor justo"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Quer conhecer as cartas em detalhe? Leia o "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod-guide",
+          "text": "guia do Zerod"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "external",
+          "href": "https://zerod.guilherr.me",
+          "text": "Jogar agora no Zerod"
+        }
+      ]
+    }
+  ]
+}

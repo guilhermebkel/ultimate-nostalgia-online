@@ -4,13 +4,16 @@ export type Locale = typeof en;
 
 export type GameStatus = "live" | "soon";
 
-export type GameId = "zerod" | "pebo" | "bestiadle" | "heros-play" | "ogro-party";
+export type GameId = "zerod" | "pebo" | "bestiadle" | "heros-play";
 
 export type LocaleKey = "en" | "pt-br";
+
+export type GameMaker = "uno" | "other";
 
 export type Game = {
   id: GameId;
   status: GameStatus;
+  maker: GameMaker;
   url?: string;
 };
 
@@ -23,4 +26,5 @@ export type Site = {
   defaultLocale: LocaleKey;
   locales: LocaleKey[];
   gtmScript: string;
+  adsenseAccount: string;
 };

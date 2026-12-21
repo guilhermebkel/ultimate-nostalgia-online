@@ -1,0 +1,689 @@
+{
+  "title": "Zerod guide: rules, cards and tips",
+  "description": "What each Zerod card does, with a short example, how the first turn starts, and the mistakes new players make most often.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Zerod is a card game for up to 12 players. A match is short, but the first few turns shape how much you can do later."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Every example in this guide is invented to show how a rule works. None of them is a record of a real game. For the rules in short, read the "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod",
+          "text": "Zerod page"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "From the first turn to the win"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Every player starts with seven cards. The first card on the discard pile must be a number. If the card on top is not a number, the cards placed before it go back to the draw pile, which is shuffled again. The game then starts from a number card."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "On your turn, you do one of two things. You can play one or more cards that the table allows, or you can draw one card. You cannot draw twice in the same turn. If you already have a playable card in your hand, the server does not let you draw or pass. You have to play."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Each turn has a timer. The default is 30 seconds in a room with up to 8 players, and 20 seconds in a room with more than 8. The host can change the timer between 10 and 120 seconds. If the time runs out, the server plays a move for you. If you have no playable card and there is nothing left to draw, your turn passes by itself, and the table shows a note about it."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "You win when you empty your hand. The stalemate rule covers the case where nobody can play. If a whole round passes with no card played, the player with fewer cards wins. If the numbers are equal, the hand points break the tie. Then the player who played last wins. The last tie-breaker is turn order from the current player."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Last card!"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "When a move leaves you with one card, a window of three seconds opens. Press \"Last card!\" inside that window. Pressing it does not draw a card, and the turn does not change. If you do not press it, nothing happens. Another player who presses \"Caught!\" inside the window makes you draw two cards."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The rule of each card"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Number cards"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Number cards go from 0 to 9, in four colors. Play a number card on a card of the same color or of the same number. Example, invented: the top card is a red 7. You may play any red card, or any card with the number 7, in any color."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Block and Reverse"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Block skips the next player. You can play it on the same color or on another Block. Example, invented: in a game of four players, you play a blue Block. The next player loses the turn, and the play moves on to the player after them."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Reverse changes the direction of play. It changes direction only when the play has an odd number of cards. Example, invented: you play two Reverse cards together. The play has an even number of cards, so the direction stays the same. If you play a single Reverse, the direction changes."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "+2 and stacking"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A +2 makes the next player draw two cards, unless that player stacks another +2. Stacking follows three rules. You can stack a +2 on a +2 of any color. You can stack a +2 on a +4 only if you choose the same color. You can stack a +4 on any draw. The total grows with every card stacked. Example, invented: a player plays a +2. The next player has a blue +2 and stacks it. Now the player after them must draw four cards, unless they can stack too."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Wild and Wild +4"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Wild plays on any card, and the player who plays it picks the new color. Wild +4 makes the next player draw four cards. The player who plays it also picks the color. Example, invented: the top card is a green 3, and you play a Wild and choose yellow. The next player must play a yellow card or another Wild."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Spy and Swap hands"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Spy lets you pick a target. For eight seconds, only you see the target's hand. The other players see a seal that says you looked at it. The card keeps the color on top. Example, invented: you spy on a player with few cards. You read their hand during the eight seconds, and the table sees only the seal."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Swap hands also needs a target. Your whole hand and the target's whole hand change places. Only you two see the new cards. If Swap hands is your last card, you win, and nothing is swapped. Example, invented: you hold three cards and the target holds nine. After the swap, you hold nine and the target holds three."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Hot potato, +4 Reverse, Draw ten and Block all"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Hot potato starts a 20-second timer for the whole table. When the timer ends, the player whose turn it is draws four cards, whoever played the card. Only one hot potato runs at a time. Example, invented: a player plays a hot potato. The 20-second timer starts for the whole table. When it ends, the player whose turn it is draws four cards."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "+4 Reverse can be played at any time, and it reverses the order of play. With no draw pending, the player behind the one who played draws four cards. With a draw pending, the draw goes back to that player. The card keeps the color on top."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Draw ten makes the next player draw ten cards, unless that player answers with another Draw ten or with a +4 Reverse. Each card in the play adds ten to the total. The card keeps the color on top."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Block all skips every other player, so you play again. You cannot play it while a draw is pending. With two players, it works like a Block. Each deck has four Block all cards, one for each color."
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The Rule card"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The Rule card has its own section below."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Thinking about your hand"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Your hand is easier to read when you look at a few things first."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Start with the top card."
+          },
+          {
+            "type": "text",
+            "text": " It decides what you can play: its color, its number, or a Wild card."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Save your Wild cards."
+          },
+          {
+            "type": "text",
+            "text": " A Wild plays on any card, so it is a safe move when you are stuck. It also costs you at the end. A Wild is worth 50 points in a stalemate, while a Block or a +2 is worth 20 and a number card is worth its face value."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Watch the card counts."
+          },
+          {
+            "type": "text",
+            "text": " The table shows how many cards each player holds, but not what those cards are. A player with one or two cards is close to winning, so a Block or a Draw 2 can matter more then."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Do not wait for the last card."
+          },
+          {
+            "type": "text",
+            "text": " When your hand reaches one card, press \"Last card!\" before the three seconds end."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Know the empty draw pile."
+          },
+          {
+            "type": "text",
+            "text": " Reshuffling the discard pile is a rule that the host can switch on. It is off by default. Without it, a player with nothing to draw passes their turn."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Big tables with up to 12 players"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A room holds up to 12 players, and the game is built for that size. A few details change when the table is large."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "With 11 or more players, the game uses two decks. There are more cards in play, and the draw pile lasts longer. The default turn time drops to 20 seconds once the table has more than 8 players, so you should plan your move before your turn starts."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A Block skips one of the twelve players. A Block all skips the other eleven. A long stack of +2 and +4 cards can make the pending draw large, so read the total before you add to it."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The table shows the top four cards of the discard pile, and every player can see the Spy seal. A spy move is visible to the whole table, even when only you see the hand."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "If a player leaves in the middle of a match, the seat stays. The server plays for that seat one second after the start of its turn. The connection recovers for up to two minutes. After that, the browser rejoins with the session secret. During a match, the seat stays until the match ends."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "What changes with the Rule card"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The Rule card is the only card where you write the effect yourself. It can be played on any card."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "When you play it, you write a rule in plain words, with 1 to 280 characters. A model turns the rule into code, and the code runs in a sandbox. Before the rule applies, you see a preview of it. You can confirm or cancel. If you cancel, or if the rule is refused, the card is not spent."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Once a rule is active, it lasts five turns and then it ends. Only one rule can be active at a time. Each player can propose up to three rules per match, and each room can receive up to 10 proposals per hour. The time limit to send a rule is 60 seconds."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Example, invented: a player writes, \"When someone plays a 7, the next player draws one card.\" They read the preview, confirm it, and the rule applies for five turns. Once the five turns pass, the table goes back to the normal rules."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Two practical points help. First, read the preview before you confirm, because it shows what the rule will do at the table. Second, the rule text appears in English and in Brazilian Portuguese, so both sides of a mixed table can read it. For the server side of the game, read the "
+        },
+        {
+          "type": "page",
+          "pageId": "fair-server",
+          "text": "fair server page"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Common mistakes of new players"
+        }
+      ]
+    },
+    {
+      "type": "ol",
+      "items": [
+        [
+          {
+            "type": "strong",
+            "text": "Drawing twice."
+          },
+          {
+            "type": "text",
+            "text": " You draw one card per turn. A second draw is refused."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Drawing or passing with a playable card."
+          },
+          {
+            "type": "text",
+            "text": " The server refuses both. Look for a card that matches before you press \"Draw\"."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Expecting \"Last card!\" to happen by itself."
+          },
+          {
+            "type": "text",
+            "text": " Nothing happens unless you press it. Press it in the three-second window, or another player can press \"Caught!\" and you draw two cards."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Expecting a Reverse to turn the table."
+          },
+          {
+            "type": "text",
+            "text": " Two Reverse cards played together do not change the direction, because the play has an even number of cards."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Playing Block all with a draw pending."
+          },
+          {
+            "type": "text",
+            "text": " The server does not allow it. Answer the draw first."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Expecting a swap with your last card."
+          },
+          {
+            "type": "text",
+            "text": " If Swap hands is your last card, you win, and nothing is swapped."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Thinking the timer is far away."
+          },
+          {
+            "type": "text",
+            "text": " At the end of the timer, the server plays for you, and your move may not be the one you wanted."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Typing the room code with the wrong letters."
+          },
+          {
+            "type": "text",
+            "text": " The code never uses 0, 1, I, L or O. If you read a zero as an O, the code will not match."
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "text": "Forgetting that a stack can grow."
+          },
+          {
+            "type": "text",
+            "text": " A +2 may look small, but each stacked card adds to the total draw."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Organizing a room with friends"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Start by creating the room. Choose a nickname of up to 16 characters. Then send the friends the six-character code, or copy the room link and send it to them."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "While the room waits, the players can talk in the room chat. The chat is text only, with up to 140 characters per message. The room keeps the last 50 messages in memory, so they are lost when the room closes."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Only the host can change the house rules, and only before the match starts. The host also starts the match, once at least two players are in the room. If the host leaves, the next player who remains becomes the host."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "While the room waits, a player who loses the connection keeps the seat for 60 seconds. After a match, the host chooses between \"Play again\", \"Back to the room\" and \"Leave room\". Play again starts a new match with the same players."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "If you share a computer, remember that \"Sign out\" on the home screen only erases the nickname and the session secret saved in that browser."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Before you play"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Read the cards once, keep your Wild cards for the moments you need them, and press \"Last card!\" in time. Play a few matches with friends to see how the timer and the stacks feel at your table."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "To learn more about the games, visit the "
+        },
+        {
+          "type": "page",
+          "pageId": "games",
+          "text": "uno games page"
+        },
+        {
+          "type": "text",
+          "text": ". The server rules are on the "
+        },
+        {
+          "type": "page",
+          "pageId": "fair-server",
+          "text": "fair server page"
+        },
+        {
+          "type": "text",
+          "text": ", and the privacy details are on the "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "privacy page"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "external",
+          "href": "https://zerod.guilherr.me",
+          "text": "Play Zerod now"
+        }
+      ]
+    }
+  ]
+}

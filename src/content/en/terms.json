@@ -1,0 +1,276 @@
+{
+  "title": "Terms of use for uno",
+  "description": "Terms of use for uno's free browser games: fair play, rules for rooms and chat, how the server decides, liability, removal and Brazilian law.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Using uno"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "These terms apply to uno, the site of free games you play in your browser. That includes the hub page, "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod",
+          "text": "Zerod"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "Pebo"
+        },
+        {
+          "type": "text",
+          "text": ". By playing, you accept these terms. If you do not accept them, please do not use the games."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "You can play uno for free and without an account. You play with a nickname. You can read how we handle your data in our "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "privacy policy"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "You may use uno to play, to share links to its pages, and to quote short passages of its texts. You may not copy the games, reverse engineer the servers, or sell access to the games."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Conduct in rooms"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Rooms and chats are shared with other people. When you play, you agree to the following."
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Choose a nickname that is not offensive, and that does not pretend to be someone else. A nickname can have up to 16 characters in Zerod and up to 14 characters in Pebo."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Use the chat only for respectful messages. Chat in Zerod is text only, and each message can have up to 140 characters."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Do not send offensive messages, harassment, illegal content or content that is inappropriate for a public game."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Do not send automated bursts of commands to our servers. Zerod accepts up to 10 commands in a one-second window, and returns the error \"Too many actions in a row\" when you go over that limit."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Do not try to break the games, to interfere with other players, or to get around the rules. Rule card text must describe a rule for the game, and it must not be used to send offensive content."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The server decides"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The game server decides every rule of play. Your browser sends the moves you want to make, and the server checks each one and decides what happens. A changed browser cannot change the outcome of a match."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Availability"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "uno is provided without any guarantee that it will always be available. Zerod keeps its rooms only in the server's memory. If the server restarts, the rooms and the matches in progress are lost. Pebo keeps matches in memory too, and a room can go back to the lobby when its storage is removed during a match. We may change, pause or remove a game at any time."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Intellectual property"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The games, texts, designs, logo and code of uno belong to uno or to its developer, and they are protected by law. The uno name and logo are not for use by others to suggest that they run or endorse their own pages."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Some games open from the uno hub but run on other addresses. Those games belong to their own developers, and their own terms and privacy policies apply on those sites."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Limitation of liability"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "To the extent the law allows, uno is provided as it is. We are not responsible for losses caused by interruptions, by rooms or matches that are lost, or by the behavior of other players. Nothing in these terms removes rights that the law does not allow us to remove, including the rights you have as a consumer under Brazilian law."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Removal and blocking"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "If you break these terms, we may remove messages, nicknames or rooms, and we may block the person behind them. To report a problem, write to help@ultimatenostalgiaonline.com and describe what happened, including the room code if you know it."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Changes to these terms"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "We may change these terms. When we do, we update the date at the top of this page. If you keep playing after a change, you accept the updated terms."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Governing law"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "These terms are governed by the laws of Brazil."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Contact"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "For any question about these terms, write to help@ultimatenostalgiaonline.com."
+        }
+      ]
+    }
+  ]
+}

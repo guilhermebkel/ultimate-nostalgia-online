@@ -1,0 +1,15 @@
+{
+  "title": "Artigos sobre o uno e seus jogos",
+  "description": "Guias e textos sobre os jogos do uno: regras do Zerod, mesa do Pebo e o papel do servidor.",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Guias dos nossos jogos, escritos por quem os desenvolve."
+        }
+      ]
+    }
+  ]
+}

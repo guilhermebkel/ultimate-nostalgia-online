@@ -1,0 +1,430 @@
+{
+  "title": "Why uno games let the server decide",
+  "description": "What your browser sends to the server, what comes back, why each Zerod player sees only their own hand, and what the server keeps.",
+  "updated": "2026-12-13",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Many browser games trust the browser more than they should. The page sends a move, the game accepts it, and every other screen follows along. That can work for a puzzle you solve alone. It does not work for a card game where other people hold cards you cannot see, or for a match where a few milliseconds decide a goal. The games on uno take a different path. The server decides the rules, and the browser only shows what the server sends back."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "If you want the rules first, read the "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod-guide",
+          "text": "Zerod guide"
+        },
+        {
+          "type": "text",
+          "text": " or the "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo-guide",
+          "text": "Pebo guide"
+        },
+        {
+          "type": "text",
+          "text": ". Both games are free to play in the browser."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "What \"the server decides\" means"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "An authoritative server is the machine with the final word. In a multiplayer game, each screen is only a copy of the match. The server keeps the true state, applies the rules, and tells every screen what changed. When a screen and the server disagree, the server is right."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "In both games, the screen sends intentions. An intention is a request, such as \"play this card\" or \"move this rod.\" The server checks the request against the rules. If the request breaks a rule, the server refuses it and the screen shows a short message. So even a player who edits the browser code cannot make a move the rules do not allow."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "What your browser sends, and what comes back"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The browser never sends the result of a move. It sends only the request to make one. A Zerod request might say \"play this card on the discard pile.\" A Pebo request might say \"move this rod upward.\" The server decides what that request does."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "What comes back is a view. A view holds only what one player may know. In Zerod, your view shows your own cards, the number of cards each other player holds, and the top four cards of the discard pile. The rest of the table stays on the server. Every player gets a different view of the same match, and that difference is the point."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Why each Zerod player gets only their own hand"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Card games depend on secrets. In Zerod, each player receives only their own hand. Other players see how many cards that hand holds, and nothing more. The order of the draw pile never leaves the server. The screen shows only how many cards are left in it."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The reason is practical. If the browser received every hand, a modified page could read them, and no check on the screen could stop it. So the cards stay on the server, and each one travels only to the player who holds it."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Two special cards need extra care. Spy lets the player who plays it see one hand for eight seconds. Everyone else sees only a note that someone looked. Swap hands sends the two new hands only to the two players involved. The rest of the table knows a swap happened, but not which cards moved."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "How Pebo splits prediction from physics"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Pebo is built differently, because a foosball table hides nothing. Every player can see the ball and every rod, so there is no secret to protect. That changes the trade-off. The browser may run part of the physics, but the server still decides the outcome."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The server runs the match at 60 steps per second, with 8 smaller substeps inside each step. It decides goals, the score, the events, the speed limits, and the path each rod can take. An input never teleports a rod. The server also checks who owns each rod, so a player cannot move a rod assigned to someone else."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The browser predicts only your own rods and their contact with the ball, at the time the ball is drawn on your screen. The other rods are interpolated, which means they are drawn a little behind, on the server's timeline. The reason is network timing. A snapshot from the server reaches a player 50 to 200 milliseconds after it was made, so the browser cannot wait for it before moving your rod."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Your kick is also checked against the moment you saw. The server rewinds up to 16 steps, about 267 milliseconds, so the input lands on the frame you were looking at. Before that change, a kick that hit the ball on your screen often missed on the server. That problem showed up during playtests, and it is why this step exists."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "No accounts, and what the server keeps"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Neither game has accounts. There is no login, no password, and no e-mail. You choose a nickname, up to 16 characters in Zerod and 14 in Pebo, and that nickname is the name you show in a room. The browser keeps it, along with a session secret that proves you are the same player when you come back."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The server stores less than you might expect. In Zerod, rooms, players, hands, and the draw pile live only in server memory, with no database. The server keeps just a hash of the session secret, and nicknames, chat, and secrets never reach the logs. A room holds its last 50 chat messages, also in memory, and they disappear with the room. In Pebo, the room's members, settings, and phase sit in the room's own storage until the room is empty. A match in progress lives only in memory."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "One feature talks to an outside service. When someone writes a rule for a Zerod rule card, the rule text goes to a model service that turns it into code. That request carries no nickname, chat, hand, or room code, and it asks the provider not to keep the data. If a player dictates the same card by voice, the audio goes to our server and then to a transcription service, and the server returns only the text. We did not find any code on the server that stores the audio."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "How we test it"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "When the server decides, the rules themselves need tests of their own, separate from the screens. In Zerod, the rules live in an engine of pure functions. They read no clock, draw no random numbers on their own, and do no input or output. The server passes in the time and the shuffle. The same input therefore gives the same answer every time. We moved the rules into this shared engine so that simulations can play them."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Our test pyramid is checked, which means the share of end-to-end tests is held to a fixed limit. Zerod's end-to-end tests run in a fixed environment with UTC and en-US settings, and they block any request that leaves the local machine. Pebo also runs its end-to-end tests in a fixed environment, and keeps them to at most 5% of the cases."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "We also test the view rule directly. A check fails if a card id from another player's hand shows up in a view. So the rule that each player sees only their own hand is checked by code that runs."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Not every number is final. Pebo's 60 steps per second are provisional until we measure them on Cloudflare. We have measured them locally, and that measurement is recorded. Other numbers came from play. The speed of the ball and the feel of the kick changed after we played the game, and the values in the code are the ones that count."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "What the choice costs"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Deciding on the server has costs, and we accepted them on purpose."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The first is latency. Your move travels to the server, and the answer travels back. In Pebo, a snapshot can take 50 to 200 milliseconds to arrive. A better connection helps, but no design removes distance. That is why the server rewinds, and why the browser predicts only your own rods."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The second is a single server, for now. While Zerod rooms live in memory, we run one server instance. Running more than one would first mean moving rooms out of the process memory."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The third is that rooms vanish when the server restarts. In Zerod, a restart clears rooms, players, hands, and chat. In Pebo, a match in progress exists only in memory. If the room object is removed in the middle of a match, the room goes back to the lobby with a notice."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The fourth is the cost of storage. Pebo lets its room sleep only in the lobby, because the 60-step loop keeps it awake during a match. Saving every step to storage would cost more than the match is worth, so we do not do it."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Finally, the server must handle dropped connections. The connection layer can recover a session for up to two minutes. After that, the player reconnects with the session secret. In the lobby, a seat is held for 60 seconds. During a match, the seat is held until the match ends."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "What this means when you play"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "For players, the choice shows up in three ways."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "First, there is less cheating. A changed page cannot read other players' hands, and it cannot make moves the rules refuse. In a card game, that matters, because the hand is supposed to stay hidden."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Second, everyone plays the same match. The server keeps one timeline for each room, so the rules, the timer, and the result are the same on every screen. If your connection is slow, you may see some things late, but the match still follows the server's answer."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Third, a missing player does not stop the table. In Zerod, if a player is away, the server plays for them one second after their turn starts. In Pebo, the server counts each goal once, so two screens cannot disagree about it."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Deciding on the server does not remove the lag of your own connection. The design only reduces how much that lag matters."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The trade-off"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The browser asks, and the server answers. That keeps hidden cards hidden, keeps the rules the same for everyone, and leaves the browser code with no power to decide. The price is some delay, a single server, and rooms that end when the server restarts. For games played with friends, we think that is the right trade."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Want to play? Open "
+        },
+        {
+          "type": "page",
+          "pageId": "zerod",
+          "text": "Zerod"
+        },
+        {
+          "type": "text",
+          "text": " for cards with up to 12 friends, or try "
+        },
+        {
+          "type": "page",
+          "pageId": "pebo",
+          "text": "Pebo"
+        },
+        {
+          "type": "text",
+          "text": ", online 3D foosball. To read in more detail what we store and for how long, see our "
+        },
+        {
+          "type": "page",
+          "pageId": "privacy",
+          "text": "privacy page"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    }
+  ]
+}

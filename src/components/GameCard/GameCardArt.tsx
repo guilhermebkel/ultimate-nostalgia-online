@@ -1,5 +1,4 @@
 import type { ReactElement } from "react";
-import { OgreIcon } from "@/components/Icons/OgreIcon";
 import { FanArt } from "./FanArt";
 import type { ArtKind, ArtOfKind, CardArt } from "./GameCardTheme";
 
@@ -20,11 +19,6 @@ const ART_KIND_TO_RENDERER: { [Kind in ArtKind]: ArtRenderer<Kind> } = {
       alt=""
       aria-hidden="true"
     />
-  ),
-  ogre: (art) => (
-    <div data-tilt-target className={art.className} aria-hidden="true">
-      <OgreIcon />
-    </div>
   ),
 };
 

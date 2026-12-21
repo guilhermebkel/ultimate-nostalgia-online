@@ -6,16 +6,25 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root));
 const site = JSON.parse(read("src/data/site.json"));
 const games = JSON.parse(read("src/data/games.json"));
-const locales = site.locales.map((key) => JSON.parse(read(`src/locales/${key}.json`)));
+const pages = JSON.parse(read("src/data/pages.json"));
+const locales = site.locales.map((key) => ({ key, ...JSON.parse(read(`src/locales/${key}.json`)) }));
+const homeLocales = locales.map((locale) => ({ name: locale.htmlLang, locale }));
 
-const getPageFile = (locale) => `dist${locale.path}index.html`;
+// Why: every ready page is checked in every language; a planned page has no file yet, so it is not checked.
+const readyPages = pages.filter((page) => page.status === "ready");
+const pageLocales = readyPages.flatMap((page) =>
+  locales.map((locale) => ({ name: `${page.id} ${locale.htmlLang}`, page, locale })),
+);
+
+const getPageFile = (page, key) => `dist${page.paths[key]}index.html`;
+const getPageUrl = (page, key) => `${site.url}${page.paths[key]}`;
 const findMeta = (html, attribute, name) =>
   new RegExp(`<meta ${attribute}="${name}" content="([^"]*)"`).exec(html)?.[1];
 const link = (html, rel) => new RegExp(`<link rel="${rel}" href="([^"]*)"`).exec(html)?.[1];
 
-describe.each(locales)("the page $htmlLang", (locale) => {
-  const html = read(getPageFile(locale));
-  const url = `${site.url}${locale.path}`;
+describe.each(pageLocales)("the page $name", ({ page, locale }) => {
+  const html = read(getPageFile(page, locale.key));
+  const url = getPageUrl(page, locale.key);
 
   it("has one h1 and a title and a description of a useful length", () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
@@ -32,11 +41,15 @@ describe.each(locales)("the page $htmlLang", (locale) => {
     expect(findMeta(html, "property", "og:url")).toBe(url);
   });
 
-  it("lists every language and x-default as alternates", () => {
+  it("lists the page in every language, and x-default at its English version", () => {
     for (const other of locales) {
-      expect(html).toContain(`<link rel="alternate" hreflang="${other.htmlLang}" href="${site.url}${other.path}">`);
+      expect(html).toContain(
+        `<link rel="alternate" hreflang="${other.htmlLang}" href="${getPageUrl(page, other.key)}">`,
+      );
     }
-    expect(html).toContain(`<link rel="alternate" hreflang="x-default" href="${site.url}/">`);
+    expect(html).toContain(
+      `<link rel="alternate" hreflang="x-default" href="${getPageUrl(page, site.defaultLocale)}">`,
+    );
   });
 
   it("sets the html lang and never blocks indexing", () => {
@@ -66,8 +79,36 @@ describe.each(locales)("the page $htmlLang", (locale) => {
     expect(text.split(/\s+/).filter(Boolean).length).toBeGreaterThan(60);
     expect(html).not.toContain("data-i18n");
   });
+});
 
-  it("links only the live games, and each game is named", () => {
+const unescapeHtml = (text) => text.replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
+
+const TEXT_KINDS = new Set(["text", "legal", "games", "game", "article", "articles"]);
+
+describe.each(pageLocales.filter(({ page }) => TEXT_KINDS.has(page.kind)))(
+  "the text page $name",
+  ({ page, locale }) => {
+    const html = read(getPageFile(page, locale.key));
+    const content = JSON.parse(read(`src/content/${locale.key}/${page.id}.json`));
+
+    it("takes its title, its description and its one h1 from its content file", () => {
+      // Why: React escapes the quotes and ampersands of a title or a description, and the tests compare the text as written.
+      expect(unescapeHtml(/<title>(.*?)<\/title>/.exec(html)[1])).toBe(content.title);
+      expect(unescapeHtml(findMeta(html, "name", "description"))).toBe(content.description);
+      expect(unescapeHtml(/<h1[^>]*>([^<]*)<\/h1>/.exec(html)[1])).toBe(content.title);
+    });
+  },
+);
+
+describe.each(homeLocales)("the home page $name", ({ locale }) => {
+  const html = read(
+    getPageFile(
+      pages.find((page) => page.kind === "home"),
+      locale.key,
+    ),
+  );
+
+  it("names every game, and links only the live games", () => {
     for (const game of games) {
       expect(html).toContain(locale.games[game.id].name.replace(/&/g, "&amp;"));
     }
@@ -93,10 +134,12 @@ describe.each(locales)("the page $htmlLang", (locale) => {
 });
 
 describe("the site files", () => {
-  it("lists every language in the sitemap with the same host as the canonical", () => {
+  it("lists every ready page in every language in the sitemap", () => {
     const sitemap = read("dist/sitemap.xml");
-    for (const locale of locales) {
-      expect(sitemap).toContain(`<loc>${site.url}${locale.path}</loc>`);
+    for (const page of readyPages) {
+      for (const locale of locales) {
+        expect(sitemap).toContain(`<loc>${getPageUrl(page, locale.key)}</loc>`);
+      }
     }
   });
 
@@ -106,15 +149,33 @@ describe("the site files", () => {
     expect(robots).not.toMatch(/^Disallow: \/$/m);
   });
 
+  it("says the 404 page in both languages and tells search engines to skip it", () => {
+    const notFound = read("dist/404.html");
+    for (const locale of locales) {
+      expect(notFound).toContain(locale.notFound.text);
+      expect(notFound).toContain(locale.notFound.home);
+    }
+    expect(notFound).toContain('<meta name="robots" content="noindex">');
+  });
+
   it("serves the custom domain and tells search engines to skip the 404 page", () => {
     expect(read("dist/CNAME").trim()).toBe(new URL(site.url).hostname);
     expect(read("dist/404.html")).toContain('<meta name="robots" content="noindex">');
   });
 
-  it("lists the live games and the soon games in llms.txt", () => {
+  it("lists every ready page but the home in llms.txt, with its English title and address", () => {
+    const llms = read("dist/llms.txt");
+    expect(llms).toContain("## Pages");
+    for (const page of readyPages.filter((entry) => entry.kind !== "home")) {
+      expect(llms).toContain(`(${getPageUrl(page, "en")})`);
+    }
+  });
+
+  it("lists the live games in llms.txt, and the soon games only when there are some", () => {
     const llms = read("dist/llms.txt");
     expect(llms).toContain("## Games");
-    expect(llms).toContain("## Coming soon");
+    const hasSoon = games.some((game) => game.status === "soon");
+    expect(llms.includes("## Coming soon")).toBe(hasSoon);
   });
 });
 
@@ -135,17 +196,54 @@ describe("files are linked from the site root", () => {
   });
 });
 
-describe("the footer feedback links", () => {
-  // Why: a visitor without a GitHub account must still have a way to send feedback.
-  it.each([
-    ["dist/index.html", "Send feedback", "Report an issue"],
-    ["dist/pt-br/index.html", "Enviar feedback", "Reportar um problema"],
-  ])("%s links the feedback page, the issue chooser and the repository", (file, feedback, issue) => {
-    const html = read(file);
-    const link = (href, text) => new RegExp(`href="${href}"[^>]*>${text}</a>`);
-    expect(html).toMatch(link("https://mail.guilherr.me/", feedback));
-    expect(html).toMatch(link("https://github.com/guilhermebkel/ultimate-nostalgia-online/issues/new/choose", issue));
-    expect(html).toMatch(link("https://github.com/guilhermebkel/ultimate-nostalgia-online", "GitHub"));
+describe.each(homeLocales)("the navigation and the footer of $name", ({ locale }) => {
+  const html = read(
+    getPageFile(
+      pages.find((page) => page.kind === "home"),
+      locale.key,
+    ),
+  );
+  // Why: the navigation lists the ready pages among these, in this order; a planned page is not a link yet.
+  const NAV_PAGE_IDS = ["games", "articles", "about", "contact"];
+  const readyNav = NAV_PAGE_IDS.filter((id) => pages.find((page) => page.id === id)?.status === "ready");
+
+  it("links exactly the ready pages of the navigation, and renders no menu when there are none", () => {
+    if (readyNav.length === 0) {
+      expect(html).not.toContain('class="menu-nav"');
+      return;
+    }
+    const nav = /<nav class="menu-nav"[^>]*>([\s\S]*?)<\/nav>/.exec(html)[1];
+    const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    expect(hrefs).toEqual(
+      readyNav
+        .map((id) =>
+          getPageUrl(
+            pages.find((page) => page.id === id),
+            locale.key,
+          ),
+        )
+        .map((url) => url.replace(site.url, "")),
+    );
+  });
+
+  it("links the GitHub repository from the footer, opened in a new tab", () => {
+    expect(html).toMatch(
+      /<a [^>]*href="https:\/\/github\.com\/guilhermebkel\/ultimate-nostalgia-online"[^>]*>GitHub<\/a>/,
+    );
+  });
+
+  it("splits the five footer links into a row of three and a row of two, so no cell is empty", () => {
+    const footer = /<footer[\s\S]*?<\/footer>/.exec(html)[0];
+    // Why: below 600 px the links are two rows, both centred; the rows are the two divs of the navigation that show as one row from 600 px.
+    const rows = [...footer.matchAll(/<div class="[^"]*justify-center[^"]*">([\s\S]*?)<\/div>/g)].map(
+      (match) => (match[1].match(/<a /g) ?? []).length,
+    );
+    expect(rows).toEqual([3, 2]);
+  });
+
+  it("keeps each footer link at least 44 px tall below 600 px, the touch target", () => {
+    const footer = /<footer[\s\S]*?<\/footer>/.exec(html)[0];
+    expect(footer).toContain("max-[600px]:min-h-11");
   });
 });
 
@@ -156,8 +254,8 @@ describe("links that leave the page", () => {
     (file) => {
       const anchors = [...read(file).matchAll(/<a\s[^>]*>/g)].map((m) => m[0]);
       const external = anchors.filter((tag) => /href="https?:\/\//.test(tag));
-      // Why: each live card has two external links (the banner and the button), the footer has three; Bestiadle adds two to the six of the other live cards.
-      expect(external.length).toBe(11);
+      // Why: each live card has two external links (the banner and the button) and the footer has one (GitHub): four live cards make eight, plus the footer.
+      expect(external.length).toBe(9);
       for (const tag of external) {
         expect(tag, tag).toContain('target="_blank"');
         expect(tag, tag).toContain('rel="noopener"');
@@ -179,14 +277,34 @@ describe("titles use a plain hyphen", () => {
     expect(read(file)).not.toContain("—");
   });
 
-  it.each(["dist/index.html", "dist/pt-br/index.html"])(
-    "%s uses the same title in title, og:title and twitter:title",
-    (file) => {
-      const html = read(file);
-      const title = html.match(/<title>([^<]*)<\/title>/)[1];
-      expect(title).toBe("uno - Ultimate Nostalgia Online");
-      expect(html).toContain(`<meta property="og:title" content="${title}">`);
-      expect(html).toContain(`<meta name="twitter:title" content="${title}">`);
-    },
-  );
+  it.each(homeLocales)("$name uses the same title in title, og:title and twitter:title", ({ locale }) => {
+    const html = read(
+      getPageFile(
+        pages.find((page) => page.kind === "home"),
+        locale.key,
+      ),
+    );
+    const title = html.match(/<title>([^<]*)<\/title>/)[1];
+    expect(title).toBe(locale.title);
+    expect(html).toContain(`<meta property="og:title" content="${title}">`);
+    expect(html).toContain(`<meta name="twitter:title" content="${title}">`);
+  });
+});
+
+// Why: the AdSense account is a meta tag in the head of every page, the 404 included, so the owner can submit the site; no script goes with it.
+const allHtmlFiles = readdirSync(new URL("dist/", root), { recursive: true }).filter((file) => file.endsWith(".html"));
+
+describe.each(allHtmlFiles.map((file) => ({ name: file, file })))("the AdSense account of $name", ({ file }) => {
+  const html = read(`dist/${file}`);
+  const head = /<head>([\s\S]*?)<\/head>/.exec(html)[1];
+
+  it("has exactly one google-adsense-account meta tag, with the account of site.json, in the head", () => {
+    const tags = head.match(/<meta name="google-adsense-account"[^>]*>/g) ?? [];
+    expect(tags).toEqual([`<meta name="google-adsense-account" content="${site.adsenseAccount}">`]);
+  });
+
+  it("loads no script for it: the meta tag only names the site", () => {
+    expect(html).not.toContain("pagead2.googlesyndication.com");
+    expect(html).not.toContain("adsbygoogle");
+  });
 });

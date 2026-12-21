@@ -1,0 +1,15 @@
+{
+  "title": "Articles about uno and its games",
+  "description": "Guides and articles about the games on uno: Zerod rules, the Pebo table and how the server decides.",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Guides to our games, written by the people who build them."
+        }
+      ]
+    }
+  ]
+}

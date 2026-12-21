@@ -33,7 +33,6 @@
   --color-heros: #3a1f1b;
   --color-pebo: #0f5d60;
   --color-bestiadle: #143b3e;
-  --color-ogro: #6f7264;
   --color-card-blue: #397be9;
   --color-card-red: #f14a43;
   --color-card-yellow: #fdcc31;
@@ -43,15 +42,13 @@
 
   --breakpoint-hub: 900px;
   --spacing-gutter: clamp(12px, 2.6vw, 36px);
-  --container-content: 1366px;
+  --container-content: 1000px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-pop-1: pop 800ms var(--ease-out) 150ms backwards;
   --animate-pop-2: pop 800ms var(--ease-out) 320ms backwards;
   --animate-pop-3: pop 800ms var(--ease-out) 460ms backwards;
   --animate-rise: rise 600ms var(--ease-out) backwards;
-  --animate-bob-slow: bob 4.6s ease-in-out 1.2s infinite;
-  --animate-bob-fast: bob 3.8s ease-in-out 0.6s infinite;
 
   @keyframes pop {
     0% {
@@ -70,19 +67,10 @@
       scale: 1;
     }
   }
+  /* Why: rise moves only, no fade: a heading that starts at opacity 0 is not painted until the fade starts, which delays the LCP of the home and of every page. */
   @keyframes rise {
     from {
-      opacity: 0;
       translate: 0 14px;
-    }
-  }
-  @keyframes bob {
-    0%,
-    100% {
-      translate: 0 0;
-    }
-    50% {
-      translate: 0 -9px;
     }
   }
 }
@@ -276,5 +264,50 @@
   .cta:hover svg,
   .cta:focus-visible svg {
     translate: 4px 0;
+  }
+}
+
+/* Why: the menu is a closed <details> below 600 px (no script); from 600 px its summary is hidden and its content is shown, which needs ::details-content (Chromium and Safari). Firefox keeps the closed content hidden: see docs/seo-standards.md before changing it. */
+.menu-summary::-webkit-details-marker {
+  display: none;
+}
+.menu-summary {
+  list-style: none;
+}
+.menu-summary::marker {
+  content: "";
+}
+.menu-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 8px var(--spacing-gutter) 12px;
+  background: var(--color-paper);
+  border-bottom: 1px solid rgb(20 17 15 / 0.12);
+  box-shadow: 0 12px 24px rgb(20 17 15 / 0.12);
+}
+@media (min-width: 600px) {
+  .menu-summary {
+    display: none;
+  }
+  .menu::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  .menu-nav {
+    position: static;
+    flex-direction: row;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    gap: 8px;
+  }
+  .menu {
+    display: block;
   }
 }

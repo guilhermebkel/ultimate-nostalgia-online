@@ -33,7 +33,7 @@ describe("the layers of src/", () => {
     (file) => {
       const layer = file.split("/")[1];
       const imported = [...readFileSync(join(root, file), "utf8").matchAll(IMPORT)].map((match) => match[1]);
-      const allowed = [...LAYERS_BELOW[layer], layer, "locales", "data"];
+      const allowed = [...LAYERS_BELOW[layer], layer, "locales", "data", "content"];
       expect(
         imported.filter((target) => !allowed.includes(target)),
         file,

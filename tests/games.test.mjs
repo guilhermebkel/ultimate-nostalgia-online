@@ -32,6 +32,10 @@ describe("games.json", () => {
     }
   });
 
+  it("says who made every game: uno or another developer", () => {
+    expect(games.filter((game) => !["uno", "other"].includes(game.maker)).map((game) => game.id)).toEqual([]);
+  });
+
   it("puts the live games first, so the featured card leads the page", () => {
     const statuses = games.map((game) => game.status);
     const liveFirst = [
@@ -56,6 +60,37 @@ describe("locales", () => {
     const [first, ...others] = Object.values(locales).map((locale) => listKeys(locale).sort());
     for (const keys of others) {
       expect(keys).toEqual(first);
+    }
+  });
+
+  it("have the title of the group and the button of the games of other developers", () => {
+    for (const locale of Object.values(locales)) {
+      expect(locale.groups.other).toBeTruthy();
+      expect(locale.cta.other).toBeTruthy();
+    }
+  });
+
+  // Why: the cards of the home show the texts of the approved prototype; a change to them is a change to the design, so the test names them.
+  it("show the approved card texts of Zerod and Pebo in both locales", () => {
+    const approved = {
+      en: {
+        zerod: "A free card game for up to 12 friends.",
+        pebo: "Online 3D foosball. Up to 8 friends.",
+        bestiadle: "A free daily guessing game about animals.",
+        "heros-play": "A rock rhythm game in the browser.",
+      },
+      "pt-br": {
+        zerod: "Um jogo de cartas grátis para até 12 amigos.",
+        pebo: "Pebolim 3D online. Até 8 amigos.",
+        bestiadle: "Um jogo diário e grátis de adivinhação sobre animais.",
+        "heros-play": "Um jogo de ritmo de rock no navegador.",
+      },
+    };
+    for (const [key, texts] of Object.entries(approved)) {
+      for (const [id, text] of Object.entries(texts)) {
+        expect(locales[key].games[id].text).toBe(text);
+        expect(locales[key].games[id].short).toBe(text);
+      }
     }
   });
 

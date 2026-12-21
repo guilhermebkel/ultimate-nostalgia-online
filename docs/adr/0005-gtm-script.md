@@ -13,3 +13,5 @@ The page loads that script with `async` in the head, so every visit is counted. 
 ## Consequences
 
 Measurement works the same as on the other sites and is disclosed in the README. Anything else that tracks visitors needs a new ADR. The content of the script is owned outside this repository and is not verified here.
+
+The one exception is a meta tag, not a script: `<meta name="google-adsense-account">` in the head of every page carries the AdSense account of `site.json` so AdSense can verify the site. It loads nothing and runs nothing; ads, consent and cookie code stay out of the site.

@@ -39,3 +39,26 @@ describe("the entrance of the headings", () => {
     expect(riseBlock).not.toMatch(/opacity/u);
   });
 });
+
+describe("the fan of the Zerod card from the hub breakpoint", () => {
+  // Why: the fan sits beside the text from 900 px, and it is centred on the height of the card, not pinned to its bottom, so the cards do not reach the top edge.
+  it("is centred on its height: its top is at the middle of the card, moved up by its own offset", () => {
+    const hubBlock = [...css.matchAll(/@media \(min-width: 900px\) \{([\s\S]*?)\n\}/gu)]
+      .map((match) => match[1])
+      .find((block) => /\.fan\s*\{/u.test(block));
+
+    expect(hubBlock).toBeDefined();
+    expect(hubBlock).toMatch(/top:\s*50%/u);
+    expect(hubBlock).toMatch(/translate:\s*0 calc\(-50% - var\(--cw\) \* 0\.12\)/u);
+  });
+});
+
+describe("the logo of the header", () => {
+  // Why: the logo hops up on hover; an svg clips what lies outside its viewBox, so the logo must let its top tile show.
+  it("lets its svg show what the hop lifts past the viewBox", () => {
+    const rule = [...css.matchAll(RULE_BLOCK)].find((match) => match[1].trim().endsWith(".logo-link svg"));
+
+    expect(rule).toBeDefined();
+    expect(rule[2]).toMatch(/overflow:\s*visible/u);
+  });
+});

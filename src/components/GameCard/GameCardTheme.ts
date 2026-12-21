@@ -30,6 +30,9 @@ export type ArtOfKind<Kind extends ArtKind> = Extract<CardArt, { kind: Kind }>;
 // Why: the titles of the cards of other developers and of Pebo share one size and line height, as in the prototype.
 const CARD_TITLE_LARGE = "mt-[14px] text-[clamp(2.6rem,1rem+4.4vw,5.2rem)] leading-[.95]";
 
+// Why: the cards of other developers are smaller than the cards of uno, so their titles are too; a square card of two columns holds the title beside the art.
+const CARD_TITLE_OTHER = "mt-[14px] text-[clamp(1.7rem,1.2rem+1.4vw,2.4rem)] leading-[.95]";
+
 // Why: keyed by GameId, so a game added to the union does not compile until it has a card; games.json is checked against the union by a test.
 export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
   zerod: {
@@ -46,10 +49,10 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
   bestiadle: {
     status: "live",
     tilt: 8,
-    // Why: the art is anchored under the text (its padding is reserved), also in the half-width cards of the hub, so the text never sits under it. The hub widths are the prototype's (150 px and 200 px), so the reserve under the text is no taller than the prototype's.
+    // Why: below the hub breakpoint the art is under the text (its padding is reserved), so the text never sits under it; from the hub breakpoint the card is square, the text on the left and the art on the right, and the right padding keeps the text out of the art's column.
     className:
-      "min-h-[420px] overflow-visible bg-bestiadle p-(--pad) pb-[calc(var(--pad)+var(--bw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--bw:min(39vw,150px)] hub:[--bw:150px] hub:min-h-[340px] motion-safe:animate-pop-2",
-    titleClassName: CARD_TITLE_LARGE,
+      "min-h-[420px] overflow-visible bg-bestiadle p-(--pad) pb-[calc(var(--pad)+var(--bw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--bw:min(39vw,150px)] hub:aspect-square hub:min-h-0 hub:p-[22px] hub:pr-[calc(28%+34px)] hub:pb-[22px] motion-safe:animate-pop-2",
+    titleClassName: CARD_TITLE_OTHER,
     textClassName: "mt-4",
     art: {
       kind: "image",
@@ -57,15 +60,15 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
       width: 192,
       height: 192,
       className:
-        "absolute left-1/2 bottom-[24px] z-[3] w-(--bw) -translate-x-1/2 rotate-[calc(-4deg+var(--tilt,0)*1deg)] rounded-[10px] transition-[rotate] duration-[400ms] ease-out",
+        "absolute left-1/2 bottom-[24px] z-[3] w-(--bw) -translate-x-1/2 rotate-[calc(-4deg+var(--tilt,0)*1deg)] rounded-[10px] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[22px] hub:bottom-auto hub:left-auto hub:w-[28%] hub:translate-x-0 hub:-translate-y-1/2",
     },
   },
   "heros-play": {
     status: "live",
     tilt: 8,
     className:
-      "min-h-[420px] overflow-visible bg-heros p-(--pad) pb-[calc(var(--pad)+var(--pw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--pw:min(62vw,300px)] hub:[--pw:200px] hub:min-h-[340px] motion-safe:animate-pop-2",
-    titleClassName: CARD_TITLE_LARGE,
+      "min-h-[420px] overflow-visible bg-heros p-(--pad) pb-[calc(var(--pad)+var(--pw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--pw:min(62vw,300px)] hub:aspect-square hub:min-h-0 hub:p-[22px] hub:pr-[calc(28%+34px)] hub:pb-[22px] motion-safe:animate-pop-2",
+    titleClassName: CARD_TITLE_OTHER,
     textClassName: "mt-4",
     art: {
       kind: "image",
@@ -73,7 +76,7 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
       width: 544,
       height: 534,
       className:
-        "absolute left-1/2 bottom-[24px] z-[3] w-(--pw) -translate-x-1/2 rotate-[calc(-4deg+var(--tilt,0)*1deg)] rounded-[10px] transition-[rotate] duration-[400ms] ease-out shadow-[0_18px_34px_rgb(0_0_0/.45)]",
+        "absolute left-1/2 bottom-[24px] z-[3] w-(--pw) -translate-x-1/2 rotate-[calc(-4deg+var(--tilt,0)*1deg)] rounded-[10px] transition-[rotate] duration-[400ms] ease-out shadow-[0_18px_34px_rgb(0_0_0/.45)] hub:top-1/2 hub:right-[22px] hub:bottom-auto hub:left-auto hub:w-[28%] hub:translate-x-0 hub:-translate-y-1/2",
     },
   },
   pebo: {

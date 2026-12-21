@@ -238,6 +238,10 @@
 }
 
 /* The three tiles of the logo hop one after the other when the pointer is over it. */
+/* Why: an svg clips what lies outside its viewBox, and the hop lifts the top tile past the viewBox edge, so the logo lets that tile show over the svg edge. */
+.logo-link svg {
+  overflow: visible;
+}
 @media (prefers-reduced-motion: no-preference) {
   .logo-link:hover svg g {
     animation: hop 520ms var(--ease-out) backwards;

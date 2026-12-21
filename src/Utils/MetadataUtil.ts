@@ -56,6 +56,12 @@ export class MetadataUtil {
         url,
       },
       twitter: { card: "summary_large_image", title: text.title, description: text.description, images: [image] },
+      other: MetadataUtil.buildOther(site),
     };
+  }
+
+  static buildOther(site: Site): Record<string, string> {
+    // Why: `other` is the only Metadata key that writes a plain <meta name> tag; this one is the AdSense site verification, not a script.
+    return { "google-adsense-account": site.adsenseAccount };
   }
 }

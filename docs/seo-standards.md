@@ -12,6 +12,7 @@ A page is ready when its entry in `src/data/pages.json` says `"status": "ready"`
 - `hreflang` alternates for every locale and `x-default` pointing at `/`, on every page (the alternates are reciprocal).
 - Open Graph and Twitter tags, with `og.png` at 1200×630 and an `og:image:alt`.
 - `<html lang>` equal to the language of the text. `robots` never has `noindex` or `nosnippet` (only `404.html` has `noindex`).
+- The meta tag `<meta name="google-adsense-account" content="…">` in the head, with the account of `site.json` (`adsenseAccount`), once per page, the 404 included. It only names the site for AdSense's verification: it loads no script, and no ad, consent or cookie code goes with it (`tests/seo.test.mjs`, "the AdSense account"; ADR 0005).
 - One JSON-LD `@graph` with `WebSite`, `Person`, `WebPage` and a `WebApplication` for each **live** game. Everything in it is visible on the page. A soon game is not marked up as an application.
 
 ## The text

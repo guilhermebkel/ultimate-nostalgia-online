@@ -290,3 +290,21 @@ describe("titles use a plain hyphen", () => {
     expect(html).toContain(`<meta name="twitter:title" content="${title}">`);
   });
 });
+
+// Why: the AdSense account is a meta tag in the head of every page, the 404 included, so the owner can submit the site; no script goes with it.
+const allHtmlFiles = readdirSync(new URL("dist/", root), { recursive: true }).filter((file) => file.endsWith(".html"));
+
+describe.each(allHtmlFiles.map((file) => ({ name: file, file })))("the AdSense account of $name", ({ file }) => {
+  const html = read(`dist/${file}`);
+  const head = /<head>([\s\S]*?)<\/head>/.exec(html)[1];
+
+  it("has exactly one google-adsense-account meta tag, with the account of site.json, in the head", () => {
+    const tags = head.match(/<meta name="google-adsense-account"[^>]*>/g) ?? [];
+    expect(tags).toEqual([`<meta name="google-adsense-account" content="${site.adsenseAccount}">`]);
+  });
+
+  it("loads no script for it: the meta tag only names the site", () => {
+    expect(html).not.toContain("pagead2.googlesyndication.com");
+    expect(html).not.toContain("adsbygoogle");
+  });
+});

@@ -9,5 +9,6 @@
   },
   "defaultLocale": "en",
   "locales": ["en", "pt-br"],
-  "gtmScript": "https://static.guilherr.me/js/gbkel.js"
+  "gtmScript": "https://static.guilherr.me/js/gbkel.js",
+  "adsenseAccount": "ca-pub-8181695516957399"
 }

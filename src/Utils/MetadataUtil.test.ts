@@ -38,3 +38,15 @@ describe("MetadataUtil.buildPage()", () => {
     expect(metadata.openGraph).toMatchObject({ url: "https://uno.guilherr.me/pt-br/sobre/", title: "t" });
   });
 });
+
+describe("MetadataUtil.buildPage()", () => {
+  // Why: the AdSense account is only the site verification meta tag; a page of any kind carries the same one.
+  it("names the AdSense account of site.json as a meta tag on every page", () => {
+    const text = { title: "t", description: "d", ogImageAlt: "a" };
+    const page = PageDataUtil.getHomePage();
+    for (const localeKey of ["en", "pt-br"] as const) {
+      const metadata = MetadataUtil.buildPage({ localeKey, page, text, site });
+      expect(metadata.other).toEqual({ "google-adsense-account": "ca-pub-8181695516957399" });
+    }
+  });
+});

@@ -26,4 +26,5 @@ export type Site = {
   defaultLocale: LocaleKey;
   locales: LocaleKey[];
   gtmScript: string;
+  adsenseAccount: string;
 };

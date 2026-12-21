@@ -51,8 +51,8 @@ describe("PageDataUtil.getHomePage()", () => {
 describe("PageDataUtil.getLanguages()", () => {
   it("maps the html lang of every language to the url of the page in it", () => {
     expect(PageDataUtil.getLanguages(site, PageDataUtil.getHomePage())).toEqual({
-      en: "https://uno.guilherr.me/",
-      "pt-BR": "https://uno.guilherr.me/pt-br/",
+      en: "https://ultimatenostalgiaonline.com/",
+      "pt-BR": "https://ultimatenostalgiaonline.com/pt-br/",
     });
   });
 });

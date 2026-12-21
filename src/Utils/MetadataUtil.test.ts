@@ -15,11 +15,11 @@ describe("MetadataUtil.buildPage()", () => {
       text: ptBr,
       site,
     });
-    expect(metadata.alternates?.canonical).toBe("https://uno.guilherr.me/pt-br/");
+    expect(metadata.alternates?.canonical).toBe("https://ultimatenostalgiaonline.com/pt-br/");
     expect(metadata.alternates?.languages).toEqual({
-      en: "https://uno.guilherr.me/",
-      "pt-BR": "https://uno.guilherr.me/pt-br/",
-      "x-default": "https://uno.guilherr.me/",
+      en: "https://ultimatenostalgiaonline.com/",
+      "pt-BR": "https://ultimatenostalgiaonline.com/pt-br/",
+      "x-default": "https://ultimatenostalgiaonline.com/",
     });
   });
 
@@ -33,9 +33,9 @@ describe("MetadataUtil.buildPage()", () => {
     };
     const text = { title: "t", description: "d", ogImageAlt: "a" };
     const metadata = MetadataUtil.buildPage({ localeKey: "pt-br", page, text, site });
-    expect(metadata.alternates?.canonical).toBe("https://uno.guilherr.me/pt-br/sobre/");
-    expect(metadata.alternates?.languages).toMatchObject({ "x-default": "https://uno.guilherr.me/about/" });
-    expect(metadata.openGraph).toMatchObject({ url: "https://uno.guilherr.me/pt-br/sobre/", title: "t" });
+    expect(metadata.alternates?.canonical).toBe("https://ultimatenostalgiaonline.com/pt-br/sobre/");
+    expect(metadata.alternates?.languages).toMatchObject({ "x-default": "https://ultimatenostalgiaonline.com/about/" });
+    expect(metadata.openGraph).toMatchObject({ url: "https://ultimatenostalgiaonline.com/pt-br/sobre/", title: "t" });
   });
 });
 

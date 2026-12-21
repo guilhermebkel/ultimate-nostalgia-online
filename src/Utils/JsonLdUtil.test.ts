@@ -58,7 +58,7 @@ describe("JsonLdUtil.buildGraph()", () => {
       site,
     });
     const aboutPage = findWebPage(aboutGraph);
-    expect(aboutPage.url).toBe("https://uno.guilherr.me/pt-br/sobre/");
+    expect(aboutPage.url).toBe("https://ultimatenostalgiaonline.com/pt-br/sobre/");
     expect(aboutPage.about).toBeUndefined();
 
     const { "@graph": homeGraph } = JsonLdUtil.buildGraph({

@@ -37,8 +37,8 @@ for (const path of pages) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       for (const origin of [
-        "https://zerod.guilherr.me",
-        "https://pebo.guilherr.me",
+        "https://zerod.ultimatenostalgiaonline.com",
+        "https://pebo.ultimatenostalgiaonline.com",
         "https://bestiadle.com",
         "https://herosplay.online",
       ]) {
@@ -73,7 +73,7 @@ test("answers an unknown path with the 404 page", { tag: NEEDS_BROWSER }, async 
 test("the whole Zerod banner opens the game in a new tab", { tag: CRITICAL_FLOW }, async ({ page, context }) => {
   // Why: the new tab is a page of the same context, so its request is answered here instead of reaching the network.
   await context.route(
-    (url) => url.hostname === "zerod.guilherr.me",
+    (url) => url.hostname === "zerod.ultimatenostalgiaonline.com",
     (route) => route.fulfill({ contentType: "text/html", body: "<title>zerod</title>" }),
   );
   await page.goto("/");
@@ -85,7 +85,7 @@ test("the whole Zerod banner opens the game in a new tab", { tag: CRITICAL_FLOW 
     page.mouse.click(box.x + box.width * 0.55, box.y + box.height * 0.3),
   ]);
   await popup.waitForLoadState();
-  expect(popup.url()).toContain("zerod.guilherr.me");
+  expect(popup.url()).toContain("zerod.ultimatenostalgiaonline.com");
 });
 
 for (const name of ["zerod", "pebo", "bestiadle", "heros-play"]) {

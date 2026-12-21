@@ -4,7 +4,7 @@ import { HOST_ID } from "./constants.js";
 import { injectFonts } from "./fonts.js";
 import { parseOptions } from "./options.js";
 
-// The embeddable widget (docs/widget.md): <script src="https://uno.guilherr.me/widget.js" defer></script>
+// The embeddable widget (docs/widget.md): <script src="https://ultimatenostalgiaonline.com/widget.js" defer></script>
 const script = document.currentScript;
 
 const getOrigin = () => {

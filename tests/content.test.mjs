@@ -163,7 +163,7 @@ describe("the content files", () => {
       const html = read(path);
       expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
       expect(html).toContain('data-status="live"');
-      expect(html).toMatch(/<a class="[^"]*cta[^"]*" href="https:\/\/(zerod|pebo)\.guilherr\.me"/);
+      expect(html).toMatch(/<a class="[^"]*cta[^"]*" href="https:\/\/(zerod|pebo)\.ultimatenostalgiaonline\.com"/);
     }
   });
 });

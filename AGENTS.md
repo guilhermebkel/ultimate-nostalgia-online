@@ -1,6 +1,6 @@
 # Ultimate Nostalgia Online (uno)
 
-The hub of games at https://uno.guilherr.me: games you grew up with, reimagined with multiplayer and new mechanics. A static site: a Next.js app exported to plain HTML (`output: "export"`) and styled with Tailwind CSS, hosted on GitHub Pages, English by default and pt-BR second. The page lists the games ([Zerod](https://github.com/guilhermebkel/zerod), Pebo, Bestiadle and Hero's Play are live). Vocabulary is in `GLOSSARY.md`; decisions are in `docs/adr/`; planned work is in GitHub issues. It follows the conventions of [zerod](https://github.com/guilhermebkel/zerod).
+The hub of games at https://ultimatenostalgiaonline.com: games you grew up with, reimagined with multiplayer and new mechanics. A static site: a Next.js app exported to plain HTML (`output: "export"`) and styled with Tailwind CSS, hosted on GitHub Pages, English by default and pt-BR second. The page lists the games ([Zerod](https://github.com/guilhermebkel/zerod), Pebo, Bestiadle and Hero's Play are live). Vocabulary is in `GLOSSARY.md`; decisions are in `docs/adr/`; planned work is in GitHub issues. It follows the conventions of [zerod](https://github.com/guilhermebkel/zerod).
 
 ## Layout
 

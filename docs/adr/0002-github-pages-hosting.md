@@ -13,3 +13,5 @@ Host on GitHub Pages, published by GitHub Actions (`upload-pages-artifact` and `
 ## Consequences
 
 No server to keep. Pages cannot send a 301, so the URLs of the previous uno game answer 404 (`404.html`, noindex) and leave the index with time. A pull request has no preview; `pnpm dev` and the CI artifact stand in for it.
+
+Amended (domain): the custom domain is now the apex `ultimatenostalgiaonline.com`, and `uno.guilherr.me` is only a redirect, set up at Cloudflare outside this repository. Pages serves one custom domain, so the apex is the one in `public/CNAME`; `www` redirects to it. See [deploying](../deploying.md).

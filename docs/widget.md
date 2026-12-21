@@ -5,14 +5,14 @@ A floating button (a tab on a phone) that opens a chat-like panel with the live 
 ## Add it to a game
 
 ```html
-<script src="https://uno.guilherr.me/widget.js" defer></script>
+<script src="https://ultimatenostalgiaonline.com/widget.js" defer></script>
 ```
 
 Every option has a default, so that line is enough. To change one, add a `data-*` attribute to the same tag:
 
 ```html
 <script
-  src="https://uno.guilherr.me/widget.js"
+  src="https://ultimatenostalgiaonline.com/widget.js"
   data-button-position="bottom-left"
   data-button-offset-y="96"
   data-tab-side="left"

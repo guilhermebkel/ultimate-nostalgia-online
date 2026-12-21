@@ -22,3 +22,5 @@ The games live on their own hosts (zerod, pebo, and the next ones). The owner wa
 - `widget.js` is built, not committed (`.gitignore`), like the copied scripts.
 
 Amended by [0015](0015-games-by-other-developers.md): the panel lists the games of uno only, and a game of another maker is cut from the bundle.
+
+Amended (domain): the file is now `https://ultimatenostalgiaonline.com/widget.js`. The old address `https://uno.guilherr.me/widget.js` is meant to redirect to it, a redirect set up at Cloudflare outside this repository.

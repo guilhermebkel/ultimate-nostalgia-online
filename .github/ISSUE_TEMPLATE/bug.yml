@@ -18,7 +18,7 @@ body:
         - Hero's Play
         - Pebo
         - Bestiadle
-        - The hub site (uno.guilherr.me)
+        - The hub site (ultimatenostalgiaonline.com)
     validations:
       required: true
   - type: textarea

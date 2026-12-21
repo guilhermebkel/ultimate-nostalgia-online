@@ -150,9 +150,14 @@
   filter: drop-shadow(0 14px 18px rgb(10 20 60 / 0.35));
 }
 
+/* Why: from the hub breakpoint the fan sits on the right of the card and is centred on its height, not pinned to its bottom, so it does not reach the top edge of the banner. */
 @media (min-width: 900px) {
   .fan {
     left: calc(100% - var(--pad) - var(--cw) * 1.48);
+    bottom: auto;
+    top: 50%;
+    /* Why: the cards turn around a point low in the fan, so their visible cluster sits about 0.12 card widths below the box; the offset centres the cluster, not the box. */
+    translate: 0 calc(-50% - var(--cw) * 0.12);
   }
 }
 

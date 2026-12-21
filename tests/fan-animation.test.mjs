@@ -39,3 +39,16 @@ describe("the entrance of the headings", () => {
     expect(riseBlock).not.toMatch(/opacity/u);
   });
 });
+
+describe("the fan of the Zerod card from the hub breakpoint", () => {
+  // Why: the fan sits beside the text from 900 px, and it is centred on the height of the card, not pinned to its bottom, so the cards do not reach the top edge.
+  it("is centred on its height: its top is at the middle of the card, moved up by its own offset", () => {
+    const hubBlock = [...css.matchAll(/@media \(min-width: 900px\) \{([\s\S]*?)\n\}/gu)]
+      .map((match) => match[1])
+      .find((block) => /\.fan\s*\{/u.test(block));
+
+    expect(hubBlock).toBeDefined();
+    expect(hubBlock).toMatch(/top:\s*50%/u);
+    expect(hubBlock).toMatch(/translate:\s*0 calc\(-50% - var\(--cw\) \* 0\.12\)/u);
+  });
+});

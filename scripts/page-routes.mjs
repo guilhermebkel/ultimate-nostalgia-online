@@ -3,11 +3,12 @@ import { fileURLToPath } from "node:url";
 
 const HOME_KIND = "home";
 const READY_STATUS = "ready";
+const PERF_LOCALE = "en";
 const REGISTRY_PATH = fileURLToPath(new URL("../src/data/pages.json", import.meta.url));
 
 export const readPageRegistry = () => JSON.parse(readFileSync(REGISTRY_PATH, "utf8"));
 
-export const getPageRoutes = (pages) => {
+const findRepresentativePages = (pages) => {
   const ready = pages.filter((page) => page.status === READY_STATUS);
   const home = ready.find((page) => page.kind === HOME_KIND);
   if (home === undefined) {
@@ -17,10 +18,23 @@ export const getPageRoutes = (pages) => {
   const kinds = [...new Set(ready.map((page) => page.kind))];
   const representatives = kinds.map((kind) => ready.find((page) => page.kind === kind));
   // Why: the home comes first and always keeps both of its languages, so "/" and "/pt-br/" are measured whatever the registry order.
-  const ordered = [home, ...representatives.filter((page) => page !== home)];
-  return ordered.flatMap((page) =>
-    Object.entries(page.paths).map(([locale, path]) => ({ id: page.id, kind: page.kind, locale, path })),
-  );
+  return [home, ...representatives.filter((page) => page !== home)];
+};
+
+const buildRoutes = (page, listLocales) =>
+  Object.entries(page.paths)
+    .filter(([locale]) => listLocales(page).includes(locale))
+    .map(([locale, path]) => ({ id: page.id, kind: page.kind, locale, path }));
+
+export const getPageRoutes = (pages) => {
+  const listAllLocales = (page) => Object.keys(page.paths);
+  return findRepresentativePages(pages).flatMap((page) => buildRoutes(page, listAllLocales));
+};
+
+export const getPerfRoutes = (pages) => {
+  const listPerfLocales = (page) => (page.kind === HOME_KIND ? Object.keys(page.paths) : [PERF_LOCALE]);
+  // Why: the pt-BR pages of the other kinds use the same components and CSS, so Lighthouse times the home in both languages and one page of each other kind in English (docs/adr/0017-performance-pages-by-kind.md).
+  return findRepresentativePages(pages).flatMap((page) => buildRoutes(page, listPerfLocales));
 };
 
 export const findUncoveredKinds = (pages, routes) => {

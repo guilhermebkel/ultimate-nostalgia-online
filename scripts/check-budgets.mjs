@@ -79,7 +79,7 @@ const isMain = () => {
 };
 
 if (isMain()) {
-  // Why: the budgets are checked on the same pages as the performance run: one page of each kind, in both languages (docs/adr/0017-performance-pages-by-kind.md).
+  // Why: the budgets are checked on one page of each kind in both languages, which costs no browser run (docs/adr/0017-performance-pages-by-kind.md).
   const root = join(process.cwd(), "dist");
   const routes = getPageRoutes(readPageRegistry());
   let failed = false;

@@ -4,7 +4,7 @@ import { chromium } from "@playwright/test";
 import * as chromeLauncher from "chrome-launcher";
 import lighthouse from "lighthouse";
 import desktopConfig from "lighthouse/core/config/desktop-config.js";
-import { findUncoveredKinds, getPageRoutes, readPageRegistry } from "./page-routes.mjs";
+import { findUncoveredKinds, getPerfRoutes, readPageRegistry } from "./page-routes.mjs";
 
 export const PERF_PORT = 3102;
 // Why: the scores are Lighthouse's 0 to 1 category scores; accessibility is 1 because a lower score is a finding, not a budget.
@@ -125,7 +125,7 @@ const isMain = () => {
 
 if (isMain()) {
   const pages = readPageRegistry();
-  const routes = getPageRoutes(pages);
+  const routes = getPerfRoutes(pages);
   const uncovered = findUncoveredKinds(pages, routes);
   if (uncovered.length > 0) {
     process.stderr.write(`perf: no route measures the ready kinds ${uncovered.join(", ")}.\n`);

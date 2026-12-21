@@ -52,3 +52,13 @@ describe("the fan of the Zerod card from the hub breakpoint", () => {
     expect(hubBlock).toMatch(/translate:\s*0 calc\(-50% - var\(--cw\) \* 0\.12\)/u);
   });
 });
+
+describe("the logo of the header", () => {
+  // Why: the logo hops up on hover; an svg clips what lies outside its viewBox, so the logo must let its top tile show.
+  it("lets its svg show what the hop lifts past the viewBox", () => {
+    const rule = [...css.matchAll(RULE_BLOCK)].find((match) => match[1].trim().endsWith(".logo-link svg"));
+
+    expect(rule).toBeDefined();
+    expect(rule[2]).toMatch(/overflow:\s*visible/u);
+  });
+});

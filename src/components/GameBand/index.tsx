@@ -9,8 +9,9 @@ import { SiteDataUtil } from "@/Utils/SiteDataUtil";
 
 type GameBandProps = { id: ContentId; localeKey: LocaleKey };
 
+// Why: the space under the band is 32 px on a phone and 64 px on a wide screen, so the text below never touches the colour of the band.
 const BAND_CLASS =
-  "relative flex flex-col items-start rounded-[30px] px-[clamp(20px,4vw,44px)] pt-[clamp(24px,4vw,44px)] pb-[clamp(24px,4vw,44px)] text-white motion-safe:animate-rise";
+  "relative mb-[clamp(2rem,1.5rem+2vw,4rem)] flex flex-col items-start rounded-[30px] px-[clamp(20px,4vw,44px)] pt-[clamp(24px,4vw,44px)] pb-[clamp(24px,4vw,44px)] text-white motion-safe:animate-rise";
 
 // Why: the band takes the colour of the game's card, so the page of a game and its card read as one game.
 const ID_TO_BAND_CLASS: Partial<Record<ContentId, string>> = { zerod: "bg-zerod", pebo: "bg-pebo" };

@@ -90,12 +90,12 @@
     }
   },
   {
-    "id": "3d-foosball",
+    "id": "pebo-guide",
     "kind": "article",
     "status": "ready",
     "paths": {
-      "en": "/articles/3d-foosball/",
-      "pt-br": "/pt-br/artigos/pebolim-3d/"
+      "en": "/articles/pebo-guide/",
+      "pt-br": "/pt-br/artigos/guia-pebo/"
     }
   },
   {

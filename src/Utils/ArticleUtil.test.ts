@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ArticleUtil } from "./ArticleUtil";
 import type { ContentId } from "@/Protocols/ContentProtocol";
 
-const ARTICLES: ContentId[] = ["zerod-guide", "3d-foosball", "fair-server"];
+const ARTICLES: ContentId[] = ["zerod-guide", "pebo-guide", "fair-server"];
 
 describe("ArticleUtil.getExcerpt()", () => {
   it.each(ARTICLES.flatMap((id) => (["en", "pt-br"] as const).map((locale) => ({ id, locale }))))(

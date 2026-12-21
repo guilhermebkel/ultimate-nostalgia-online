@@ -1,4 +1,4 @@
-import foosball3dEn from "@/content/en/3d-foosball.json";
+import peboGuideEn from "@/content/en/pebo-guide.json";
 import aboutEn from "@/content/en/about.json";
 import articlesEn from "@/content/en/articles.json";
 import contactEn from "@/content/en/contact.json";
@@ -9,7 +9,7 @@ import privacyEn from "@/content/en/privacy.json";
 import termsEn from "@/content/en/terms.json";
 import zerodGuideEn from "@/content/en/zerod-guide.json";
 import zerodEn from "@/content/en/zerod.json";
-import foosball3dPtBr from "@/content/pt-br/3d-foosball.json";
+import peboGuidePtBr from "@/content/pt-br/pebo-guide.json";
 import aboutPtBr from "@/content/pt-br/about.json";
 import articlesPtBr from "@/content/pt-br/articles.json";
 import contactPtBr from "@/content/pt-br/contact.json";
@@ -53,7 +53,7 @@ export class ContentUtil {
       pebo: peboEn as PageContent,
       articles: articlesEn as PageContent,
       "zerod-guide": zerodGuideEn as PageContent,
-      "3d-foosball": foosball3dEn as PageContent,
+      "pebo-guide": peboGuideEn as PageContent,
       "fair-server": fairServerEn as PageContent,
     },
     "pt-br": {
@@ -66,7 +66,7 @@ export class ContentUtil {
       pebo: peboPtBr as PageContent,
       articles: articlesPtBr as PageContent,
       "zerod-guide": zerodGuidePtBr as PageContent,
-      "3d-foosball": foosball3dPtBr as PageContent,
+      "pebo-guide": peboGuidePtBr as PageContent,
       "fair-server": fairServerPtBr as PageContent,
     },
   };

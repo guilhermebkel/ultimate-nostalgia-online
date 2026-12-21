@@ -11,7 +11,7 @@ export type PageId =
   | "pebo"
   | "articles"
   | "zerod-guide"
-  | "3d-foosball"
+  | "pebo-guide"
   | "fair-server"
   | "about"
   | "contact"

@@ -38,7 +38,7 @@ describe("ContentUtil.formatUpdated()", () => {
   });
 });
 
-const ARTICLE_IDS: ContentId[] = ["zerod-guide", "3d-foosball", "fair-server"];
+const ARTICLE_IDS: ContentId[] = ["zerod-guide", "pebo-guide", "fair-server"];
 
 describe("ContentUtil.getRelatedPageIds()", () => {
   it("lists the articles that a game links to, and the other articles after them for an article", () => {

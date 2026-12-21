@@ -26,7 +26,7 @@ const MINIMUM_WORDS = {
   zerod: 520,
   pebo: 520,
   "zerod-guide": 1100,
-  "3d-foosball": 1100,
+  "pebo-guide": 1100,
   "fair-server": 1100,
 };
 

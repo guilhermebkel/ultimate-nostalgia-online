@@ -42,7 +42,7 @@ describe("GAME_ID_TO_CARD_THEME", () => {
     }
   });
 
-  // Why: below the hub breakpoint the art of a card of another developer sits under its text, and from the hub breakpoint it sits to the right of the text, centred on the height, so the card is square with the text on the left and the art on the right.
+  // Why: below the hub breakpoint the art of a card of another developer sits under its text, and from the hub breakpoint it sits to the right of the text, centred on the height, so the card keeps the text on the left and the art on the right.
   it("moves the art of a card of another developer beside the text from the hub breakpoint", () => {
     for (const id of ["bestiadle", "heros-play"] as const) {
       const theme = GAME_ID_TO_CARD_THEME[id];
@@ -53,8 +53,27 @@ describe("GAME_ID_TO_CARD_THEME", () => {
       expect(theme.art.className, id).toContain("hub:right-[22px]");
       expect(theme.art.className, id).toContain("hub:w-[28%]");
       expect(theme.art.className, id).toContain("hub:-translate-y-1/2");
-      expect(theme.className, id).toContain("hub:aspect-square");
       expect(theme.className, id).toContain("hub:pr-[calc(28%+34px)]");
+    }
+  });
+
+  // Why: the cards of other developers were square from the hub breakpoint, which left an empty band under the text; a card now takes its height from its content, so a square format (or a fixed height) must not come back.
+  it("gives the cards of other developers no square format and no fixed height from the hub breakpoint", () => {
+    for (const id of ["bestiadle", "heros-play"] as const) {
+      const { className } = GAME_ID_TO_CARD_THEME[id];
+      expect(className, id).not.toContain("aspect-");
+      expect(className, id).not.toMatch(/hub:h-/);
+      expect(className, id).not.toMatch(/hub:self-/);
+      expect(className, id).toContain("hub:min-h-[240px]");
+    }
+  });
+
+  // Why: two cards of one row share the height only while both are grid items that stretch; a card that aligns itself would be shorter than its neighbour.
+  it("keeps the two cards of other developers stretched to one row height from the hub breakpoint", () => {
+    for (const id of ["bestiadle", "heros-play"] as const) {
+      const { className } = GAME_ID_TO_CARD_THEME[id];
+      expect(className, id).not.toMatch(/hub:(self|place-self|justify-self|align-self)/);
+      expect(className, id).not.toMatch(/(^|\s)(self|place-self|justify-self|align-self)-/);
     }
   });
 });

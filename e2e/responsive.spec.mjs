@@ -48,6 +48,32 @@ for (const path of pages) {
   }
 }
 
+// Why: the cards of other developers keep the rectangle of their content from the hub breakpoint, and both cards of a row share its height; a browser measures the boxes, which a class test cannot.
+for (const path of pages) {
+  for (const width of [900, 1024, 1440, 1920]) {
+    test(
+      `the cards of other developers of ${path} are rectangles of one height at ${width}px`,
+      { tag: NEEDS_BROWSER },
+      async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        await waitForFiniteAnimations(page);
+        const bestiadle = await page.locator("#bestiadle").boundingBox();
+        const heros = await page.locator("#heros-play").boundingBox();
+        expect(bestiadle).not.toBeNull();
+        expect(heros).not.toBeNull();
+        expect(bestiadle.width / bestiadle.height).toBeGreaterThan(1.2);
+        expect(heros.width / heros.height).toBeGreaterThan(1.2);
+        expect(Math.abs(bestiadle.height - heros.height)).toBeLessThanOrEqual(1);
+        // Why: the space under the button is the card's bottom padding (22 px), the same as the space above the status label, not a band of the old square.
+        const button = await page.locator("#bestiadle a.cta").boundingBox();
+        expect(bestiadle.y + bestiadle.height - (button.y + button.height)).toBeLessThanOrEqual(40);
+      },
+    );
+  }
+}
+
 test.describe("Zerod card", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

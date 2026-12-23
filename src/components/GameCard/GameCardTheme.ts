@@ -30,7 +30,7 @@ export type ArtOfKind<Kind extends ArtKind> = Extract<CardArt, { kind: Kind }>;
 // Why: the titles of the cards of other developers and of Pebo share one size and line height, as in the prototype.
 const CARD_TITLE_LARGE = "mt-[14px] text-[clamp(2.6rem,1rem+4.4vw,5.2rem)] leading-[.95]";
 
-// Why: the cards of other developers are smaller than the cards of uno, so their titles are too; a square card of two columns holds the title beside the art.
+// Why: the cards of other developers are smaller than the cards of uno, so their titles are too; a card of two columns holds the title beside the art.
 const CARD_TITLE_OTHER = "mt-[14px] text-[clamp(1.7rem,1.2rem+1.4vw,2.4rem)] leading-[.95]";
 
 // Why: keyed by GameId, so a game added to the union does not compile until it has a card; games.json is checked against the union by a test.
@@ -49,9 +49,9 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
   bestiadle: {
     status: "live",
     tilt: 8,
-    // Why: below the hub breakpoint the art is under the text (its padding is reserved), so the text never sits under it; from the hub breakpoint the card is square, the text on the left and the art on the right, and the right padding keeps the text out of the art's column.
+    // Why: below the hub breakpoint the art is under the text (its padding is reserved), so the text never sits under it; from the hub breakpoint the card is a rectangle whose height comes from its text and button (the two cards of a row share it), the text on the left and the art on the right, and the right padding keeps the text out of the art's column.
     className:
-      "min-h-[420px] overflow-visible bg-bestiadle p-(--pad) pb-[calc(var(--pad)+var(--bw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--bw:min(39vw,150px)] hub:aspect-square hub:min-h-0 hub:p-[22px] hub:pr-[calc(28%+34px)] hub:pb-[22px] motion-safe:animate-pop-2",
+      "min-h-[420px] overflow-visible bg-bestiadle p-(--pad) pb-[calc(var(--pad)+var(--bw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--bw:min(39vw,150px)] hub:min-h-[240px] hub:p-[22px] hub:pr-[calc(28%+34px)] hub:pb-[22px] motion-safe:animate-pop-2",
     titleClassName: CARD_TITLE_OTHER,
     textClassName: "mt-4",
     art: {
@@ -67,7 +67,7 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
     status: "live",
     tilt: 8,
     className:
-      "min-h-[420px] overflow-visible bg-heros p-(--pad) pb-[calc(var(--pad)+var(--pw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--pw:min(62vw,300px)] hub:aspect-square hub:min-h-0 hub:p-[22px] hub:pr-[calc(28%+34px)] hub:pb-[22px] motion-safe:animate-pop-2",
+      "min-h-[420px] overflow-visible bg-heros p-(--pad) pb-[calc(var(--pad)+var(--pw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--pw:min(62vw,300px)] hub:min-h-[240px] hub:p-[22px] hub:pr-[calc(28%+34px)] hub:pb-[22px] motion-safe:animate-pop-2",
     titleClassName: CARD_TITLE_OTHER,
     textClassName: "mt-4",
     art: {

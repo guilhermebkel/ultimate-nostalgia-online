@@ -19,7 +19,7 @@ const mountWidget = (options = {}) => {
     options: { ...DEFAULTS, ...options },
     hostname: "example.com",
     documentLang: "en",
-    origin: "https://uno.guilherr.me",
+    origin: "https://ultimatenostalgiaonline.com",
   });
   document.body.append(host);
   const shadow = host.shadowRoot;

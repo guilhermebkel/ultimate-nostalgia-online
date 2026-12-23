@@ -11,12 +11,12 @@
 
 ## Games
 
-| Game        | Description                               | Status  | Link                                           |
-| ----------- | ----------------------------------------- | ------- | ---------------------------------------------- |
-| Zerod       | A free card game for up to 12 friends.    | Out now | [zerod.guilherr.me](https://zerod.guilherr.me) |
-| Pebo        | Online 3D foosball. Up to 8 friends.      | Out now | [pebo.guilherr.me](https://pebo.guilherr.me)   |
-| Bestiadle   | A free daily guessing game about animals. | Out now | [bestiadle.com](https://bestiadle.com/)        |
-| Hero's Play | A rock rhythm game in the browser.        | Out now | [herosplay.online](https://herosplay.online/)  |
+| Game        | Description                               | Status  | Link                                                                           |
+| ----------- | ----------------------------------------- | ------- | ------------------------------------------------------------------------------ |
+| Zerod       | A free card game for up to 12 friends.    | Out now | [zerod.ultimatenostalgiaonline.com](https://zerod.ultimatenostalgiaonline.com) |
+| Pebo        | Online 3D foosball. Up to 8 friends.      | Out now | [pebo.ultimatenostalgiaonline.com](https://pebo.ultimatenostalgiaonline.com)   |
+| Bestiadle   | A free daily guessing game about animals. | Out now | [bestiadle.com](https://bestiadle.com/)                                        |
+| Hero's Play | A rock rhythm game in the browser.        | Out now | [herosplay.online](https://herosplay.online/)                                  |
 
 ## What you get
 

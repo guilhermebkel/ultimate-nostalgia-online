@@ -116,7 +116,7 @@ describe.each(homeLocales)("the home page $name", ({ locale }) => {
       expect(html).not.toContain(`id="${game.id}-link"`);
     }
     // Why: a live game has the button and a link that covers the whole banner, which is hidden from keyboard and screen readers.
-    const links = html.match(/<a [^>]*href="https:\/\/zerod\.guilherr\.me"[^>]*>/g);
+    const links = html.match(/<a [^>]*href="https:\/\/zerod\.ultimatenostalgiaonline\.com"[^>]*>/g);
     expect(links).toHaveLength(2);
     expect(links.filter((tag) => tag.includes('aria-hidden="true"') && tag.includes('tabindex="-1"'))).toHaveLength(1);
   });

@@ -27,9 +27,9 @@ describe("LlmsUtil.build()", () => {
   });
 
   it("lists the other pages with their name, description and address, and prints no heading without them", () => {
-    const page = { name: "About", description: "About uno.", href: "https://uno.guilherr.me/about/" };
+    const page = { name: "About", description: "About uno.", href: "https://ultimatenostalgiaonline.com/about/" };
     expect(LlmsUtil.build({ games: [], pages: [page], english })).toContain(
-      "## Pages\n\n- [About](https://uno.guilherr.me/about/): About uno.",
+      "## Pages\n\n- [About](https://ultimatenostalgiaonline.com/about/): About uno.",
     );
     expect(LlmsUtil.build({ games: [], pages: [], english })).not.toContain("## Pages");
   });

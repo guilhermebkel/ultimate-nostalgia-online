@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://uno.guilherr.me/sitemap.xml
+Sitemap: https://ultimatenostalgiaonline.com/sitemap.xml

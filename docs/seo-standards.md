@@ -8,7 +8,7 @@ A page is ready when its entry in `src/data/pages.json` says `"status": "ready"`
 
 - A page of long text has one `h1`: its title from `src/content`, which is also its `<title>` and its description (`tests/seo.test.mjs`, "the text page"). On a game page the `h1` sits in the band of the game. An article is described with a `WebPage` in the structured data, the nearest type that `JsonLdUtil` has; an `Article` type is not written yet.
 - One `h1` (the intro line of the home, a plain sentence that says what the site is), a unique `title` of 10 to 65 characters, and a `description` of 70 to 175 characters that says what the hub is.
-- A canonical, absolute, `https`, with the host `uno.guilherr.me`, equal to `og:url`.
+- A canonical, absolute, `https`, with the host `ultimatenostalgiaonline.com`, equal to `og:url`.
 - `hreflang` alternates for every locale and `x-default` pointing at `/`, on every page (the alternates are reciprocal).
 - Open Graph and Twitter tags, with `og.png` at 1200×630 and an `og:image:alt`.
 - `<html lang>` equal to the language of the text. `robots` never has `noindex` or `nosnippet` (only `404.html` has `noindex`).

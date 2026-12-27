@@ -254,8 +254,8 @@ describe("links that leave the page", () => {
     (file) => {
       const anchors = [...read(file).matchAll(/<a\s[^>]*>/g)].map((m) => m[0]);
       const external = anchors.filter((tag) => /href="https?:\/\//.test(tag));
-      // Why: each live card has two external links (the banner and the button) and the footer has one (GitHub): four live cards make eight, plus the footer.
-      expect(external.length).toBe(9);
+      // Why: each live card has two external links (the banner and the button) and the footer has one (GitHub): six live cards make twelve, plus the footer.
+      expect(external.length).toBe(13);
       for (const tag of external) {
         expect(tag, tag).toContain('target="_blank"');
         expect(tag, tag).toContain('rel="noopener"');

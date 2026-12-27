@@ -72,6 +72,24 @@
     }
   },
   {
+    "id": "tilo",
+    "kind": "game",
+    "status": "ready",
+    "paths": {
+      "en": "/tilo/",
+      "pt-br": "/pt-br/tilo/"
+    }
+  },
+  {
+    "id": "abstruct",
+    "kind": "game",
+    "status": "ready",
+    "paths": {
+      "en": "/abstruct/",
+      "pt-br": "/pt-br/abstruct/"
+    }
+  },
+  {
     "id": "articles",
     "kind": "articles",
     "status": "ready",

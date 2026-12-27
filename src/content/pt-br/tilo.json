@@ -1,0 +1,99 @@
+{
+  "title": "Tilo: dominó online para 2 a 8 amigos, grátis no navegador",
+  "description": "Tilo é dominó online grátis para 2 a 8 jogadores. Abra uma sala, envie o link aos amigos e jogue no navegador, sem conta. Modos All Fives e All Threes.",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Tilo é uma mesa de dominó no navegador. Você escolhe um apelido, abre uma sala e envia o link ou o código aos amigos. Não precisa de conta, de e-mail nem de aplicativo."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Dois modos"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Quem cria a sala escolhe o modo antes de a partida começar. No All Fives, cada jogada que deixa as pontas abertas somando um múltiplo de 5 marca pontos. No All Threes, o múltiplo é 3."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Como começar uma partida"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Abra o jogo e escolha um apelido."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Abra uma sala e envie o link ou o código aos amigos."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Quem criou a sala escolhe o modo e a meta, adiciona bots nos lugares vazios se precisar e começa a partida com 2 a 8 pessoas."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Na sua vez, as peças que você pode jogar acendem. Arraste a peça até o lugar ou toque na peça e depois no lugar."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Voltar à partida"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Se a conexão cair ou a página for recarregada, você volta ao seu lugar, com a sua mão. Se demorar, um bot joga por você até você voltar."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "external",
+          "href": "https://tilo.ultimatenostalgiaonline.com",
+          "text": "Jogar agora no Tilo"
+        }
+      ]
+    }
+  ]
+}

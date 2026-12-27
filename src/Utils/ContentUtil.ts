@@ -4,8 +4,10 @@ import articlesEn from "@/content/en/articles.json";
 import contactEn from "@/content/en/contact.json";
 import fairServerEn from "@/content/en/fair-server.json";
 import gamesEn from "@/content/en/games.json";
+import abstructEn from "@/content/en/abstruct.json";
 import peboEn from "@/content/en/pebo.json";
 import privacyEn from "@/content/en/privacy.json";
+import tiloEn from "@/content/en/tilo.json";
 import termsEn from "@/content/en/terms.json";
 import zerodGuideEn from "@/content/en/zerod-guide.json";
 import zerodEn from "@/content/en/zerod.json";
@@ -15,8 +17,10 @@ import articlesPtBr from "@/content/pt-br/articles.json";
 import contactPtBr from "@/content/pt-br/contact.json";
 import fairServerPtBr from "@/content/pt-br/fair-server.json";
 import gamesPtBr from "@/content/pt-br/games.json";
+import abstructPtBr from "@/content/pt-br/abstruct.json";
 import peboPtBr from "@/content/pt-br/pebo.json";
 import privacyPtBr from "@/content/pt-br/privacy.json";
+import tiloPtBr from "@/content/pt-br/tilo.json";
 import termsPtBr from "@/content/pt-br/terms.json";
 import zerodGuidePtBr from "@/content/pt-br/zerod-guide.json";
 import zerodPtBr from "@/content/pt-br/zerod.json";
@@ -51,6 +55,8 @@ export class ContentUtil {
       games: gamesEn as PageContent,
       zerod: zerodEn as PageContent,
       pebo: peboEn as PageContent,
+      tilo: tiloEn as PageContent,
+      abstruct: abstructEn as PageContent,
       articles: articlesEn as PageContent,
       "zerod-guide": zerodGuideEn as PageContent,
       "pebo-guide": peboGuideEn as PageContent,
@@ -64,6 +70,8 @@ export class ContentUtil {
       games: gamesPtBr as PageContent,
       zerod: zerodPtBr as PageContent,
       pebo: peboPtBr as PageContent,
+      tilo: tiloPtBr as PageContent,
+      abstruct: abstructPtBr as PageContent,
       articles: articlesPtBr as PageContent,
       "zerod-guide": zerodGuidePtBr as PageContent,
       "pebo-guide": peboGuidePtBr as PageContent,

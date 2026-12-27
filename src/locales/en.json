@@ -59,6 +59,16 @@
       "text": "A free card game for up to 12 friends.",
       "short": "A free card game for up to 12 friends."
     },
+    "tilo": {
+      "name": "Tilo",
+      "text": "Online dominoes for 2 to 8 friends. Open a room and send the link.",
+      "short": "Online dominoes for 2 to 8 friends. Open a room and send the link."
+    },
+    "abstruct": {
+      "name": "Abstruct",
+      "text": "A 3D party game for 3 to 8 friends. Stack a sculpture, then guess its phrase.",
+      "short": "A 3D party game for 3 to 8 friends. Stack a sculpture, then guess its phrase."
+    },
     "bestiadle": {
       "name": "Bestiadle",
       "text": "A free daily guessing game about animals.",

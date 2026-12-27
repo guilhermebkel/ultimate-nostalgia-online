@@ -1,0 +1,81 @@
+{
+  "title": "Abstruct: jogo de festa 3D online e grátis para 3 a 8 amigos",
+  "description": "Abstruct é um jogo de festa 3D online e grátis para 3 a 8 jogadores. Monte uma escultura com peças de madeira e plástico e vote na frase que combina com cada uma. Sem conta.",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Abstruct é um jogo de festa 3D que roda no navegador. Em cada rodada, cada jogador recebe uma frase secreta e empilha até 14 peças numa escultura. Não precisa de conta para jogar."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Uma rodada, passo a passo"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Construção: cada jogador empilha até 14 peças de madeira e plástico numa escultura."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Tremor: quando a construção termina, um tremor pode sacudir as esculturas, se quem criou a sala tiver ligado a opção."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Votação: todos votam qual frase combina com cada escultura, menos a própria."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Revelação: cada escultura aparece com o autor e a frase. Acertos dão pontos."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Sala e frases"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Basta um apelido e o código da sala. Quem cria a sala escolhe as rodadas (2, 4 ou 6), o tempo de construção (60, 90 ou 120 segundos), o tremor e o idioma das frases, inglês ou português. Cada rodada tira as frases de um nível: Coisas, Seres, Situações ou Sentimentos."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "external",
+          "href": "https://abstruct.ultimatenostalgiaonline.com",
+          "text": "Jogar agora no Abstruct"
+        }
+      ]
+    }
+  ]
+}

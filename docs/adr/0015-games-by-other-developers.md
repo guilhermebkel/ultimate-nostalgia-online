@@ -8,7 +8,7 @@ The hub lists games made by uno and games made by other developers that the owne
 
 ## Decision
 
-Each game of `games.json` has a `maker`: `uno` for the games made by uno (Zerod, Pebo) and `other` for the games of other developers (Bestiadle, Hero's Play). The field is required and the tests check it.
+Each game of `games.json` has a `maker`: `uno` for the games made by uno (Zerod, Pebo, Tilo, Abstruct) and `other` for the games of other developers (Bestiadle, Hero's Play). The field is required and the tests check it.
 
 The home groups the games of `other` under their own title ("Games by other developers", pt-BR "Jogos de outros desenvolvedores"), and their button says "Play on their site" (pt-BR "Jogar no site deles"). The copy adds no other note. The texts are in the locale files, in both languages.
 

@@ -1,0 +1,81 @@
+{
+  "title": "Abstruct: a free online 3D party game for 3 to 8 friends",
+  "description": "Abstruct is a free online 3D party game for 3 to 8 players. Stack a sculpture from wood and plastic pieces, then vote on the phrase that fits each one. No account needed.",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Abstruct is a 3D party game that runs in the browser. Each round, every player gets a secret phrase and stacks up to 14 pieces into a sculpture. You do not need an account to play."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A round, step by step"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Build: each player stacks up to 14 pieces of wood and plastic into a sculpture."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Tremor: when the build ends, a tremor can shake the sculptures, if the host turned it on."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Vote: everybody votes which phrase fits each sculpture, except their own."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Reveal: each sculpture appears with its author and its phrase. Correct guesses earn points."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Rooms and phrases"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A nickname and a room code are all it takes. The host sets the rounds (2, 4 or 6), the build time (60, 90 or 120 seconds), the tremor and the language of the phrases, English or pt-BR. Each round draws its phrases from one level: Things, Beings, Situations or Feelings."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "external",
+          "href": "https://abstruct.ultimatenostalgiaonline.com",
+          "text": "Play Abstruct now"
+        }
+      ]
+    }
+  ]
+}

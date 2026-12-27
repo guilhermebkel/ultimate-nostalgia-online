@@ -31,4 +31,18 @@ export const GAME_ID_TO_ART = {
     size: { width: 217, height: 514 },
     className: "art-pebo",
   },
+  tilo: {
+    color: "#0d5358",
+    kind: "image",
+    src: "/img/tilo.webp",
+    size: { width: 512, height: 512 },
+    className: "art-tilo",
+  },
+  abstruct: {
+    color: "#46318f",
+    kind: "image",
+    src: "/img/abstruct.webp",
+    size: { width: 512, height: 512 },
+    className: "art-abstruct",
+  },
 };

@@ -9,6 +9,8 @@ export type PageId =
   | "games"
   | "zerod"
   | "pebo"
+  | "tilo"
+  | "abstruct"
   | "articles"
   | "zerod-guide"
   | "pebo-guide"

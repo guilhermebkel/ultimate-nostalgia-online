@@ -14,7 +14,12 @@ const BAND_CLASS =
   "relative mb-[clamp(2rem,1.5rem+2vw,4rem)] flex flex-col items-start rounded-[30px] px-[clamp(20px,4vw,44px)] pt-[clamp(24px,4vw,44px)] pb-[clamp(24px,4vw,44px)] text-white motion-safe:animate-rise";
 
 // Why: the band takes the colour of the game's card, so the page of a game and its card read as one game.
-const ID_TO_BAND_CLASS: Partial<Record<ContentId, string>> = { zerod: "bg-zerod", pebo: "bg-pebo" };
+const ID_TO_BAND_CLASS: Partial<Record<ContentId, string>> = {
+  zerod: "bg-zerod",
+  pebo: "bg-pebo",
+  tilo: "bg-tilo",
+  abstruct: "bg-abstruct",
+};
 
 export const GameBand = ({ id, localeKey }: GameBandProps) => {
   const locale = SiteDataUtil.getLocale(localeKey);

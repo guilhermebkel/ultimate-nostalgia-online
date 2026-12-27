@@ -25,6 +25,8 @@ const EXPECTED_IMAGE_SIZES = {
   "/img/heros-play.webp": { format: "VP8 ", width: 544, height: 534 },
   "/img/pebo-figure.webp": { format: "VP8X", width: 217, height: 514 },
   "/img/bestiadle.webp": { format: "VP8L", width: 192, height: 192 },
+  "/img/tilo.webp": { format: "VP8L", width: 512, height: 512 },
+  "/img/abstruct.webp": { format: "VP8L", width: 512, height: 512 },
 };
 
 // Why: each WebP container keeps its size at its own offsets, so each format has its own reader.

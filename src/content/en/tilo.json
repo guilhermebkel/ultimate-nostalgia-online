@@ -1,0 +1,99 @@
+{
+  "title": "Tilo: online dominoes for 2 to 8 friends, free in your browser",
+  "description": "Tilo is free online dominoes for 2 to 8 players. Open a room, send the link to your friends and play in the browser, with no account. Modes: All Fives and All Threes.",
+  "blocks": [
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Tilo is a domino table in the browser. You pick a nickname, open a room and send the link or the code to your friends. You do not need an account, an e-mail or an app."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Two modes"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "The host chooses the mode before the match starts. In All Fives, a play that makes the open ends add up to a multiple of 5 scores. In All Threes, the multiple is 3."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "How to start a match"
+        }
+      ]
+    },
+    {
+      "type": "ul",
+      "items": [
+        [
+          {
+            "type": "text",
+            "text": "Open the game and pick a nickname."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Open a room and send the link or the code to your friends."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The host sets the mode and the target, adds bots to the empty seats if needed, and starts the match with 2 to 8 people."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "On your turn, the tiles you can play light up. Drag a tile to its place, or tap the tile and then the place."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "inline": [
+        {
+          "type": "text",
+          "text": "Back to the match"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "text",
+          "text": "A dropped connection or a reloaded page returns you to your seat, with your own hand. If you take long, a bot plays for you until you are back."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "inline": [
+        {
+          "type": "external",
+          "href": "https://tilo.ultimatenostalgiaonline.com",
+          "text": "Play Tilo now"
+        }
+      ]
+    }
+  ]
+}

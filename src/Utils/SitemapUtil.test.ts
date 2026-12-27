@@ -11,10 +11,10 @@ describe("SitemapUtil.build()", () => {
     expect(xml).toContain("<loc>https://ultimatenostalgiaonline.com/about/</loc>");
     expect(xml).toContain("<loc>https://ultimatenostalgiaonline.com/pt-br/sobre/</loc>");
     expect(xml).toContain("<loc>https://ultimatenostalgiaonline.com/zerod/</loc>");
-    expect(xml.match(/<lastmod>2026-11-20<\/lastmod>/g)).toHaveLength(24);
+    expect(xml.match(/<lastmod>2026-11-20<\/lastmod>/g)).toHaveLength(28);
   });
 
   it("points every url at every language of its page", () => {
-    expect(xml.match(/hreflang="pt-BR"/g)).toHaveLength(24);
+    expect(xml.match(/hreflang="pt-BR"/g)).toHaveLength(28);
   });
 });

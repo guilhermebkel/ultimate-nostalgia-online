@@ -95,4 +95,38 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
         "absolute left-1/2 bottom-[4%] z-[3] h-(--ph) w-auto -translate-x-1/2 origin-bottom rotate-[calc(4deg+var(--tilt,0)*1deg)] [filter:drop-shadow(0_14px_16px_rgb(0_0_0/.3))] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[6%] hub:bottom-auto hub:left-auto hub:h-[84%] hub:translate-x-0 hub:-translate-y-1/2",
     },
   },
+  tilo: {
+    status: "live",
+    tilt: 8,
+    // Why: uno's cards of this kind follow Pebo's (full width, large title); the app icon is square, so from the hub breakpoint it sits on the right, centred on the height, and the right padding keeps the text out of its column.
+    className:
+      "col-span-full min-h-[420px] overflow-visible bg-tilo p-(--pad) pb-[calc(var(--pad)+var(--aw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--aw:min(39vw,150px)] hub:min-h-[340px] hub:pb-(--pad) hub:pr-[calc(6%+var(--aw)+24px)] hub:[--aw:clamp(160px,20vw,240px)] motion-safe:animate-pop-2",
+    titleClassName: CARD_TITLE_LARGE,
+    textClassName: "mt-4",
+    art: {
+      kind: "image",
+      src: "/img/tilo.webp",
+      width: 512,
+      height: 512,
+      className:
+        "absolute left-1/2 bottom-[24px] z-[3] w-(--aw) -translate-x-1/2 rotate-[calc(-4deg+var(--tilt,0)*1deg)] rounded-[22px] shadow-[0_18px_34px_rgb(0_0_0/.45)] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[6%] hub:bottom-auto hub:left-auto hub:translate-x-0 hub:-translate-y-1/2",
+    },
+  },
+  abstruct: {
+    status: "live",
+    tilt: 8,
+    // Why: uno's cards of this kind follow Pebo's (full width, large title); the app icon is square, so from the hub breakpoint it sits on the right, centred on the height, and the right padding keeps the text out of its column.
+    className:
+      "col-span-full min-h-[420px] overflow-visible bg-abstruct p-(--pad) pb-[calc(var(--pad)+var(--aw)+36px)] text-white [--pad:clamp(24px,3.2vw,48px)] [--aw:min(39vw,150px)] hub:min-h-[340px] hub:pb-(--pad) hub:pr-[calc(6%+var(--aw)+24px)] hub:[--aw:clamp(160px,20vw,240px)] motion-safe:animate-pop-2",
+    titleClassName: CARD_TITLE_LARGE,
+    textClassName: "mt-4",
+    art: {
+      kind: "image",
+      src: "/img/abstruct.webp",
+      width: 512,
+      height: 512,
+      className:
+        "absolute left-1/2 bottom-[24px] z-[3] w-(--aw) -translate-x-1/2 rotate-[calc(-4deg+var(--tilt,0)*1deg)] rounded-[22px] shadow-[0_18px_34px_rgb(0_0_0/.45)] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[6%] hub:bottom-auto hub:left-auto hub:translate-x-0 hub:-translate-y-1/2",
+    },
+  },
 };

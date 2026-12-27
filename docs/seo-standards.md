@@ -20,7 +20,7 @@ A page is ready when its entry in `src/data/pages.json` says `"status": "ready"`
 - All the text is in the static HTML. No script builds, translates or reveals it.
 - The first thing on the page says what it is: the intro line. Keep it a plain sentence, not a slogan.
 - Facts that change (a game going live) change in `games.json` and the locales, and `lastmod` follows the last commit.
-- Use real names: "Zerod", "Pebo", "Bestiadle", "Hero's Play". The hub is "uno" in lowercase; the full name, "Ultimate Nostalgia Online", is written in the description and the footer.
+- Use real names: "Zerod", "Pebo", "Tilo", "Abstruct", "Bestiadle", "Hero's Play". The hub is "uno" in lowercase; the full name, "Ultimate Nostalgia Online", is written in the description and the footer.
 
 ## Site files (all generated)
 

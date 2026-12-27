@@ -39,6 +39,8 @@ for (const path of pages) {
       for (const origin of [
         "https://zerod.ultimatenostalgiaonline.com",
         "https://pebo.ultimatenostalgiaonline.com",
+        "https://tilo.ultimatenostalgiaonline.com",
+        "https://abstruct.ultimatenostalgiaonline.com",
         "https://bestiadle.com",
         "https://herosplay.online",
       ]) {
@@ -114,7 +116,7 @@ test("the whole Zerod banner opens the game in a new tab", { tag: CRITICAL_FLOW 
   expect(popup.url()).toContain("zerod.ultimatenostalgiaonline.com");
 });
 
-for (const name of ["zerod", "pebo", "bestiadle", "heros-play"]) {
+for (const name of ["zerod", "pebo", "tilo", "abstruct", "bestiadle", "heros-play"]) {
   test(`the art of the ${name} card follows the pointer`, { tag: NEEDS_BROWSER }, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");

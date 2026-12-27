@@ -59,6 +59,16 @@
       "text": "Um jogo de cartas grátis para até 12 amigos.",
       "short": "Um jogo de cartas grátis para até 12 amigos."
     },
+    "tilo": {
+      "name": "Tilo",
+      "text": "Dominó online para 2 a 8 amigos. Abra uma sala e envie o link.",
+      "short": "Dominó online para 2 a 8 amigos. Abra uma sala e envie o link."
+    },
+    "abstruct": {
+      "name": "Abstruct",
+      "text": "Jogo de festa 3D para 3 a 8 amigos. Monte uma escultura e depois adivinhe a frase dela.",
+      "short": "Jogo de festa 3D para 3 a 8 amigos. Monte uma escultura e depois adivinhe a frase dela."
+    },
     "bestiadle": {
       "name": "Bestiadle",
       "text": "Um jogo diário e grátis de adivinhação sobre animais.",

@@ -14,6 +14,8 @@ describe("tracking markup", () => {
     expect(cards.map((card) => [card[1], card[2]])).toEqual([
       ["zerod", "live"],
       ["pebo", "live"],
+      ["tilo", "live"],
+      ["abstruct", "live"],
       ["bestiadle", "live"],
       ["heros-play", "live"],
     ]);
@@ -23,7 +25,7 @@ describe("tracking markup", () => {
     const clicks = [
       ...read(file).matchAll(/data-track-event="game_card_click" data-track-param-placement="([^"]+)"/g),
     ].map((match) => match[1]);
-    expect(clicks).toEqual(["banner", "button", "banner", "button", "banner", "button", "banner", "button"]);
+    expect(clicks).toEqual(Array(6).fill(["banner", "button"]).flat());
   });
 
   it.each(pages)("%s marks the GitHub footer link", (file) => {
@@ -43,6 +45,8 @@ describe("tracking markup", () => {
       [...getCard(html, gameId).matchAll(/<a [^>]*data-track-param-placement="([a-z]+)"/g)].map((match) => match[1]);
     expect(getPlacements("zerod")).toEqual(["banner", "button"]);
     expect(getPlacements("pebo")).toEqual(["banner", "button"]);
+    expect(getPlacements("tilo")).toEqual(["banner", "button"]);
+    expect(getPlacements("abstruct")).toEqual(["banner", "button"]);
     expect(getPlacements("bestiadle")).toEqual(["banner", "button"]);
     expect(getPlacements("heros-play")).toEqual(["banner", "button"]);
   });
@@ -51,7 +55,7 @@ describe("tracking markup", () => {
     const html = read(file);
     const getBanner = (gameId) => getCard(html, gameId).match(/<a [^>]*data-track-param-placement="banner"[^>]*>/)[0];
     const getButton = (gameId) => getCard(html, gameId).match(/<a [^>]*data-track-param-placement="button"[^>]*>/)[0];
-    for (const gameId of ["zerod", "pebo", "bestiadle", "heros-play"]) {
+    for (const gameId of ["zerod", "pebo", "tilo", "abstruct", "bestiadle", "heros-play"]) {
       expect(getBanner(gameId)).toContain('aria-hidden="true"');
       expect(getButton(gameId)).not.toContain("aria-hidden");
     }

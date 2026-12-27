@@ -61,13 +61,13 @@
     },
     "tilo": {
       "name": "Tilo",
-      "text": "Online dominoes for 2 to 8 friends. Open a room and send the link.",
-      "short": "Online dominoes for 2 to 8 friends. Open a room and send the link."
+      "text": "Online dominoes for 2 to 8 friends.",
+      "short": "Online dominoes for 2 to 8 friends."
     },
     "abstruct": {
       "name": "Abstruct",
-      "text": "A 3D party game for 3 to 8 friends. Stack a sculpture, then guess its phrase.",
-      "short": "A 3D party game for 3 to 8 friends. Stack a sculpture, then guess its phrase."
+      "text": "A 3D party game for 3 to 8 friends.",
+      "short": "A 3D party game for 3 to 8 friends."
     },
     "bestiadle": {
       "name": "Bestiadle",

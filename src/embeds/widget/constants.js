@@ -32,7 +32,7 @@ export const GAME_ID_TO_ART = {
     className: "art-pebo",
   },
   tilo: {
-    color: "#0d5358",
+    color: "#c8431f",
     kind: "image",
     src: "/img/tilo.webp",
     size: { width: 512, height: 512 },

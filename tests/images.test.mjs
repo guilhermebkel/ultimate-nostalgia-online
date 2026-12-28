@@ -85,6 +85,13 @@ describe("the images of the game cards", () => {
     );
   });
 
+  // Why: a lossless WebP keeps its alpha flag in the bit after the two 14-bit sizes; the Tilo icon is a full square, so its header must say it has no alpha and its corners cannot show the card behind them.
+  it("has an opaque Tilo icon, so its corners do not show the coral of the card", () => {
+    const bits = readFileSync(join(publicDir, "/img/tilo.webp")).readUInt32LE(VP8L_HEADER_OFFSET);
+    const ALPHA_IS_USED_BIT = 28;
+    expect((bits >>> ALPHA_IS_USED_BIT) & 1).toBe(0);
+  });
+
   // Why: the widget lists the games of uno only, so its images are the images of the uno cards.
   it("gives the widget the same images and sizes as the cards of the games of uno", () => {
     const unoIds = new Set(

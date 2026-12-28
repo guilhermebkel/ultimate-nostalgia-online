@@ -15,6 +15,11 @@ describe("GAME_ID_TO_CARD_THEME", () => {
     }
   });
 
+  // Why: the Tilo icon is a full square; a rounded frame would show the coral of the card in its corners.
+  it("gives the Tilo art no rounded corners", () => {
+    expect(GAME_ID_TO_CARD_THEME.tilo.art).toMatchObject({ className: expect.not.stringContaining("rounded") });
+  });
+
   // Why: the fan of the Zerod card is the page's largest element on a phone; an entrance that fades the card would move its paint after the fade.
   it("gives the Zerod card no entrance animation", () => {
     expect(GAME_ID_TO_CARD_THEME.zerod.className).not.toContain("animate-pop");

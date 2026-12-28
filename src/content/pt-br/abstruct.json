@@ -1,13 +1,13 @@
 {
-  "title": "Abstruct: jogo de festa 3D online e grátis para 3 a 8 amigos",
-  "description": "Abstruct é um jogo de festa 3D online e grátis para 3 a 8 jogadores. Monte uma escultura com peças de madeira e plástico e vote na frase que combina com cada uma. Sem conta.",
+  "title": "Abstruct: jogo 3D de adivinhação online e grátis para 3 a 8 amigos",
+  "description": "Abstruct é um jogo 3D de adivinhação online e grátis para 3 a 8 jogadores. Monte uma escultura com peças de madeira e plástico e vote na frase que combina com cada uma. Sem conta.",
   "blocks": [
     {
       "type": "p",
       "inline": [
         {
           "type": "text",
-          "text": "Abstruct é um jogo de festa 3D que roda no navegador. Em cada rodada, cada jogador recebe uma frase secreta e empilha até 14 peças numa escultura. Não precisa de conta para jogar."
+          "text": "Abstruct é um jogo 3D de adivinhação que roda no navegador. Em cada rodada, cada jogador recebe uma frase secreta e empilha até 14 peças numa escultura. Não precisa de conta para jogar."
         }
       ]
     },

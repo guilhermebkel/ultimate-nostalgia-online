@@ -1,6 +1,6 @@
 {
-  "title": "Abstruct: a free online 3D guessing game for 3 to 8 friends",
-  "description": "Abstruct is a free online 3D guessing game for 3 to 8 players. Stack a sculpture from wood and plastic pieces, then vote on the phrase that fits each one. No account needed.",
+  "title": "Abstruct: a free online 3D guessing game for 2 to 8 friends",
+  "description": "Abstruct is a free online 3D guessing game for 2 to 8 players. Stack a sculpture from wood and plastic pieces, then vote on the phrase that fits each one. No account needed.",
   "blocks": [
     {
       "type": "p",

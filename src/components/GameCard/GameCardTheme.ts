@@ -109,7 +109,7 @@ export const GAME_ID_TO_CARD_THEME: Record<GameId, CardTheme> = {
       width: 512,
       height: 512,
       className:
-        "absolute left-1/2 bottom-[24px] z-[3] w-(--aw) -translate-x-1/2 rotate-[calc(-4deg+var(--tilt,0)*1deg)] rounded-[22px] shadow-[0_18px_34px_rgb(0_0_0/.45)] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[6%] hub:bottom-auto hub:left-auto hub:translate-x-0 hub:-translate-y-1/2",
+        "absolute left-1/2 bottom-[24px] z-[3] w-(--aw) -translate-x-1/2 rotate-[calc(-4deg+var(--tilt,0)*1deg)] shadow-[0_18px_34px_rgb(0_0_0/.45)] transition-[rotate] duration-[400ms] ease-out hub:top-1/2 hub:right-[6%] hub:bottom-auto hub:left-auto hub:translate-x-0 hub:-translate-y-1/2",
     },
   },
   abstruct: {
